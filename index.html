@@ -20,6 +20,10 @@
         .acc-num { font-size: 1.15rem; font-weight: bold; color: #1c2826; margin: 8px 0; word-break: break-all; }
         .copy-btn { background: #198754; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 8px; }
         .wa-btn { background: #25d366; border-color: #128c7e; color: white; }
+        .top-nav { background: #000000; border: 1.5px solid #e0a800; border-radius: 10px; padding: 12px 15px; margin: 15px auto 0; max-width: 600px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .top-nav a { color: #ffffff; text-decoration: none; font-weight: bold; font-size: 1rem; padding: 2px 6px; }
+        .top-nav a:hover { color: #e0a800; }
+        .top-nav span { color: #777777; font-weight: bold; }
         footer { text-align: center; padding: 20px; background: #1c2826; color: #ccc; margin-top: 40px; }
     </style>
 </head>
@@ -27,8 +31,15 @@
     <header>
         <h1>wasta.e.insaniyat</h1>
         <p>Insaniyat ki khidmat aur zaroorat-mandon ka sahara</p>
-        <a href="#donate" class="btn btn-gold" onclick="openDonate()">Donate / Deposit Karein</a>
-        <a href="#contact" class="btn">Contact Us</a>
+        <nav class="top-nav">
+            <a href="#">Home</a>
+            <span>|</span>
+            <a href="#donate" onclick="openDonate()">Deposit</a>
+            <span>|</span>
+            <a href="#contact">Contact</a>
+            <span>|</span>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+        </nav>
     </header>
 
     <div class="container">
