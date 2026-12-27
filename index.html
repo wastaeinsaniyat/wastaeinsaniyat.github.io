@@ -132,3 +132,50 @@
     </script>
 </body>
 </html>
+<style>
+  body { padding-top: 42px; }
+  .news-ticker-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0d6e4c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    z-index: 9999;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .ticker-label {
+    background-color: #f1c40f;
+    color: #000000;
+    font-weight: bold;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+  .ticker-wrap {
+    overflow: hidden;
+    width: 100%;
+    padding: 8px 0;
+  }
+  .ticker-move {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: ticker-scroll 45s linear infinite;
+  }
+  @keyframes ticker-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+</style>
+
+<div class="news-ticker-bar">
+  <div class="ticker-label">APPEAL / MADAD</div>
+  <div class="ticker-wrap">
+    <div class="ticker-move">
+      Welcome to Wasta-e-Insaniyat! &nbsp; • &nbsp; Your small contribution can change someone's life &nbsp; • &nbsp; Let's come together to serve humanity &nbsp; • &nbsp; Your little help can end someone's pain, feed a hungry soul, or cure someone's illness &nbsp; • &nbsp; Donating 10, 20, 50, or 100 rupees won't make a difference to you, but your small act of kindness can bring great ease to someone in need. &nbsp;&nbsp;&nbsp; || &nbsp;&nbsp;&nbsp; Wasta-e-Insaniyat mein khush amdeed! &nbsp; • &nbsp; Aapka thoda sa taawun kisi zarooratmand ki zindagi badal sakta hai &nbsp; • &nbsp; Aayein mil kar insaniyat ki khidmat karein &nbsp; • &nbsp; Aapki choti si madad kisi ki takleef khatam kar sakti hai, kisi ko roti khila sakti hai aur kisi ki bemari ka ilaj ban sakti hai &nbsp; • &nbsp; Aayein mil kar ek doosre ka sath dein; 10, 20, 50 ya 100 rupay se aapko koi kami nahi aayegi, magar aapki choti si madad kisi ki zindagi ki badi aasani ban sakti hai.
+    </div>
+  </div>
+</div>
