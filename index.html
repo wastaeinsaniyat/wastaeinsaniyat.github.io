@@ -69,7 +69,18 @@
             </div>
         </div>
 
-        <div id="panel-work" class="popup-panel">
+        <div id="panel-donors" class="popup-panel">
+        <h3 style="color: #0d6e4c; margin-bottom: 4px;">Our Donors / Madad Dene Wale</h3>
+        <p style="font-size: 0.85rem; color: #555;">Woh mukhlis afrad jinhon ne insaniyat ki khidmat ke liye taawun kiya:</p>
+        <div class="work-box">
+            <span class="badge">Verified • Rs. 2,500</span>
+            <h4>Allah ka Banda (Gupt Daan)</h4>
+            <p style="font-size: 0.88rem; color: #444;">Mustahiq khawateen ki mali imdad ke liye taawun faraham kiya. JazakAllah Khair!</p>
+            <img src="donor1.jpg" alt="" onerror="this.style.display='none'" style="max-width: 100%; border-radius: 6px; margin-top: 8px; border: 1px solid #ccc;">
+        </div>
+    </div>
+
+    <div id="panel-work" class="popup-panel">
             <h3 style="color: #0d6e4c; margin-bottom: 4px;">Our Work / Hamara Kaam</h3>
             <p style="font-size: 0.85rem; color: #555;">Aap ke taawun se mukammal kiye gaye falahi kaam aur un ke saboot:</p>
             <div class="work-box">
@@ -92,7 +103,9 @@
             <span>|</span>
             <button onclick="showPanel('deposit')" id="btn-deposit">Deposit</button>
             <span>|</span>
-            <button onclick="showPanel('work')" id="btn-work">Our Work</button>
+            <button onclick="showPanel('donors')" id="btn-donors">Our Donors</button>
+        <span>|</span>
+        <button onclick="showPanel('work')" id="btn-work">Our Work</button>
             <span>|</span>
             <button onclick="showPanel('contact')" id="btn-contact">Contact</button>
             <span>|</span>
@@ -102,8 +115,8 @@
 
     <script>
         function showPanel(name) {
-            var panels = ['deposit', 'work', 'contact'];
-            var btns = ['home', 'deposit', 'work', 'contact'];
+            var panels = ['deposit', 'donors', 'work', 'contact'];
+            var btns = ['home', 'deposit', 'donors', 'work', 'contact'];
             btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
 
             if (name === 'home') {
