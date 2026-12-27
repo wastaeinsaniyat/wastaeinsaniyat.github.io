@@ -6,36 +6,90 @@
     <title>wasta.e.insaniyat | Insaniyat Ki Khidmat</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
-        header { background: linear-gradient(135deg, #0d6e4c, #198754); color: white; padding: 30px 10px 22px; text-align: center; border-bottom: 4px solid #e0a800; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; padding-bottom: 95px; }
+        header { background: linear-gradient(135deg, #0d6e4c, #198754); color: white; padding: 28px 15px; text-align: center; border-bottom: 4px solid #e0a800; }
         header h1 { font-size: 2rem; margin-bottom: 6px; }
-        .top-nav { background: #000000; border: 1.5px solid #e0a800; border-radius: 10px; padding: 10px 6px; margin: 16px auto 0; max-width: 680px; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
-        .top-nav button, .top-nav a { background: none; border: none; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 0.76rem; padding: 4px 3px; cursor: pointer; white-space: nowrap; flex: 1; text-align: center; }
-        .top-nav button:hover, .top-nav a:hover, .top-nav button.active { color: #e0a800; }
-        .top-nav span { color: #666666; font-weight: bold; font-size: 0.75rem; }
-        .dropdown-panel { display: none; max-width: 680px; margin: 15px auto 0; background: #ffffff; color: #333; border-radius: 10px; padding: 18px; border: 2px solid #e0a800; box-shadow: 0 6px 18px rgba(0,0,0,0.2); text-align: center; }
-        .donate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
-        .acc-box { background: #f8fbf9; border: 1px solid #d1e7dd; border-left: 5px solid #0d6e4c; padding: 14px; border-radius: 8px; text-align: center; }
-        .acc-box h4 { color: #0d6e4c; margin-bottom: 5px; font-size: 1.1rem; }
-        .acc-num { font-size: 1rem; font-weight: bold; color: #1c2826; margin: 5px 0; word-break: break-all; }
-        .work-box { background: #f8fbf9; border: 1px solid #d1e7dd; border-left: 5px solid #e0a800; padding: 15px; border-radius: 8px; text-align: left; margin-top: 12px; }
-        .work-box h4 { color: #0d6e4c; margin-bottom: 5px; font-size: 1.05rem; }
-        .badge { display: inline-block; background: #198754; color: white; font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; font-weight: bold; margin-bottom: 8px; }
-        .copy-btn { background: #198754; color: white; border: none; padding: 7px 14px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 6px; }
-        .btn { display: inline-block; background: #0d6e4c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 6px; border: 2px solid #e0a800; font-size: 0.9rem; }
-        .wa-btn { background: #25d366; border-color: #128c7e; color: white; }
         .container { max-width: 680px; margin: 22px auto; padding: 0 15px; }
-        .card { background: white; padding: 22px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-top: 4px solid #0d6e4c; text-align: center; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-top: 4px solid #0d6e4c; text-align: center; }
         .card h3 { color: #0d6e4c; margin-bottom: 8px; font-size: 1.3rem; }
-        footer { text-align: center; padding: 16px; background: #1c2826; color: #ccc; margin-top: 40px; font-size: 0.85rem; }
+        .banner-img { width: 100%; height: auto; max-height: 420px; object-fit: contain; background: #f8fbf9; border-radius: 8px; margin-bottom: 14px; border: 2px solid #e0a800; }
+
+        .bottom-wrap { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 0 10px 10px; pointer-events: none; }
+        .popup-panel { display: none; pointer-events: auto; max-width: 680px; margin: 0 auto 8px; background: #ffffff; color: #333; border-radius: 12px; padding: 18px; border: 2px solid #e0a800; box-shadow: 0 -6px 22px rgba(0,0,0,0.28); text-align: center; max-height: 72vh; overflow-y: auto; }
+        .bottom-nav { pointer-events: auto; background: #000000; border: 1.5px solid #e0a800; border-radius: 12px; padding: 11px 6px; margin: 0 auto; max-width: 680px; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 2px; box-shadow: 0 -4px 14px rgba(0,0,0,0.35); }
+        .bottom-nav button, .bottom-nav a { background: none; border: none; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 0.76rem; padding: 4px 3px; cursor: pointer; white-space: nowrap; flex: 1; text-align: center; }
+        .bottom-nav button:hover, .bottom-nav a:hover, .bottom-nav button.active { color: #e0a800; }
+        .bottom-nav span { color: #666666; font-weight: bold; font-size: 0.75rem; }
+
+        .donate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .acc-box { background: #f8fbf9; border: 1px solid #d1e7dd; border-left: 5px solid #0d6e4c; padding: 12px; border-radius: 8px; text-align: center; }
+        .acc-box h4 { color: #0d6e4c; margin-bottom: 4px; font-size: 1.05rem; }
+        .acc-num { font-size: 0.98rem; font-weight: bold; color: #1c2826; margin: 5px 0; word-break: break-all; }
+        .work-box { background: #f8fbf9; border: 1px solid #d1e7dd; border-left: 5px solid #e0a800; padding: 14px; border-radius: 8px; text-align: left; margin-top: 10px; }
+        .work-box h4 { color: #0d6e4c; margin-bottom: 4px; font-size: 1.02rem; }
+        .badge { display: inline-block; background: #198754; color: white; font-size: 0.76rem; padding: 2px 9px; border-radius: 12px; font-weight: bold; margin-bottom: 6px; }
+        .copy-btn { background: #198754; color: white; border: none; padding: 6px 13px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 5px; }
+        .btn { display: inline-block; background: #0d6e4c; color: white; padding: 10px 18px; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 5px; border: 2px solid #e0a800; font-size: 0.88rem; }
+        .wa-btn { background: #25d366; border-color: #128c7e; color: white; }
+        footer { text-align: center; padding: 14px; color: #666; font-size: 0.82rem; }
     </style>
 </head>
 <body>
     <header>
         <h1>wasta.e.insaniyat</h1>
         <p>Insaniyat ki khidmat aur zaroorat-mandon ka sahara</p>
+    </header>
 
-        <nav class="top-nav">
+    <div class="container">
+        <div class="card">
+            <img src="banner.jpg" alt="Insaniyat Ki Khidmat" class="banner-img" onerror="this.style.display='none'">
+            <h3>Hamara Mission</h3>
+            <p>Mustahiq khandano tak rashan, taleem aur sehat ki sahuliyat pohanchana. Aap ki aik choti si koshish kisi ki zindagi badal sakti hai.</p>
+        </div>
+        <footer>
+            <p>&copy; 2026 wasta.e.insaniyat</p>
+        </footer>
+    </div>
+
+    <div class="bottom-wrap">
+        <div id="panel-deposit" class="popup-panel">
+            <h3 style="color: #0d6e4c; margin-bottom: 4px;">Donation / Deposit Accounts</h3>
+            <p style="font-size: 0.85rem; color: #555;">Apna atiya neeche diye gaye accounts mein deposit karein:</p>
+            <div class="donate-grid">
+                <div class="acc-box">
+                    <h4>EasyPaisa</h4>
+                    <p>Title: <strong>Ghulam Fareed</strong></p>
+                    <p class="acc-num" id="ep-num">03452842126</p>
+                    <button class="copy-btn" onclick="copyAcc('ep-num')">Number Copy Karein</button>
+                </div>
+                <div class="acc-box">
+                    <h4>Bank Account</h4>
+                    <p>Bank: <strong>UBL</strong> • Title: <strong>Ghulam Fareed</strong></p>
+                    <p class="acc-num" id="bk-num">PK73UNIL0109000215522999</p>
+                    <button class="copy-btn" onclick="copyAcc('bk-num')">IBAN Copy Karein</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-work" class="popup-panel">
+            <h3 style="color: #0d6e4c; margin-bottom: 4px;">Our Work / Hamara Kaam</h3>
+            <p style="font-size: 0.85rem; color: #555;">Aap ke taawun se mukammal kiye gaye falahi kaam aur un ke saboot:</p>
+            <div class="work-box">
+                <span class="badge">Completed • Rs. 2,500</span>
+                <h4>Bewah Khawateen ki Mali Imdad</h4>
+                <p style="font-size: 0.88rem; color: #444;">Mustahiq bewah khawateen ko mukammal izzat-e-nafs ke sath Rs. 2,500 mali imdad faraham ki gayi.</p>
+                <img src="receipt1.jpg" alt="" onerror="this.style.display='none'" style="max-width: 100%; border-radius: 6px; margin-top: 8px; border: 1px solid #ccc;">
+            </div>
+        </div>
+
+        <div id="panel-contact" class="popup-panel">
+            <h3 style="color: #0d6e4c; margin-bottom: 6px;">Contact Us / Rabta Karein</h3>
+            <p style="font-size: 0.88rem; color: #444; margin-bottom: 10px;">Insaniyat ki khidmat ke is safar mein hamara sath dein. Madad, mashware ya donation ki raseed bhejne ke liye rabta karein:</p>
+            <a href="https://wa.me/923452842126" target="_blank" class="btn wa-btn">WhatsApp Par Rabta Karein</a>
+            <a href="mailto:wastaeinsaniyat@gmail.com" class="btn">Gmail Par Email Bhejein</a>
+        </div>
+
+        <nav class="bottom-nav">
             <button onclick="showPanel('home')" id="btn-home" class="active">Home</button>
             <span>|</span>
             <button onclick="showPanel('deposit')" id="btn-deposit">Deposit</button>
@@ -46,66 +100,13 @@
             <span>|</span>
             <a href="https://facebook.com" target="_blank">Facebook</a>
         </nav>
-
-        <div id="panel-deposit" class="dropdown-panel">
-            <h3 style="color: #0d6e4c; margin-bottom: 6px;">Donation / Deposit Accounts</h3>
-            <p style="font-size: 0.88rem; color: #555;">Apna atiya neeche diye gaye accounts mein deposit karein:</p>
-            <div class="donate-grid">
-                <div class="acc-box">
-                    <h4>EasyPaisa</h4>
-                    <p>Title: <strong>Ghulam Fareed</strong></p>
-                    <p class="acc-num" id="ep-num">03452842126</p>
-                    <button class="copy-btn" onclick="copyAcc('ep-num')">Number Copy Karein</button>
-                </div>
-                <div class="acc-box">
-                    <h4>Bank Account</h4>
-                    <p>Bank: <strong>UBL</strong><br>Title: <strong>Ghulam Fareed</strong></p>
-                    <p class="acc-num" id="bk-num">PK73UNIL0109000215522999</p>
-                    <button class="copy-btn" onclick="copyAcc('bk-num')">IBAN Copy Karein</button>
-                </div>
-            </div>
-        </div>
-
-        <div id="panel-work" class="dropdown-panel">
-            <h3 style="color: #0d6e4c; margin-bottom: 6px;">Our Work / Hamara Kaam</h3>
-            <p style="font-size: 0.88rem; color: #555;">Aap ke taawun se mukammal kiye gaye falahi kaam aur un ke saboot:</p>
-            
-            <div class="work-box">
-                <span class="badge">Completed • Rs. 2,500</span>
-                <h4>Bewah Khawateen ki Mali Imdad</h4>
-                <p style="font-size: 0.9rem; color: #444;">Mustahiq bewah khawateen ko mukammal izzat-e-nafs ke sath Rs. 2,500 mali imdad faraham ki gayi.</p>
-                <img src="receipt1.jpg" alt="" onerror="this.style.display='none'" style="max-width: 100%; border-radius: 6px; margin-top: 10px; border: 1px solid #ccc;">
-            </div>
-        </div>
-
-        <div id="panel-contact" class="dropdown-panel">
-            <h3 style="color: #0d6e4c; margin-bottom: 8px;">Contact Us / Rabta Karein</h3>
-            <p style="font-size: 0.9rem; color: #444; margin-bottom: 12px;">Insaniyat ki khidmat ke is safar mein hamara sath dein. Madad, mashware ya donation ki raseed bhejne ke liye rabta karein:</p>
-            <a href="https://wa.me/923452842126" target="_blank" class="btn wa-btn">WhatsApp Par Rabta Karein</a>
-            <a href="mailto:wastaeinsaniyat@gmail.com" class="btn">Gmail Par Email Bhejein</a>
-        </div>
-    </header>
-
-    <div class="container">
-        <div class="card">
-            <img src="banner.jpg" alt="Insaniyat Ki Khidmat" style="width:100%; max-height:340px; object-fit:cover; border-radius:8px; margin-bottom:15px; border:2px solid #e0a800;">
-            <h3>Hamara Mission</h3>
-            <p>Mustahiq khandano tak rashan, taleem aur sehat ki sahuliyat pohanchana. Aap ki aik choti si koshish kisi ki zindagi badal sakti hai.</p>
-        </div>
     </div>
-
-    <footer>
-        <p>&copy; 2026 wasta.e.insaniyat</p>
-    </footer>
 
     <script>
         function showPanel(name) {
             var panels = ['deposit', 'work', 'contact'];
             var btns = ['home', 'deposit', 'work', 'contact'];
-            
-            btns.forEach(function(b) {
-                document.getElementById('btn-' + b).classList.remove('active');
-            });
+            btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
 
             if (name === 'home') {
                 panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
@@ -115,9 +116,8 @@
 
             var target = document.getElementById('panel-' + name);
             var isOpen = target.style.display === 'block';
-            
             panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
-            
+
             if (!isOpen) {
                 target.style.display = 'block';
                 document.getElementById('btn-' + name).classList.add('active');
