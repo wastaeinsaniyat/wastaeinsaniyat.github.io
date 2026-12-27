@@ -27,7 +27,7 @@
     <header>
         <h1>wasta.e.insaniyat</h1>
         <p>Insaniyat ki khidmat aur zaroorat-mandon ka sahara</p>
-        <a href="#donate" class="btn btn-gold">Donate / Deposit Karein</a>
+        <a href="#donate" class="btn btn-gold" onclick="openDonate()">Donate / Deposit Karein</a>
         <a href="#contact" class="btn">Contact Us</a>
     </header>
 
@@ -41,7 +41,8 @@
             <h3>Donation / Deposit Accounts</h3>
             <p>Aap ka taawun seedha zaroorat-mandon tak pohanchaya jata hai. Neeche diye gaye accounts mein apna atiya deposit karein:</p>
             
-            <div class="donate-grid">
+            <button class="btn btn-gold" onclick="toggleDonate()" id="toggle-btn" style="margin-top: 15px;">Donate / Deposit Karein ▼</button>
+            <div class="donate-grid" id="accounts-box" style="display: none;">
                 <div class="acc-box">
                     <h4>EasyPaisa</h4>
                     <p>Title: <strong>Ghulam Fareed</strong></p>
@@ -77,6 +78,23 @@
     </footer>
 
     <script>
+        function toggleDonate() {
+            var box = document.getElementById("accounts-box");
+            var btn = document.getElementById("toggle-btn");
+            if (box.style.display === "none") {
+                box.style.display = "grid";
+                btn.innerText = "Accounts Band Karein ▲";
+            } else {
+                box.style.display = "none";
+                btn.innerText = "Donate / Deposit Karein ▼";
+            }
+        }
+        function openDonate() {
+            var box = document.getElementById("accounts-box");
+            var btn = document.getElementById("toggle-btn");
+            box.style.display = "grid";
+            btn.innerText = "Accounts Band Karein ▲";
+        }
         function copyAcc(id) {
             var num = document.getElementById(id).innerText;
             navigator.clipboard.writeText(num);
