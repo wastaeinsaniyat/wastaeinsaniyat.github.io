@@ -67,7 +67,19 @@
                     <button class="copy-btn" onclick="copyAcc('bk-num')">IBAN Copy Karein</button>
                 </div>
             </div>
+                <div style="background: #f4fbf8; border: 1px solid #0d6e4c; border-radius: 8px; padding: 10px; margin-top: 10px; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="color: #0d6e4c; font-size: 0.92rem;">USDT (Binance / Crypto)</strong>
+                <span style="background: #f1c40f; color: #000; font-size: 0.72rem; font-weight: bold; padding: 2px 6px; border-radius: 4px;">Network: BEP20 (BSC)</span>
+            </div>
+            <div style="font-size: 0.75rem; color: #333; word-break: break-all; background: #fff; padding: 6px; border: 1px dashed #aaa; border-radius: 4px; margin: 6px 0; font-family: monospace;">
+                0x11303d163042eef8c630959fed019bf45d51e0a4
+            </div>
+            <button onclick="navigator.clipboard.writeText('0x11303d163042eef8c630959fed019bf45d51e0a4'); this.innerText='Copied! ✓'; setTimeout(()=>this.innerText='Copy USDT Address', 2000);" style="width: 100%; background: #0d6e4c; color: #fff; border: none; padding: 7px; border-radius: 5px; font-size: 0.82rem; font-weight: bold; cursor: pointer;">
+                Copy USDT Address
+            </button>
         </div>
+    </div>
 
         <div id="panel-donors" class="popup-panel">
         <h3 style="color: #0d6e4c; margin-bottom: 4px; font-size: 1.05rem;">Our Donors / Madad Dene Wale</h3>
