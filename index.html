@@ -110,7 +110,8 @@
             <a href="mailto:wastaeinsaniyat@gmail.com" class="btn">Gmail Par Email Bhejein</a>
         </div>
 
-        <nav class="bottom-nav">
+        <div class="popup-panel" id="panel-my" style="background:linear-gradient(160deg,#1b3a34 0%,#2d3e3a 55%,#6e5951 100%);color:white;border-radius:18px;padding:18px;margin-bottom:10px;box-shadow:0 8px 25px rgba(0,0,0,0.35)"><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><div style="position:relative;width:64px;height:64px"><span style="position:absolute;top:-16px;left:-10px;font-size:26px;transform:rotate(-22deg)">👑</span><div style="width:64px;height:64px;border-radius:50%;background:#d9e2ec;display:flex;align-items:center;justify-content:center;font-size:30px;color:#1b3a34;border:2px solid #f5c542">👤</div></div><div><div style="font-size:1.1rem;font-weight:700">Wasta-e-Insaniyat</div><div style="font-size:0.85rem;color:#d1d5db;margin-top:4px">UID: ********</div></div></div><div style="background:#0a0a0a;border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px"><div><div style="font-size:0.82rem;color:#e5e7eb">Account Balance</div><div style="font-size:1.25rem;font-weight:700;margin-top:5px"><span style="color:#26a17b">₮</span> 25,000 <span style="font-size:0.75rem;color:#9ca3af">USDT</span></div></div><div><div style="font-size:0.82rem;color:#e5e7eb">Withdrawal Wallet</div><div style="font-size:1.25rem;font-weight:700;margin-top:5px"><span style="color:#26a17b">₮</span> 0 <span style="font-size:0.75rem;color:#9ca3af">USDT</span></div></div><div style="grid-column:span 2;border-top:1px solid #222;padding-top:12px"><div style="font-size:0.82rem;color:#e5e7eb">Deposit USDT</div><div style="font-size:1.25rem;font-weight:700;margin-top:5px;color:#4ade80">$7 <span style="font-size:0.75rem;color:#9ca3af">USDT</span></div></div></div></div>
+<nav class="bottom-nav">
             <button onclick="showPanel('home')" id="btn-home" class="active">Home</button>
             <span>|</span>
             <button onclick="showPanel('deposit')" id="btn-deposit">Deposit</button>
@@ -121,14 +122,14 @@
             <span>|</span>
             <button onclick="showPanel('contact')" id="btn-contact">Contact</button>
             <span>|</span>
-            <a href="https://facebook.com" target="_blank">My</a>
+            <button onclick="showPanel('my')" id="btn-my">My</button>
         </nav>
     </div>
 
     <script>
         function showPanel(name) {
-            var panels = ['deposit', 'donors', 'work', 'contact'];
-            var btns = ['home', 'deposit', 'donors', 'work', 'contact'];
+            var panels = ['deposit', 'donors', 'work', 'contact','my'];
+            var btns = ['home', 'deposit', 'donors', 'work', 'contact','my'];
             btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
 
             if (name === 'home') {
