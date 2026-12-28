@@ -32,7 +32,23 @@
         .btn { display: inline-block; background: #0d6e4c; color: white; padding: 10px 18px; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 5px; border: 2px solid #e0a800; font-size: 0.88rem; }
         .wa-btn { background: #25d366; border-color: #128c7e; color: white; }
         footer { text-align: center; padding: 14px; color: #666; font-size: 0.82rem; }
-    </style>
+    
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
+</style>
 </head>
 <body>
     <header>
@@ -50,7 +66,8 @@
     </div>
 
     <div class="bottom-wrap">
-        <div id="panel-deposit" class="popup-panel">
+        <div class="desktop-grid">
+<div id="panel-deposit" class="popup-panel">
             <h3 style="color: #0d6e4c; margin-bottom: 4px;">Donation / Deposit Accounts</h3>
             <p style="font-size: 0.85rem; color: #555;">Please deposit your donation into the accounts below:<br><span style="color:#0d6e4c; font-weight:500;">Apna atiya neeche diye gaye accounts mein deposit karein:</span></p>
             <div class="donate-grid">
@@ -110,7 +127,8 @@
             <a href="mailto:wastaeinsaniyat@gmail.com" class="btn">Gmail Par Email Bhejein</a>
         </div>
 
-        <div class="popup-panel" id="panel-my" style="background:transparent;padding:0;margin-bottom:10px;box-shadow:none;border:none;width:100%"><div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:16px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center"><div><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">Account Bal</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">Rs. 25,000</div></div><div style="border-left:1px solid #222"><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">Withdraw PKR</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">Rs. 25,000</div></div><div style="border-left:1px solid #222"><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">USDT Wallet</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">$7 USDT</div></div><div style="border-left:1px solid #222"><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">Withdraw USDT</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">$0 USDT</div></div></div></div>
+        </div>
+<div class="popup-panel" id="panel-my" style="background:transparent;padding:0;margin-bottom:10px;box-shadow:none;border:none;width:100%"><div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:16px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center"><div><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">Account Bal</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">Rs. 25,000</div></div><div style="border-left:1px solid #222"><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">Withdraw PKR</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">Rs. 25,000</div></div><div style="border-left:1px solid #222"><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">USDT Wallet</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">$7 USDT</div></div><div style="border-left:1px solid #222"><div style="font-size:0.65rem;color:#9ca3af;white-space:nowrap">Withdraw USDT</div><div style="font-size:0.85rem;font-weight:700;color:#4ade80;margin-top:6px;white-space:nowrap">$0 USDT</div></div></div></div>
 <nav class="bottom-nav">
             <button onclick="showPanel('home')" id="btn-home" class="active">Home</button>
             <span>|</span>
@@ -160,6 +178,22 @@
   .bottom-nav { padding: 8px 6px !important; gap: 4px !important; justify-content: space-around !important; }
   .bottom-nav button, .bottom-nav a { font-size: 11px !important; padding: 2px 3px !important; }
   .bottom-nav span { font-size: 10px !important; opacity: 0.5; }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
 </style>
 </body>
 </html>
@@ -201,6 +235,22 @@
     0%   { transform: translateX(0); }
     100% { transform: translateX(-100%); }
   }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
 </style>
 
 <div class="news-ticker-bar">
@@ -250,6 +300,22 @@
     margin: 0 !important;
     padding: 0 !important;
   }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
 </style>
 <style>
   #panel-deposit {
@@ -279,6 +345,22 @@
     font-size: 0.78rem !important;
     margin-top: 4px !important;
   }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
 </style>
 <style>
   #panel-deposit {
@@ -308,4 +390,20 @@
     font-size: 0.75rem !important;
     margin-top: 3px !important;
   }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
 </style>
