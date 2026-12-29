@@ -239,8 +239,8 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-  import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDQUNwhplovovDuCVFWj1T4li_UoD7Pdfw",
@@ -262,32 +262,33 @@
   let isSignUp = false;
   window.toggleAuthMode = () => {
     isSignUp = !isSignUp;
-    document.getElementById("auth-heading").innerText = isSignUp ? "Naya Account Banayein (Sign Up)" : "Member Login";
+    document.getElementById("auth-heading").innerText = isSignUp ? (IS_ADMIN_PAGE ? "Admin Password Set Karein" : "Naya Account Banayein") : (IS_ADMIN_PAGE ? "Admin Login" : "Member Login");
     document.getElementById("auth-submit-btn").innerText = isSignUp ? "Account Banayein" : "Login Karein";
     document.getElementById("auth-toggle-link").innerText = isSignUp ? "Pehle se account hai? Login karein" : "Account nahi hai? Naya Account Banayein";
     document.getElementById("auth-error").innerText = "";
   };
 
-  window.handleAuth = async (e) => {
-    e.preventDefault();
+  window.handleAuth = async () => {
     const email = document.getElementById("auth-email").value.trim();
     const pass = document.getElementById("auth-pass").value;
     const errBox = document.getElementById("auth-error");
-    errBox.innerText = "Intezar karein...";
-
-    if (IS_ADMIN_PAGE && email.toLowerCase() !== ADMIN_EMAIL) {
-      errBox.innerText = "Sirf Admin (" + ADMIN_EMAIL + ") yahan login kar sakta hai!";
+    if (!email || pass.length < 6) {
+      errBox.innerText = "Sahi email aur 6 se 10 huroof ka password likhein!";
       return;
     }
-
+    if (IS_ADMIN_PAGE && email.toLowerCase() !== ADMIN_EMAIL) {
+      errBox.innerText = "Sirf Admin (" + ADMIN_EMAIL + ") yahan aa sakta hai!";
+      return;
+    }
+    errBox.innerText = "Intezar karein...";
     try {
-      if (isSignUp && !IS_ADMIN_PAGE) {
+      if (isSignUp) {
         await createUserWithEmailAndPassword(auth, email, pass);
       } else {
         await signInWithEmailAndPassword(auth, email, pass);
       }
     } catch (err) {
-      errBox.innerText = "Error: " + err.message;
+      errBox.innerText = err.message;
     }
   };
 
@@ -325,7 +326,6 @@
     const gate = document.getElementById("auth-gate");
     const userBar = document.getElementById("live-user-bar");
     const adminBox = document.getElementById("green-admin-box");
-
     if (user) {
       if (IS_ADMIN_PAGE && user.email.toLowerCase() !== ADMIN_EMAIL) {
         signOut(auth);
@@ -334,17 +334,12 @@
       gate.style.display = "none";
       userBar.style.display = "flex";
       document.getElementById("logged-user-email").innerText = user.email;
-      if (IS_ADMIN_PAGE && adminBox) {
-        adminBox.style.display = "block";
-      }
+      if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
     } else {
       gate.style.display = "flex";
       userBar.style.display = "none";
       if (adminBox) adminBox.style.display = "none";
-      if (IS_ADMIN_PAGE) {
-        document.getElementById("auth-heading").innerText = "Admin Login (Sirf Admin)";
-        document.getElementById("auth-toggle-link").style.display = "none";
-      }
+      if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "Admin Login (Sirf Admin)";
     }
   });
 
