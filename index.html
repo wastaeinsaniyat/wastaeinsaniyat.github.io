@@ -51,6 +51,47 @@
 </style>
 </head>
 <body>
+
+<div id="auth-gate" style="position:fixed;inset:0;background:#0d6e4c;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;">
+  <div style="background:#ffffff;border-radius:16px;padding:24px;max-width:380px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-align:center;">
+    <h2 style="color:#0d6e4c;margin:0 0 4px;">wasta.e.insaniyat</h2>
+    <p id="auth-heading" style="color:#374151;font-weight:bold;margin:0 0 16px;">Member Login</p>
+    <form onsubmit="handleAuth(event)" style="display:flex;flex-direction:column;gap:12px;">
+      <input id="auth-email" type="email" placeholder="Apni Email likhein" required style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+      <input id="auth-pass" type="password" placeholder="Password likhein (kam az kam 6 huroof)" required minlength="6" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+      <button id="auth-submit-btn" type="submit" style="background:#0d6e4c;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">Login Karein</button>
+    </form>
+    <p id="auth-error" style="color:#dc2626;font-size:13px;margin:10px 0 0;"></p>
+    <button id="auth-toggle-link" onclick="toggleAuthMode()" style="background:none;border:none;color:#0d6e4c;text-decoration:underline;margin-top:14px;font-size:14px;cursor:pointer;">Account nahi hai? Naya Account Banayein</button>
+  </div>
+</div>
+
+<div id="live-user-bar" style="display:none;background:#064e3b;color:#fff;padding:8px 14px;justify-content:space-between;align-items:center;font-size:13px;font-family:sans-serif;">
+  <span>Account: <strong id="logged-user-email"></strong></span>
+  <button onclick="handleLogout()" style="background:#dc2626;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-weight:bold;cursor:pointer;">Logout</button>
+</div>
+
+<div id="green-admin-box" style="display:none;max-width:600px;margin:14px auto;background:#ffffff;border:2px solid #0d6e4c;border-radius:14px;padding:16px;font-family:sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+  <h3 style="color:#0d6e4c;margin:0 0 10px;font-size:17px;">Admin Control (Add / Update / Delete)</h3>
+  <input id="adm-method" type="text" placeholder="Bank / Wallet Naam (Maslan: JazzCash - Ali)" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;">
+  <input id="adm-number" type="text" placeholder="Account / Wallet Number" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;">
+  <textarea id="adm-notice" rows="2" placeholder="Zaroori Notice / Elaan likhein..." style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px;"></textarea>
+  <div style="display:flex;gap:8px;">
+    <button onclick="saveAdminData()" style="flex:1;background:#0d6e4c;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer;">Save / Update Karein</button>
+    <button onclick="deleteAdminData()" style="background:#dc2626;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer;">Delete</button>
+  </div>
+  <p id="adm-status" style="color:#0d6e4c;font-size:13px;margin:8px 0 0;font-weight:bold;"></p>
+</div>
+
+<div id="live-admin-updates" style="display:none;max-width:600px;margin:12px auto;background:#ecfdf5;border:1.5px solid #0d6e4c;border-radius:12px;padding:14px;font-family:sans-serif;text-align:center;">
+  <div style="color:#0d6e4c;font-weight:bold;font-size:15px;margin-bottom:4px;">Zaroori Elaan / Notice</div>
+  <div id="live-notice-text" style="color:#1f2937;font-size:14px;margin-bottom:10px;"></div>
+  <div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #a7f3d0;">
+    <div id="live-method-text" style="font-size:13px;color:#065f46;font-weight:bold;"></div>
+    <div id="live-acc-text" style="font-size:16px;color:#0d6e4c;font-weight:bold;margin-top:2px;"></div>
+  </div>
+</div>
+
     <header>
         <h1>wasta.e.insaniyat</h1>
         <p>Insaniyat ki khidmat aur zaroorat-mandon ka sahara</p>
@@ -195,6 +236,141 @@
   .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
 }
 </style>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQUNwhplovovDuCVFWj1T4li_UoD7Pdfw",
+    authDomain: "https://firebaseapp.com",
+    projectId: "wasta-e-insaniyat",
+    storageBucket: "wasta-e-insaniyat.firebasestorage.app",
+    messagingSenderId: "437369532268",
+    appId: "1:437369532268:web:ee816d1724e219e2098d49",
+    measurementId: "G-PKTP2944P6"
+  };
+
+  const ADMIN_EMAIL = "wastaeinsaniyat@gmail.com";
+  const IS_ADMIN_PAGE = window.location.pathname.includes("admin.html");
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let isSignUp = false;
+  window.toggleAuthMode = () => {
+    isSignUp = !isSignUp;
+    document.getElementById("auth-heading").innerText = isSignUp ? "Naya Account Banayein (Sign Up)" : "Member Login";
+    document.getElementById("auth-submit-btn").innerText = isSignUp ? "Account Banayein" : "Login Karein";
+    document.getElementById("auth-toggle-link").innerText = isSignUp ? "Pehle se account hai? Login karein" : "Account nahi hai? Naya Account Banayein";
+    document.getElementById("auth-error").innerText = "";
+  };
+
+  window.handleAuth = async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("auth-email").value.trim();
+    const pass = document.getElementById("auth-pass").value;
+    const errBox = document.getElementById("auth-error");
+    errBox.innerText = "Intezar karein...";
+
+    if (IS_ADMIN_PAGE && email.toLowerCase() !== ADMIN_EMAIL) {
+      errBox.innerText = "Sirf Admin (" + ADMIN_EMAIL + ") yahan login kar sakta hai!";
+      return;
+    }
+
+    try {
+      if (isSignUp && !IS_ADMIN_PAGE) {
+        await createUserWithEmailAndPassword(auth, email, pass);
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
+    } catch (err) {
+      errBox.innerText = "Error: " + err.message;
+    }
+  };
+
+  window.handleLogout = () => signOut(auth);
+
+  window.saveAdminData = async () => {
+    const method = document.getElementById("adm-method").value.trim();
+    const accNum = document.getElementById("adm-number").value.trim();
+    const notice = document.getElementById("adm-notice").value.trim();
+    const st = document.getElementById("adm-status");
+    st.innerText = "Save ho raha hai...";
+    try {
+      await setDoc(doc(db, "settings", "siteData"), { method, accNum, notice }, { merge: true });
+      st.innerText = "Kamyabi se Update ho gaya!";
+    } catch (e) {
+      st.innerText = "Error: " + e.message;
+    }
+  };
+
+  window.deleteAdminData = async () => {
+    const st = document.getElementById("adm-status");
+    st.innerText = "Delete ho raha hai...";
+    try {
+      await deleteDoc(doc(db, "settings", "siteData"));
+      document.getElementById("adm-method").value = "";
+      document.getElementById("adm-number").value = "";
+      document.getElementById("adm-notice").value = "";
+      st.innerText = "Data Delete kar diya gaya!";
+    } catch (e) {
+      st.innerText = "Error: " + e.message;
+    }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    const gate = document.getElementById("auth-gate");
+    const userBar = document.getElementById("live-user-bar");
+    const adminBox = document.getElementById("green-admin-box");
+
+    if (user) {
+      if (IS_ADMIN_PAGE && user.email.toLowerCase() !== ADMIN_EMAIL) {
+        signOut(auth);
+        return;
+      }
+      gate.style.display = "none";
+      userBar.style.display = "flex";
+      document.getElementById("logged-user-email").innerText = user.email;
+      if (IS_ADMIN_PAGE && adminBox) {
+        adminBox.style.display = "block";
+      }
+    } else {
+      gate.style.display = "flex";
+      userBar.style.display = "none";
+      if (adminBox) adminBox.style.display = "none";
+      if (IS_ADMIN_PAGE) {
+        document.getElementById("auth-heading").innerText = "Admin Login (Sirf Admin)";
+        document.getElementById("auth-toggle-link").style.display = "none";
+      }
+    }
+  });
+
+  onSnapshot(doc(db, "settings", "siteData"), (snap) => {
+    const liveCard = document.getElementById("live-admin-updates");
+    if (snap.exists()) {
+      const d = snap.data();
+      if (d.notice || d.accNum) {
+        liveCard.style.display = "block";
+        document.getElementById("live-notice-text").innerText = d.notice || "Koi naya elaan nahi.";
+        document.getElementById("live-method-text").innerText = d.method || "Account";
+        document.getElementById("live-acc-text").innerText = d.accNum || "";
+      } else {
+        liveCard.style.display = "none";
+      }
+      if (document.getElementById("adm-method")) {
+        document.getElementById("adm-method").value = d.method || "";
+        document.getElementById("adm-number").value = d.accNum || "";
+        document.getElementById("adm-notice").value = d.notice || "";
+      }
+    } else {
+      liveCard.style.display = "none";
+    }
+  });
+</script>
+
 </body>
 </html>
 <style>
