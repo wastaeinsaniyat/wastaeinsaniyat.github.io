@@ -85,7 +85,8 @@
     <p id="auth-heading" style="color:#374151;font-weight:bold;margin:0 0 16px;">🔐 Member Login</p>
     <div style="display:flex;flex-direction:column;gap:12px;">
       <input id="auth-email" type="email" placeholder="📧 Enter your email" required style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
-      <input id="auth-pass" type="password" placeholder="🔒 Password (6 to 10 characters)" required minlength="6" maxlength="10" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+      <input id="auth-phone" type="tel" placeholder="📱 Enter your mobile number" style="display:none;width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+    <input id="auth-pass" type="password" placeholder="🔒 Password (6 to 10 characters)" required minlength="6" maxlength="10" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
       <button id="auth-submit-btn" type="button" onclick="handleAuth(event)" style="background:#0d6e4c;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">🚀 Login</button>
     </div>
     <p id="auth-error" style="color:#dc2626;font-size:13px;margin:10px 0 0;"></p>
@@ -355,7 +356,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -377,6 +378,8 @@
 
   let isSignUp = false;
   window.toggleAuthMode = () => {
+    const ph = document.getElementById("auth-phone");
+    if (ph) ph.style.display = !isSignUp ? "block" : "none";
     isSignUp = !isSignUp;
     document.getElementById("auth-heading").innerText = isSignUp ? (IS_ADMIN_PAGE ? "🔑 Set Admin Password" : "📝 Create New Account") : (IS_ADMIN_PAGE ? "🔐 Admin Login" : "🔐 Member Login");
     document.getElementById("auth-submit-btn").innerText = isSignUp ? "✨ Create Account" : "🚀 Login";
@@ -399,9 +402,30 @@
     errBox.innerText = "⏳ Please wait...";
     try {
       if (isSignUp) {
-        await createUserWithEmailAndPassword(auth, email, pass);
+        const phone = document.getElementById("auth-phone").value.trim();
+        if (phone.length < 10) {
+          errBox.style.color = "#dc2626";
+          errBox.innerText = "⚠️ Please enter a valid mobile number!";
+          return;
+        }
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "users", cred.user.uid), { email, phone, createdAt: new Date().toISOString() }, { merge: true });
+        if (email.toLowerCase() !== ADMIN_EMAIL) {
+          await sendEmailVerification(cred.user);
+          await signOut(auth);
+          errBox.style.color = "#0d6e4c";
+          errBox.innerText = "📩 Verification link sent to your Gmail! Please open your Gmail, click the link, and then Login.";
+          return;
+        }
       } else {
-        await signInWithEmailAndPassword(auth, email, pass);
+        const loginCred = await signInWithEmailAndPassword(auth, email, pass);
+        if (email.toLowerCase() !== ADMIN_EMAIL && !loginCred.user.emailVerified) {
+          await sendEmailVerification(loginCred.user);
+          await signOut(auth);
+          errBox.style.color = "#dc2626";
+          errBox.innerText = "⚠️ Gmail not verified yet! We sent a new verification link to your Gmail. Please click it first.";
+          return;
+        }
       }
     } catch (err) {
       errBox.innerText = err.message;
