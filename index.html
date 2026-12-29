@@ -448,11 +448,13 @@
         return;
       }
       gate.style.display = "none";
+      document.body.classList.remove("is-logged-out");
       
       document.getElementById("logged-user-email").innerText = user.email;
       if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
     } else {
       gate.style.display = "flex";
+      document.body.classList.add("is-logged-out");
       
       if (adminBox) adminBox.style.display = "none";
       if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "Admin Login (Sirf Admin)";
@@ -693,3 +695,19 @@
     display: none !important;
   }
 </style>
+
+
+<style>
+  #auth-gate {
+    z-index: 99999999 !important;
+  }
+  body.is-logged-out #panel-my,
+  body.is-logged-out #my-account-box,
+  body.is-logged-out .bottom-wrap,
+  body.is-logged-out .bottom-nav {
+    display: none !important;
+  }
+</style>
+<script>
+  document.body.classList.add("is-logged-out");
+</script>
