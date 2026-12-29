@@ -651,16 +651,22 @@
 
 
 <style>
-  #my-account-box {
-    position: fixed !important;
-    bottom: 52px !important;
-    left: 12px !important;
-    right: 12px !important;
-    max-width: 576px !important;
-    margin: 0 auto !important;
-    z-index: 999998 !important;
-  }
+  
   .bottom-wrap > div:first-child:not(.bottom-nav) {
     display: none !important;
+  }
+</style>
+
+
+<style>
+  #panel-my {
+    display: none !important;
+  }
+  #panel-my.active-my {
+    display: block !important;
+  }
+  #my-account-box {
+    position: static !important;
+    margin: 14px 0 !important;
   }
 </style>
