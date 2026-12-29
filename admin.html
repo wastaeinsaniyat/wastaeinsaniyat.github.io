@@ -66,11 +66,6 @@
   </div>
 </div>
 
-<div id="live-user-bar" style="display:none;background:#064e3b;color:#fff;padding:8px 14px;justify-content:space-between;align-items:center;font-size:13px;font-family:sans-serif;">
-  <span>Account: <strong id="logged-user-email"></strong></span>
-  <button onclick="handleLogout()" style="background:#dc2626;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-weight:bold;cursor:pointer;">Logout</button>
-</div>
-
 <div id="green-admin-box" style="display:none;max-width:600px;margin:14px auto;background:#ffffff;border:2px solid #0d6e4c;border-radius:14px;padding:16px;font-family:sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.08);">
   <h3 style="color:#0d6e4c;margin:0 0 10px;font-size:17px;">Admin Control (Add / Update / Delete)</h3>
   <input id="adm-method" type="text" placeholder="Bank / Wallet Naam (Maslan: JazzCash - Ali)" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;">
@@ -324,7 +319,7 @@
 
   onAuthStateChanged(auth, (user) => {
     const gate = document.getElementById("auth-gate");
-    const userBar = document.getElementById("live-user-bar");
+    
     const adminBox = document.getElementById("green-admin-box");
     if (user) {
       if (IS_ADMIN_PAGE && user.email.toLowerCase() !== ADMIN_EMAIL) {
@@ -332,12 +327,12 @@
         return;
       }
       gate.style.display = "none";
-      userBar.style.display = "flex";
+      
       document.getElementById("logged-user-email").innerText = user.email;
       if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
     } else {
       gate.style.display = "flex";
-      userBar.style.display = "none";
+      
       if (adminBox) adminBox.style.display = "none";
       if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "Admin Login (Sirf Admin)";
     }
@@ -365,6 +360,12 @@
     }
   });
 </script>
+
+
+<div id="my-account-box" style="background:#f0fdf4;border:1.5px solid #0d6e4c;border-radius:12px;padding:14px;margin:12px 0;text-align:center;font-family:sans-serif;">
+  <div style="font-size:13px;color:#065f46;margin-bottom:8px;">Logged in Email: <strong id="logged-user-email"></strong></div>
+  <button onclick="handleLogout()" style="background:#dc2626;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">Logout Karein</button>
+</div>
 
 </body>
 </html>
