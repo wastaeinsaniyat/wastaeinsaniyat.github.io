@@ -150,6 +150,10 @@
           <span style="font-size:12px;">▼</span>
         </button>
         <div id="account-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:10px;padding:12px;margin-top:6px;font-size:13px;color:#065f46;text-align:center;">
+          <div style="background:#f0fdf4;border:1.5px solid #0d6e4c;border-radius:8px;padding:8px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;color:#065f46;">🆔 My UID: <strong id="user-uid-display">Loading...</strong></span>
+            <button onclick="navigator.clipboard.writeText(document.getElementById('user-uid-display').innerText);this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">📋 Copy UID</button>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button onclick="var d=document.getElementById('acc-deposit-info');d.style.display=(d.style.display==='none'?'block':'none');" style="background:#0d6e4c;color:#ffffff;border:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
               <span>💰</span><span>Deposit</span>
@@ -474,7 +478,13 @@
       gate.style.display = "none";
       document.body.classList.remove("is-logged-out");
       
-      document.getElementById("logged-user-email").innerText = user.email;
+      const emEl = document.getElementById("logged-user-email"); if (emEl) emEl.innerText = user.email;
+      // Generate or load permanent Member UID (e.g. WI-482910)
+      const shortUid = "WI-" + user.uid.substring(0, 6).toUpperCase();
+      const uidEl = document.getElementById("user-uid-display");
+      if (uidEl) uidEl.innerText = shortUid;
+      setDoc(doc(db, "users", user.uid), { memberUid: shortUid, email: user.email }, { merge: true });
+
       if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
     } else {
       gate.style.display = "flex";
