@@ -735,3 +735,21 @@
 <script>
   document.body.classList.add("is-logged-out");
 </script>
+
+
+<style>
+  body.is-logged-out header,
+  body.is-logged-out #home-wallet-card,
+  body.is-logged-out #panel-home,
+  body.is-logged-out .container,
+  body.is-logged-out main {
+    display: none !important;
+  }
+  body.is-logged-out #auth-gate {
+    display: flex !important;
+  }
+  div[style*="border:2px solid #eab308"]:empty,
+  div[style*="border: 2px solid #eab308"]:empty {
+    display: none !important;
+  }
+</style>
