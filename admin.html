@@ -56,11 +56,11 @@
   <div style="background:#ffffff;border-radius:16px;padding:24px;max-width:380px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-align:center;">
     <h2 style="color:#0d6e4c;margin:0 0 4px;">wasta.e.insaniyat</h2>
     <p id="auth-heading" style="color:#374151;font-weight:bold;margin:0 0 16px;">Member Login</p>
-    <form onsubmit="handleAuth(event)" style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
       <input id="auth-email" type="email" placeholder="Apni Email likhein" required style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
       <input id="auth-pass" type="password" placeholder="Password (6 se 10 huroof)" required minlength="6" maxlength="10" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
-      <button id="auth-submit-btn" type="submit" style="background:#0d6e4c;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">Login Karein</button>
-    </form>
+      <button id="auth-submit-btn" type="button" onclick="handleAuth(event)" style="background:#0d6e4c;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">Login Karein</button>
+    </div>
     <p id="auth-error" style="color:#dc2626;font-size:13px;margin:10px 0 0;"></p>
     <button id="auth-toggle-link" onclick="toggleAuthMode()" style="background:none;border:none;color:#0d6e4c;text-decoration:underline;margin-top:14px;font-size:14px;cursor:pointer;">Account nahi hai? Naya Account Banayein</button>
   </div>
