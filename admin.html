@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wasta-e-Insaniyat | Member Portal</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+    .card { background: #1e293b; padding: 25px; border-radius: 12px; width: 100%; max-width: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    h2, h3 { margin-top: 0; color: #38bdf8; }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0 15px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #0284c7; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    button:hover { background: #0369a1; }
+    .btn-copy { background: #10b981; margin-top: 10px; }
+    .btn-copy:hover { background: #059669; }
+    .btn-logout { background: #ef4444; margin-top: 20px; }
+    .btn-logout:hover { background: #dc2626; }
+    .link-btn { background: none; color: #38bdf8; font-weight: normal; font-size: 14px; margin-top: 10px; }
+    .box { background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #334155; margin: 15px 0; }
+    .acc-num { font-size: 18px; font-weight: bold; color: #34d399; word-break: break-all; margin: 8px 0; user-select: all; }
+    .hidden { display: none; }
+    .admin-panel { border: 2px solid #f59e0b; padding: 15px; border-radius: 10px; margin-top: 20px; background: #172033; }
+    .admin-panel h3 { color: #fbbf24; }
+    .msg { font-size: 14px; color: #fbbf24; margin-bottom: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div id="auth-box" class="card">
+    <h2 id="auth-title">Login Karein</h2>
+    <p id="status-msg" class="msg"></p>
+    <input type="email" id="email" placeholder="Apna Email likhein" required />
+    <input type="password" id="password" placeholder="Password likhein (kam az kam 6 huroof)" required />
+    <button id="auth-btn" onclick="handleAuth()">Login</button>
+    <button class="link-btn" onclick="toggleMode()" id="toggle-text">Account nahi hai? Naya Account Banayein</button>
+  </div>
+
+  <div id="dashboard-box" class="card hidden">
+    <h2>Wasta-e-Insaniyat</h2>
+    <p style="font-size: 13px; color: #94a3b8;">Logged in as: <span id="user-email"></span></p>
+
+    <div class="box">
+      <strong>Zaroori Maloomat:</strong>
+      <p id="view-notice" style="margin: 8px 0 0; line-height: 1.5;">Loading...</p>
+    </div>
+
+    <div class="box">
+      <strong>Deposit Account Details:</strong>
+      <p style="margin: 8px 0 2px; color: #cbd5e1;">Method / Title: <b id="view-method">Loading...</b></p>
+      <div class="acc-num" id="view-number">Loading...</div>
+      <button class="btn-copy" onclick="copyAccount()">Account Number Copy Karein</button>
+    </div>
+
+    <div id="admin-section" class="admin-panel hidden">
+      <h3>Admin Control Panel</h3>
+      <label>Deposit Method / Account Title:</label>
+      <input type="text" id="edit-method" placeholder="Maslan: JazzCash - Ali Khan" />
+      <label>Account / Wallet Number:</label>
+      <input type="text" id="edit-number" placeholder="Maslan: 03001234567" />
+      <label>Announcement / Notice:</label>
+      <textarea id="edit-notice" rows="3" placeholder="Members ke liye paigham likhein..."></textarea>
+      <button style="background:#f59e0b; color:#000;" onclick="saveAdminData()">Changes Save Karein</button>
+    </div>
+
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQUNwhplovovDuCVFWjlT4li_UoD7Pdfw",
+      authDomain: "wasta-e-insaniyat.firebaseapp.com",
+      projectId: "wasta-e-insaniyat",
+      storageBucket: "wasta-e-insaniyat.firebasestorage.app",
+      messagingSenderId: "437369532268",
+      appId: "1:437369532268:web:ee816d1724e219e2098d49",
+      measurementId: "G-PKTP2944P6"
+    };
+
+    const ADMIN_EMAIL = "wastaeinsaniyat@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let isSignUp = false;
+
+    window.toggleMode = () => {
+      isSignUp = !isSignUp;
+      document.getElementById("auth-title").innerText = isSignUp ? "Naya Account Banayein" : "Login Karein";
+      document.getElementById("auth-btn").innerText = isSignUp ? "Account Banayein" : "Login";
+      document.getElementById("toggle-text").innerText = isSignUp ? "Pehle se account hai? Login karein" : "Account nahi hai? Naya Account Banayein";
+      document.getElementById("status-msg").innerText = "";
+    };
+
+    window.handleAuth = async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const msg = document.getElementById("status-msg");
+      if (!email || !password) { msg.innerText = "Email aur Password dono likhein."; return; }
+      try {
+        if (isSignUp) {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        msg.innerText = "Error: " + err.message;
+      }
+    };
+
+    window.logout = () => signOut(auth);
+
+    window.copyAccount = () => {
+      const num = document.getElementById("view-number").innerText;
+      navigator.clipboard.writeText(num);
+      alert("Account Number Copy Ho Gaya: " + num);
+    };
+
+    window.saveAdminData = async () => {
+      const method = document.getElementById("edit-method").value;
+      const number = document.getElementById("edit-number").value;
+      const notice = document.getElementById("edit-notice").value;
+      try {
+        await setDoc(doc(db, "settings", "depositInfo"), { method, number, notice });
+        alert("Data kamyabi se update ho gaya!");
+      } catch (err) {
+        alert("Sirf Admin hi tabdeeli kar sakta hai! Error: " + err.message);
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("auth-box").classList.add("hidden");
+        document.getElementById("dashboard-box").classList.remove("hidden");
+        document.getElementById("user-email").innerText = user.email;
+
+        if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          document.getElementById("admin-section").classList.remove("hidden");
+        } else {
+          document.getElementById("admin-section").classList.add("hidden");
+        }
+
+        onSnapshot(doc(db, "settings", "depositInfo"), (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            document.getElementById("view-method").innerText = data.method || "Set nahi kiya gaya";
+            document.getElementById("view-number").innerText = data.number || "Set nahi kiya gaya";
+            document.getElementById("view-notice").innerText = data.notice || "Koi naya notice nahi.";
+            document.getElementById("edit-method").value = data.method || "";
+            document.getElementById("edit-number").value = data.number || "";
+            document.getElementById("edit-notice").value = data.notice || "";
+          } else {
+            document.getElementById("view-method").innerText = "Admin ne abhi account add nahi kiya";
+            document.getElementById("view-number").innerText = "---";
+            document.getElementById("view-notice").innerText = "Khush Amdeed!";
+          }
+        });
+      } else {
+        document.getElementById("auth-box").classList.remove("hidden");
+        document.getElementById("dashboard-box").classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
