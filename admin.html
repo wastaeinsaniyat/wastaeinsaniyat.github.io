@@ -162,17 +162,14 @@
     <span style="font-size:12px;">▼</span>
   </button>
   <div id="settings-dropdown" style="display:none;background:#f0fdf4;border:1.5px solid #0d6e4c;border-top:none;border-radius:0 0 12px 12px;padding:14px;text-align:center;margin-top:-4px;">
-    <div style="font-size:13px;color:#065f46;margin-bottom:10px;">Logged in Email: <strong id="logged-user-email"></strong></div>
-    <div id="green-admin-box" style="display:none;max-width:600px;margin:14px 0 0 0;text-align:left;background:#ffffff;border:2px solid #0d6e4c;border-radius:10px;padding:10px;font-family:sans-serif;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-  <h3 style="color:#0d6e4c;margin:0 0 6px;font-size:14px;">Admin Control (Add / Update / Delete)</h3>
-  <input id="adm-method" type="text" placeholder="Bank / Wallet Naam (Maslan: JazzCash - Ali)" style="width:100%;box-sizing:border-box;padding:7px 9px;margin-bottom:6px;border:1px solid #ccc;border-radius:6px;font-size:13px;">
-  <input id="adm-number" type="text" placeholder="Account / Wallet Number" style="width:100%;box-sizing:border-box;padding:7px 9px;margin-bottom:6px;border:1px solid #ccc;border-radius:6px;font-size:13px;">
-  <textarea id="adm-notice" rows="1" placeholder="Zaroori Notice / Elaan likhein..." style="width:100%;box-sizing:border-box;padding:7px 9px;margin-bottom:7px;border:1px solid #ccc;border-radius:6px;font-size:13px;"></textarea>
-  <div style="display:flex;gap:8px;">
-    <button onclick="saveAdminData()" style="flex:1;background:#0d6e4c;color:#fff;border:none;padding:7px;border-radius:6px;font-size:13px;font-weight:bold;cursor:pointer;">Save / Update</button>
-    <button onclick="deleteAdminData()" style="background:#dc2626;color:#fff;border:none;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:bold;cursor:pointer;">Delete</button>
+    <div id="account-menu-item" style="margin:8px 0;text-align:left;">
+  <button onclick="var a=document.getElementById('account-details-box');a.style.display=(a.style.display==='none'?'block':'none');" style="width:100%;background:#ffffff;color:#0d6e4c;border:1.5px solid #0d6e4c;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+    <span>👤 Account</span>
+    <span style="font-size:12px;">▼</span>
+  </button>
+  <div id="account-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:8px;padding:10px;margin-top:6px;font-size:13px;color:#065f46;text-align:center;">
+    Email: <strong id="logged-user-email"></strong>
   </div>
-  <p id="adm-status" style="color:#0d6e4c;font-size:13px;margin:8px 0 0;font-weight:bold;"></p>
 </div>
       <button onclick="handleLogout()" style="margin-top:12px;background:#dc2626;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">Logout Karein</button>
   </div>
