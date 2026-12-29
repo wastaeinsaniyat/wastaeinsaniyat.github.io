@@ -167,8 +167,20 @@
     <span>👤 Account</span>
     <span style="font-size:12px;">▼</span>
   </button>
-  <div id="account-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:8px;padding:10px;margin-top:6px;font-size:13px;color:#065f46;text-align:center;">
-    Email: <strong id="logged-user-email"></strong>
+  <div id="account-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:10px;padding:12px;margin-top:6px;font-size:13px;color:#065f46;text-align:center;">
+    <div style="margin-bottom:10px;">Email: <strong id="logged-user-email"></strong></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button onclick="if(typeof showPanel==='function'){showPanel('deposit');}" style="background:#0d6e4c;color:#ffffff;border:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+        <span>💰</span><span>Deposit</span>
+      </button>
+      <button onclick="var w=document.getElementById('acc-withdraw-info');w.style.display=(w.style.display==='none'?'block':'none');" style="background:#eab308;color:#111827;border:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+        <span>💸</span><span>Withdrawal</span>
+      </button>
+    </div>
+    <div id="acc-withdraw-info" style="display:none;margin-top:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:13px;color:#065f46;">
+      <div>Withdraw PKR: <strong>Rs. 25,000</strong></div>
+      <div style="margin-top:2px;">Withdraw USDT: <strong>$0 USDT</strong></div>
+    </div>
   </div>
 </div>
       <button onclick="handleLogout()" style="margin-top:12px;background:#dc2626;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">Logout Karein</button>
