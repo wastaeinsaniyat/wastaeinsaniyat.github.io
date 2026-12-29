@@ -177,27 +177,38 @@
         <span>💸</span><span>Withdrawal</span>
       </button>
     </div>
-    <div id="acc-deposit-info" style="display:none;margin-top:10px;text-align:center;">
-      <div style="background:#f0fdf4;border-left:4px solid #0d6e4c;border-radius:8px;padding:10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
-        <div style="color:#0d6e4c;font-weight:bold;font-size:14px;">EasyPaisa</div>
-        <div style="font-size:12px;color:#374151;">Title: Ghulam Fareed</div>
-        <div style="font-size:13px;font-weight:bold;color:#111827;margin:2px 0 6px;">03452842126</div>
-        <button onclick="navigator.clipboard.writeText('03452842126');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:bold;cursor:pointer;">Number Copy Karein</button>
+    <div id="acc-deposit-info" style="display:none;margin-top:8px;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <button onclick="['dep-ep','dep-ubl','dep-usdt'].forEach(i=>document.getElementById(i).style.display=(i==='dep-ep'?(document.getElementById(i).style.display==='block'?'none':'block'):'none'));" style="background:#f0fdf4;border:1.5px solid #0d6e4c;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;">
+          <div style="font-size:16px;">📱</div>
+          <div style="font-size:11px;font-weight:bold;color:#0d6e4c;">EasyPaisa</div>
+        </button>
+        <button onclick="['dep-ep','dep-ubl','dep-usdt'].forEach(i=>document.getElementById(i).style.display=(i==='dep-ubl'?(document.getElementById(i).style.display==='block'?'none':'block'):'none'));" style="background:#f0fdf4;border:1.5px solid #0d6e4c;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;">
+          <div style="font-size:16px;">🏦</div>
+          <div style="font-size:11px;font-weight:bold;color:#0d6e4c;">UBL Bank</div>
+        </button>
+        <button onclick="['dep-ep','dep-ubl','dep-usdt'].forEach(i=>document.getElementById(i).style.display=(i==='dep-usdt'?(document.getElementById(i).style.display==='block'?'none':'block'):'none'));" style="background:#fffbeb;border:1.5px solid #eab308;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;">
+          <div style="font-size:16px;">🪙</div>
+          <div style="font-size:11px;font-weight:bold;color:#854d0e;">USDT</div>
+        </button>
       </div>
-      <div style="background:#f0fdf4;border-left:4px solid #0d6e4c;border-radius:8px;padding:10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
-        <div style="color:#0d6e4c;font-weight:bold;font-size:14px;">Bank Account</div>
-        <div style="font-size:12px;color:#374151;">Bank: United Bank Limited (UBL)</div>
-        <div style="font-size:12px;color:#374151;">Title: Ghulam Fareed</div>
-        <div style="font-size:12px;font-weight:bold;color:#111827;margin:2px 0 6px;">PK73UNIL0109000215522999</div>
-        <button onclick="navigator.clipboard.writeText('PK73UNIL0109000215522999');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:bold;cursor:pointer;">IBAN Copy Karein</button>
+
+      <div id="dep-ep" style="display:none;margin-top:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:12px;text-align:center;">
+        <div><strong>EasyPaisa</strong> • Ghulam Fareed</div>
+        <div style="font-weight:bold;color:#0d6e4c;margin:3px 0;">03452842126</div>
+        <button onclick="navigator.clipboard.writeText('03452842126');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">Copy Number</button>
       </div>
-      <div style="background:#fffbeb;border:1.5px solid #eab308;border-radius:8px;padding:10px;text-align:left;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="color:#0d6e4c;font-weight:bold;font-size:13px;">USDT (Binance / Crypto)</span>
-          <span style="background:#eab308;color:#111827;font-size:10px;font-weight:bold;padding:3px 6px;border-radius:4px;">Network: BEP20 (BSC)</span>
-        </div>
-        <div style="background:#fff;border:1px dashed #eab308;border-radius:6px;padding:6px;font-size:11px;word-break:break-all;color:#111827;margin-bottom:6px;">0x11303d163042eef8c630959fed019bf45d51e0a4</div>
-        <button onclick="navigator.clipboard.writeText('0x11303d163042eef8c630959fed019bf45d51e0a4');this.innerText='Copied!';" style="width:100%;background:#0d6e4c;color:#fff;border:none;border-radius:6px;padding:6px;font-size:12px;font-weight:bold;cursor:pointer;">Copy USDT Address</button>
+
+      <div id="dep-ubl" style="display:none;margin-top:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:12px;text-align:center;">
+        <div><strong>UBL Bank</strong> • Ghulam Fareed</div>
+        <div style="font-weight:bold;color:#0d6e4c;margin:3px 0;font-size:11px;">PK73UNIL0109000215522999</div>
+        <button onclick="navigator.clipboard.writeText('PK73UNIL0109000215522999');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">Copy IBAN</button>
+      </div>
+
+      <div id="dep-usdt" style="display:none;margin-top:6px;background:#fffbeb;border:1px solid #fde047;border-radius:8px;padding:8px;font-size:11px;text-align:center;">
+        <div><strong>USDT (BEP20 / BSC)</strong></div>
+        <div style="word-break:break-all;color:#111827;margin:3px 0;">0x11303d163042eef8c630959fed019bf45d51e0a4</div>
+        <button onclick="navigator.clipboard.writeText('0x11303d163042eef8c630959fed019bf45d51e0a4');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">Copy Address</button>
       </div>
     </div>
     <div id="acc-withdraw-info" style="display:none;margin-top:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:13px;color:#065f46;">
