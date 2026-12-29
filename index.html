@@ -58,7 +58,7 @@
     <p id="auth-heading" style="color:#374151;font-weight:bold;margin:0 0 16px;">Member Login</p>
     <form onsubmit="handleAuth(event)" style="display:flex;flex-direction:column;gap:12px;">
       <input id="auth-email" type="email" placeholder="Apni Email likhein" required style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
-      <input id="auth-pass" type="password" placeholder="Password likhein (kam az kam 6 huroof)" required minlength="6" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+      <input id="auth-pass" type="password" placeholder="Password (6 se 10 huroof)" required minlength="6" maxlength="10" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
       <button id="auth-submit-btn" type="submit" style="background:#0d6e4c;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">Login Karein</button>
     </form>
     <p id="auth-error" style="color:#dc2626;font-size:13px;margin:10px 0 0;"></p>
