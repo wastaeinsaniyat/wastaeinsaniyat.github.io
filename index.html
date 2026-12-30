@@ -1600,7 +1600,11 @@ window.addEventListener("DOMContentLoaded", function() {
 
   function syncAuthUI() {
     var uidEl = document.getElementById("topUserUid");
-    var isOut = !uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "";
+    var fbUser = (window.firebaseAuth && window.firebaseAuth.currentUser) ? window.firebaseAuth.currentUser : null;
+    if (fbUser && uidEl && (uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "")) {
+      uidEl.innerText = "WI-" + fbUser.uid.substring(0, 6).toUpperCase();
+    }
+    var isOut = !fbUser && (!uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "");
     var authHeading = document.getElementById("auth-heading");
     var authBox = document.getElementById("auth-box") || (authHeading && authHeading.parentElement);
     var home = document.getElementById("panel-home");
@@ -1623,6 +1627,9 @@ window.addEventListener("DOMContentLoaded", function() {
       if (bnav) bnav.style.removeProperty("display");
       if (bwrap) bwrap.style.removeProperty("display");
       if (profileBar) profileBar.style.removeProperty("display");
+      if (home && my && home.style.display === "none" && my.style.display === "none") {
+        home.style.setProperty("display", "block", "important");
+      }
     }
 
     var isCreate = (window.wiAuthMode === "signup");
