@@ -1516,3 +1516,27 @@ window.addEventListener("DOMContentLoaded", function() {
   });
 })();
 </script>
+
+<script>
+(function() {
+  var origOpen = window.openBoxTab;
+  window.openBoxTab = function(tab) {
+    try { localStorage.setItem("wi_active_tab_" + location.pathname, tab); } catch(e) {}
+    if (typeof origOpen === "function") origOpen(tab);
+  };
+  function restoreSavedTab() {
+    try {
+      var savedTab = localStorage.getItem("wi_active_tab_" + location.pathname);
+      if (savedTab && savedTab !== "home" && typeof window.openBoxTab === "function") {
+        window.openBoxTab(savedTab);
+      }
+    } catch(e) {}
+  }
+  window.addEventListener("DOMContentLoaded", restoreSavedTab);
+  window.addEventListener("load", function() {
+    restoreSavedTab();
+    setTimeout(restoreSavedTab, 200);
+    setTimeout(restoreSavedTab, 600);
+  });
+})();
+</script>
