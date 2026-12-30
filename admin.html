@@ -957,6 +957,9 @@
     };
 
     window.adminVerifyWallet = async function() {
+  const db = window.wiDb;
+  const { query, where, collection, getDocs, doc, updateDoc } = window;
+  if (!db) { alert("Database abhi load ho raha hai, 2 second baad dobara click karein."); return; }
         const mUid = document.getElementById('admVerifyUid').value.trim();
         const mEmail = document.getElementById('admVerifyEmail').value.trim().toLowerCase();
         const msgEl = document.getElementById('admVerifyMsg');
