@@ -700,26 +700,21 @@
         
     function openBoxTab(tab) {
     try { localStorage.setItem("wi_active_tab_" + location.pathname, tab); } catch(e) {}
-        document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
-        var ab = document.getElementById('btn-' + tab);
-        if (ab) ab.classList.add('active');
-
-        document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
-        if (tab === 'my') {
-        document.body.classList.add('my-tab-open');
-            if (typeof showPanel === 'function') showPanel('my');
-        } else {
-        document.body.classList.remove('my-tab-open');
-            if (typeof showPanel === 'function') showPanel('home');
-            var target = document.getElementById('boxtab-' + tab);
-            if (target) target.style.display = 'block';
-        }
-    });
-        var target = document.getElementById('boxtab-' + tab);
-        if (target) target.style.display = 'block';
+    document.querySelectorAll(".bottom-nav button").forEach(function(b) { b.classList.remove("active"); });
+    var ab = document.getElementById("btn-" + tab);
+    if (ab) ab.classList.add("active");
+    document.querySelectorAll(".box-tab-card").forEach(function(el) { el.style.display = "none"; });
+    if (tab === "my") {
+        document.body.classList.add("my-tab-open");
+        if (typeof showPanel === "function") showPanel("my");
+    } else {
+        document.body.classList.remove("my-tab-open");
+        if (typeof showPanel === "function") showPanel("home");
+        var target = document.getElementById("boxtab-" + tab);
+        if (target) target.style.display = "block";
     }
-    
-    
+}
+
     let isMasked = false;
     let realName = "Member User";
     
