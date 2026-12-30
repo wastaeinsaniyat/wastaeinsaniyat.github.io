@@ -1329,12 +1329,12 @@ window.addEventListener("DOMContentLoaded", function() {
       if (bnav) bnav.style.setProperty("display", "none", "important");
       if (bwrap) bwrap.style.setProperty("display", "none", "important");
       if (walletBox) walletBox.style.setProperty("display", "none", "important");
-      if (profileBar && !profileBar.contains(authBox)) profileBar.style.setProperty("display", "none", "important");
+      var uidCard = uidEl && uidEl.closest("div[style*=\"border\"]"); if (uidCard && !uidCard.contains(authBox)) uidCard.style.setProperty("display", "none", "important");
     } else {
       if (authBox) authBox.style.setProperty("display", "none", "important");
       if (bnav) bnav.style.removeProperty("display");
       if (bwrap) bwrap.style.removeProperty("display");
-      if (profileBar) profileBar.style.removeProperty("display");
+      var uidCard = uidEl && uidEl.closest("div[style*=\"border\"]"); if (uidCard) uidCard.style.removeProperty("display");
     }
 
     var passInp = document.getElementById("auth-pass");
