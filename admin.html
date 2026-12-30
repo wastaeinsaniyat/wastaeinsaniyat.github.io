@@ -1537,6 +1537,10 @@ const L = document.getElementById("wi-wd-list");
 const D = document.getElementById("wi-wd-detail");
 
 if (L && D) {
+  if (!db) {
+    L.innerHTML = '<div style="color:#ef4444;font-size:12px;">Firebase connect nahi hua.</div>';
+  } else {
+  L.innerHTML = '<div style="color:#9ca3af;font-size:12px;">Loading requests...</div>';
   const q = query(collection(db, "withdrawals"), where("status", "==", "pending"));
   onSnapshot(q, (snap) => {
     L.innerHTML = "";
@@ -1597,6 +1601,9 @@ if (L && D) {
       };
       L.appendChild(r);
     });
+  }, (err) => {
+    L.innerHTML = '<div style="color:#ef4444;font-size:12px;">Error: ' + err.message + '</div>';
   });
+  }
 }
 </script>
