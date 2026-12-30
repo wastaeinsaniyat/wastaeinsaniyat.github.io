@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wasta.e.insaniyat | Insaniyat Ki Khidmat</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; padding-bottom: 95px; }
+        header { background: linear-gradient(135deg, #0d6e4c, #198754); color: white; padding: 28px 15px; text-align: center; border-bottom: 4px solid #e0a800; }
+        header h1 { font-size: 2rem; margin-bottom: 6px; }
+        .container { max-width: 680px; margin: 22px auto; padding: 0 15px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-top: 4px solid #0d6e4c; text-align: center; }
+        .card h3 { color: #0d6e4c; margin-bottom: 8px; font-size: 1.3rem; }
+        .banner-img { width: 100%; height: auto; max-height: 420px; object-fit: contain; background: #f8fbf9; border-radius: 8px; margin-bottom: 14px; border: 2px solid #e0a800; }
+
+        .bottom-wrap { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 0 10px 10px; pointer-events: none; }
+        .popup-panel { display: none; pointer-events: auto; max-width: 680px; margin: 0 auto 8px; background: #ffffff; color: #333; border-radius: 12px; padding: 18px; border: 2px solid #e0a800; box-shadow: 0 -6px 22px rgba(0,0,0,0.28); text-align: center; max-height: 72vh; overflow-y: auto; }
+        .bottom-nav { pointer-events: auto; background: #000000; border: 1.5px solid #e0a800; border-radius: 12px; padding: 11px 6px; margin: 0 auto; max-width: 680px; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 2px; box-shadow: 0 -4px 14px rgba(0,0,0,0.35); }
+        .bottom-nav button, .bottom-nav a { background: none; border: none; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 0.76rem; padding: 4px 3px; cursor: pointer; white-space: nowrap; flex: 1; text-align: center; }
+        .bottom-nav button:hover, .bottom-nav a:hover, .bottom-nav button.active { color: #e0a800; }
+        .bottom-nav span { color: #666666; font-weight: bold; font-size: 0.75rem; }
+
+        .donate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .acc-box { background: #f8fbf9; border: 1px solid #d1e7dd; border-left: 5px solid #0d6e4c; padding: 12px; border-radius: 8px; text-align: center; }
+        .acc-box h4 { color: #0d6e4c; margin-bottom: 4px; font-size: 1.05rem; }
+        .acc-num { font-size: 0.98rem; font-weight: bold; color: #1c2826; margin: 5px 0; word-break: break-all; }
+        .work-box { background: #f8fbf9; border: 1px solid #d1e7dd; border-left: 5px solid #e0a800; padding: 14px; border-radius: 8px; text-align: left; margin-top: 10px; }
+        .work-box h4 { color: #0d6e4c; margin-bottom: 4px; font-size: 1.02rem; }
+        .badge { display: inline-block; background: #198754; color: white; font-size: 0.76rem; padding: 2px 9px; border-radius: 12px; font-weight: bold; margin-bottom: 6px; }
+        .copy-btn { background: #198754; color: white; border: none; padding: 6px 13px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 5px; }
+        .btn { display: inline-block; background: #0d6e4c; color: white; padding: 10px 18px; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 5px; border: 2px solid #e0a800; font-size: 0.88rem; }
+        .wa-btn { background: #25d366; border-color: #128c7e; color: white; }
+        footer { text-align: center; padding: 14px; color: #666; font-size: 0.82rem; }
+    
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
+</style>
+
+<style>
+  .bottom-wrap {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    z-index: 9999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #111827 !important;
+    border-top: 2px solid #eab308 !important;
+  }
+  .bottom-nav {
+    position: static !important;
+    margin: 0 auto !important;
+    max-width: 600px !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  body {
+    padding-bottom: 70px !important;
+  }
+</style>
+
+
+    <style>
+      body.logged-out-state #custom-top-profile { display: none !important; }
+    </style>
+    
+
+    <style id="hide-middle-banner-style">
+      header { display: none !important; }
+      #top-uid-bar, div:has(> #copy-uid-btn), div:has(> button[onclick*="copyUid"]) { display: none !important; }
+    </style>
+    
+
+    <style id="hide-uid-box-style">
+      div:has(#my-uid-display), div:has([data-hide-box="1"]) { display: none !important; }
+    </style>
+    
+
+    <style id="my-bottom-pos">
+      body.my-tab-open main,
+      body.my-tab-open .wallet-summary,
+      body.my-tab-open div:has(> div > div:contains("Account Bal")) {
+        display: none !important;
+      }
+      #panel-my.active {
+        position: fixed !important;
+        bottom: 44px !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        left: 10px !important;
+        right: 10px !important;
+        max-width: 500px !important;
+        margin: 0 auto !important;
+        z-index: 999 !important;
+        max-height: 75vh !important;
+        overflow-y: auto !important;
+      }
+    </style>
+    
+</head>
+<body>
+
+    <!-- TOP HEADER & PROFILE CARD (TREASURE STYLE) -->
+    <div id="custom-top-profile" style="background:linear-gradient(135deg,#0d151c 0%,#183b36 55%,#7c685e 100%);color:#fff;font-family:sans-serif;padding-bottom:16px;border-bottom:1px solid #333;">
+      <!-- Top Black Navbar -->
+      <div style="background:#000;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:linear-gradient(45deg,#00ffcc,#007bff);color:#000;font-weight:900;padding:4px 8px;border-radius:6px;font-size:14px;">WI</span>
+          <div>
+            <div style="font-weight:bold;font-size:15px;letter-spacing:0.5px;">WASTA-E-INSANIYAT</div>
+            <div style="font-size:9px;color:#aaa;letter-spacing:1.5px;">GLOBAL PLATFORM</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;font-size:20px;">
+          <span style="position:relative;cursor:pointer;" onclick="alert('No new notifications')">🔔<span style="position:absolute;top:0;right:-2px;width:8px;height:8px;background:#ff4d4d;border-radius:50%;"></span></span>
+          <span style="cursor:pointer;" onclick="alert('Language: English / Urdu')">🌐</span>
+          <span style="cursor:pointer;font-size:24px;font-weight:bold;" onclick="toggleSideDrawer()">☰</span>
+        </div>
+      </div>
+
+      <!-- Profile Section -->
+      <div style="padding:18px 16px 6px 16px;display:flex;align-items:center;gap:16px;position:relative;">
+        <div style="position:relative;width:68px;height:68px;">
+          <span style="position:absolute;top:-16px;left:-8px;font-size:28px;transform:rotate(-20deg);">👑</span>
+          <div style="width:68px;height:68px;border-radius:50%;background:#1e293b;border:2px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;">👤</div>
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:bold;margin-bottom:6px;">
+            <span id="topUserName">Member User</span>
+            <span id="eyeToggleBtn" onclick="toggleMaskInfo()" style="cursor:pointer;font-size:18px;opacity:0.85;">👁️</span>
+          </div>
+          <div style="font-size:15px;font-weight:bold;color:#e2e8f0;">
+            UID: <span id="topUserUid">WI-474ZAO</span>
+          </div>
+        </div>
+        <div style="font-size:22px;opacity:0.8;cursor:pointer;" onclick="alert('Daily Check-in Completed!')">📅</div>
+      </div>
+
+      
+          <span style="font-size:18px;color:#aaa;">›</span>
+        </div>
+        <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(0,255,204,0.4);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:15px;font-weight:bold;">2,040</div>
+            <div style="font-size:13px;color:#ccc;">Points</div>
+          </div>
+          <span style="font-size:18px;color:#aaa;">›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 LINES SIDE DRAWER MENU -->
+    <div id="sideDrawerMenu" style="display:none;position:fixed;top:0;right:0;width:250px;height:100%;background:#0a0a0a;border-left:1.5px solid #f5c542;z-index:9999;padding:20px;color:#fff;box-shadow:-5px 0 20px rgba(0,0,0,0.8);">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:12px;margin-bottom:15px;">
+        <strong style="color:#f5c542;">Menu</strong>
+        <span onclick="toggleSideDrawer()" style="cursor:pointer;font-size:20px;">✕</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;">
+        <span style="cursor:pointer;" onclick="openBoxTab('home');toggleSideDrawer();">🏠 Home</span>
+        <span style="cursor:pointer;" onclick="openBoxTab('stake');toggleSideDrawer();">📈 Stake</span>
+        <span style="cursor:pointer;" onclick="openBoxTab('assets');toggleSideDrawer();">💼 Assets</span>
+        <span style="cursor:pointer;" onclick="openBoxTab('members');toggleSideDrawer();">👥 Members</span>
+        <span style="cursor:pointer;" onclick="showPanel('my');toggleSideDrawer();">⚙️ My / Settings</span>
+      </div>
+    </div>
+    
+
+<div id="auth-gate" style="position:fixed;inset:0;background:#0d6e4c;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;">
+  <div style="background:#ffffff;border-radius:16px;padding:24px;max-width:380px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-align:center;">
+    <h2 style="color:#0d6e4c;margin:0 0 4px;">wasta.e.insaniyat</h2>
+    <p id="auth-heading" style="color:#374151;font-weight:bold;margin:0 0 16px;">🔐 Member Login</p>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input id="auth-email" type="email" placeholder="📧 Enter your email" required style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+      <input id="auth-phone" type="tel" placeholder="📱 Enter your mobile number" style="display:none;width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+    <input id="auth-pass" type="password" placeholder="🔒 Password (6 to 10 characters)" required minlength="6" maxlength="10" style="padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;">
+      <button id="auth-submit-btn" type="button" onclick="handleAuth(event)" style="background:#0d6e4c;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">🚀 Login</button>
+    </div>
+    <p id="auth-error" style="color:#dc2626;font-size:13px;margin:10px 0 0;"></p>
+    <button id="auth-toggle-link" onclick="toggleAuthMode()" style="background:none;border:none;color:#0d6e4c;text-decoration:underline;margin-top:14px;font-size:14px;cursor:pointer;">🆕 Don't have an account? Sign Up</button>
+  </div>
+</div>
+
+
+
+<div id="live-admin-updates" style="display:none;max-width:600px;margin:12px auto;background:#ecfdf5;border:1.5px solid #0d6e4c;border-radius:12px;padding:14px;font-family:sans-serif;text-align:center;">
+  <div style="color:#0d6e4c;font-weight:bold;font-size:15px;margin-bottom:4px;">Zaroori Elaan / Notice</div>
+  <div id="live-notice-text" style="color:#1f2937;font-size:14px;margin-bottom:10px;"></div>
+  <div style="background:#fff;padding:10px;border-radius:8px;border:1px solid #a7f3d0;">
+    <div id="live-method-text" style="font-size:13px;color:#065f46;font-weight:bold;"></div>
+    <div id="live-acc-text" style="font-size:16px;color:#0d6e4c;font-weight:bold;margin-top:2px;"></div>
+  </div>
+</div>
+
+    <header>
+        <h1>wasta.e.insaniyat</h1>
+        <p>🤝 Serving Humanity & Supporting Those in Need</p>
+    </header>
+
+    <div class="container">
+        <div id="panel-home">
+<div id="home-uid-bar" style="max-width:600px;margin:10px auto 0 auto;padding:0 12px;font-family:sans-serif;">
+  <div style="display:none !important;" 
+    <span style="font-size:13px;color:#065f46;">🆔 My UID: <strong id="user-uid-display">Loading...</strong></span>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('user-uid-display').innerText);this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:bold;cursor:pointer;">📋 Copy UID</button>
+  </div>
+</div>
+<div id="home-wallet-card" style="max-width:600px;margin:10px auto;padding:0 12px;font-family:sans-serif;">
+  <div style="background:#111827;border:2px solid #eab308;border-radius:14px;padding:12px 6px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+    <div style="border-right:1px solid #374151;padding:0 4px;">
+      <div style="font-size:0.68rem;color:#9ca3af;margin-bottom:4px;">Account Bal</div>
+      <div style="font-size:0.88rem;font-weight:700;color:#4ade80;">Rs. 25,000</div>
+    </div>
+    <div style="border-right:1px solid #374151;padding:0 4px;">
+      <div style="font-size:0.68rem;color:#9ca3af;margin-bottom:4px;">Withdraw PKR</div>
+      <div style="font-size:0.88rem;font-weight:700;color:#4ade80;">Rs. 25,000</div>
+    </div>
+    <div style="border-right:1px solid #374151;padding:0 4px;">
+      <div style="font-size:0.68rem;color:#9ca3af;margin-bottom:4px;">USDT Wallet</div>
+      <div style="font-size:0.88rem;font-weight:700;color:#4ade80;">$7 USDT</div>
+    </div>
+    <div style="padding:0 4px;">
+      <div style="font-size:0.68rem;color:#9ca3af;margin-bottom:4px;">Withdraw USDT</div>
+      <div style="font-size:0.88rem;font-weight:700;color:#4ade80;">$0 USDT</div>
+    </div>
+  </div>
+</div>
+
+    
+
+  
+</div>
+<div id="panel-my" style="display:none;max-width:600px;margin:14px auto;padding:0 12px 90px 12px;">
+<div id="my-account-box" style="margin:14px 0;font-family:sans-serif;">
+    <button onclick="var m=document.getElementById('settings-dropdown');m.style.display=(m.style.display==='none'?'block':'none');" style="width:100%;background:#ffffff;color:#0d6e4c;border:1.5px solid #0d6e4c;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+      <span>⚙️ Settings</span>
+      <span style="font-size:12px;">▼</span>
+    </button>
+    <div id="settings-dropdown" style="display:none;background:#f0fdf4;border:1.5px solid #0d6e4c;border-top:none;border-radius:0 0 12px 12px;padding:14px;text-align:center;margin-top:-4px;">
+      <div id="account-menu-item" style="margin:8px 0;text-align:left;">
+        <button onclick="var a=document.getElementById('account-details-box');a.style.display=(a.style.display==='none'?'block':'none');" style="width:100%;background:#ffffff;color:#0d6e4c;border:1.5px solid #0d6e4c;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+          <span>👤 Account</span>
+          <span style="font-size:12px;">▼</span>
+        </button>
+        <div id="account-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:10px;padding:12px;margin-top:6px;font-size:13px;color:#065f46;text-align:center;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button onclick="var d=document.getElementById('acc-deposit-info');d.style.display=(d.style.display==='none'?'block':'none');" style="background:#0d6e4c;color:#ffffff;border:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+              <span>💰</span><span>Deposit</span>
+            </button>
+            <button onclick="var w=document.getElementById('acc-withdraw-info');w.style.display=(w.style.display==='none'?'block':'none');" style="background:#eab308;color:#111827;border:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+              <span>💸</span><span>Withdrawal</span>
+            </button>
+          </div>
+          <div id="acc-deposit-info" style="display:none;margin-top:8px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <button onclick="['dep-ep','dep-ubl','dep-usdt'].forEach(i=>document.getElementById(i).style.display=(i==='dep-ep'?(document.getElementById(i).style.display==='block'?'none':'block'):'none'));" style="background:#f0fdf4;border:1.5px solid #0d6e4c;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;">
+                <div style="font-size:16px;">📱</div>
+                <div style="font-size:11px;font-weight:bold;color:#0d6e4c;">EasyPaisa</div>
+              </button>
+              <button onclick="['dep-ep','dep-ubl','dep-usdt'].forEach(i=>document.getElementById(i).style.display=(i==='dep-ubl'?(document.getElementById(i).style.display==='block'?'none':'block'):'none'));" style="background:#f0fdf4;border:1.5px solid #0d6e4c;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;">
+                <div style="font-size:16px;">🏦</div>
+                <div style="font-size:11px;font-weight:bold;color:#0d6e4c;">UBL Bank</div>
+              </button>
+              <button onclick="['dep-ep','dep-ubl','dep-usdt'].forEach(i=>document.getElementById(i).style.display=(i==='dep-usdt'?(document.getElementById(i).style.display==='block'?'none':'block'):'none'));" style="background:#fffbeb;border:1.5px solid #eab308;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;">
+                <div style="font-size:16px;">🪙</div>
+                <div style="font-size:11px;font-weight:bold;color:#854d0e;">USDT</div>
+              </button>
+            </div>
+            <div id="dep-ep" style="display:none;margin-top:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:12px;text-align:center;">
+              <div><strong>EasyPaisa</strong> • Ghulam Fareed</div>
+              <div style="font-weight:bold;color:#0d6e4c;margin:3px 0;">03452842126</div>
+              <button onclick="navigator.clipboard.writeText('03452842126');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">📋 Copy Number</button>
+            </div>
+            <div id="dep-ubl" style="display:none;margin-top:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:12px;text-align:center;">
+              <div><strong>UBL Bank</strong> • Ghulam Fareed</div>
+              <div style="font-weight:bold;color:#0d6e4c;margin:3px 0;font-size:11px;">PK73UNIL0109000215522999</div>
+              <button onclick="navigator.clipboard.writeText('PK73UNIL0109000215522999');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">📋 Copy IBAN</button>
+            </div>
+            <div id="dep-usdt" style="display:none;margin-top:6px;background:#fffbeb;border:1px solid #fde047;border-radius:8px;padding:8px;font-size:11px;text-align:center;">
+              <div><strong>USDT (BEP20 / BSC)</strong></div>
+              <div style="word-break:break-all;color:#111827;margin:3px 0;">0x11303d163042eef8c630959fed019bf45d51e0a4</div>
+              <button onclick="navigator.clipboard.writeText('0x11303d163042eef8c630959fed019bf45d51e0a4');this.innerText='Copied!';" style="background:#0d6e4c;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;cursor:pointer;">📋 Copy Address</button>
+            </div>
+          </div>
+          <div id="acc-withdraw-info" style="display:none;margin-top:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:13px;color:#065f46;">
+            <div>Withdraw PKR: <strong>Rs. 25,000</strong></div>
+            <div style="margin-top:2px;">Withdraw USDT: <strong>$0 USDT</strong></div>
+          </div>
+        </div>
+      </div>
+      <div id="contact-menu-item" style="margin:8px 0;text-align:left;">
+        <button onclick="var c=document.getElementById('contact-details-box');c.style.display=(c.style.display==='none'?'block':'none');" style="width:100%;background:#ffffff;color:#0d6e4c;border:1.5px solid #0d6e4c;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+          <span>📞 Contact</span>
+          <span style="font-size:12px;">▼</span>
+        </button>
+        <div id="contact-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:10px;padding:10px;margin-top:6px;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <a href="https://wa.me" target="_blank" style="background:#25D366;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <span>💬</span><span>WhatsApp</span>
+            </a>
+            <a href="#telegram" onclick="alert('✈️ Telegram link will be added soon!');return false;" style="background:#0088cc;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <span>✈️</span><span>Telegram</span>
+            </a>
+            <a href="mailto:wastaeinsaniyat@gmail.com" style="background:#0d6e4c;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <span>✉️</span><span>Email</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <button onclick="handleLogout()" style="margin-top:12px;background:#dc2626;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">🚪 Logout</button>
+    </div>
+  </div>
+</div>
+<div class="bottom-wrap">
+        <div class="desktop-grid">
+<div id="panel-deposit" class="popup-panel">
+            <h3 style="color: #0d6e4c; margin-bottom: 4px;">Donation / Deposit Accounts</h3>
+            <p style="font-size: 0.85rem; color: #555;">Please deposit your donation into the accounts below:<br><span style="color:#0d6e4c; font-weight:500;">Apna atiya neeche diye gaye accounts mein deposit karein:</span></p>
+            <div class="donate-grid">
+                <div class="acc-box">
+                    <h4>EasyPaisa</h4>
+                    <p>Title: <strong>Ghulam Fareed</strong></p>
+                    <p class="acc-num" id="ep-num">03452842126</p>
+                    <button class="copy-btn" onclick="copyAcc('ep-num')">Number Copy Karein</button>
+                </div>
+                <div class="acc-box">
+                    <h4>Bank Account</h4>
+                    <p>Bank: <strong>United Bank Limited (UBL)</strong><br>Title: <strong>Ghulam Fareed</strong></p>
+                    <p class="acc-num" id="bk-num">PK73UNIL0109000215522999</p>
+                    <button class="copy-btn" onclick="copyAcc('bk-num')">IBAN Copy Karein</button>
+                </div>
+            </div>
+                <div style="background: #f4fbf8; border: 1px solid #0d6e4c; border-radius: 8px; padding: 10px; margin-top: 10px; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="color: #0d6e4c; font-size: 0.92rem;">USDT (Binance / Crypto)</strong>
+                <span style="background: #f1c40f; color: #000; font-size: 0.72rem; font-weight: bold; padding: 2px 6px; border-radius: 4px;">Network: BEP20 (BSC)</span>
+            </div>
+            <div style="font-size: 0.75rem; color: #333; word-break: break-all; background: #fff; padding: 6px; border: 1px dashed #aaa; border-radius: 4px; margin: 6px 0; font-family: monospace;">
+                0x11303d163042eef8c630959fed019bf45d51e0a4
+            </div>
+            <button onclick="navigator.clipboard.writeText('0x11303d163042eef8c630959fed019bf45d51e0a4'); this.innerText='Copied! ✓'; setTimeout(()=>this.innerText='Copy USDT Address', 2000);" style="width: 100%; background: #0d6e4c; color: #fff; border: none; padding: 7px; border-radius: 5px; font-size: 0.82rem; font-weight: bold; cursor: pointer;">
+                Copy USDT Address
+            </button>
+        </div>
+    </div>
+
+        <div id="panel-donors" class="popup-panel">
+        <h3 style="color: #0d6e4c; margin-bottom: 4px; font-size: 1.05rem;">Our Donors / Madad Dene Wale</h3>
+        <p style="font-size: 0.78rem; color: #555; margin-bottom: 8px;">Insaniyat ki khidmat mein taawun karne wale mukhlis afrad:</p>
+        <div style="max-height: 220px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 6px; background: #fafafa;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 0.85rem;">
+                <span style="font-weight: 600; color: #222;">1. Dr. Ghazala (Karachi)</span>
+                <span style="background: #0d6e4c; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: bold;">Rs. 25,000</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="panel-work" class="popup-panel">
+            <h3 style="color: #0d6e4c; margin-bottom: 4px;">Our Work / Hamara Kaam</h3>
+            <p style="font-size: 0.85rem; color: #555;">Aap ke taawun se mukammal kiye gaye falahi kaam aur un ke saboot:</p>
+            <div class="work-box">
+                <span class="badge">Completed • Rs. 25,000</span>
+                <h4>Bewah Khawateen ki Mali Imdad</h4>
+                <p style="font-size: 0.88rem; color: #444;">Mustahiq bewah khawateen ko mukammal izzat-e-nafs ke sath Rs. 2,500 mali imdad faraham ki gayi.</p>
+                <img src="receipt1.jpg" alt="" onerror="this.style.display='none'" style="max-width: 100%; border-radius: 6px; margin-top: 8px; border: 1px solid #ccc;">
+            </div>
+        </div>
+
+        <div id="panel-contact" class="popup-panel">
+            <h3 style="color: #0d6e4c; margin-bottom: 6px;">Contact Us / Rabta Karein</h3>
+            <p style="font-size: 0.88rem; color: #444; margin-bottom: 10px;">Insaniyat ki khidmat ke is safar mein hamara sath dein. Madad, mashware ya donation ki raseed bhejne ke liye rabta karein:</p>
+            <a href="https://wa.me/923452842126/923452842126" target="_blank" class="btn wa-btn">WhatsApp Par Rabta Karein</a>
+            <a href="mailto:wastaeinsaniyat@gmail.com" class="btn">Gmail Par Email Bhejein</a>
+        </div>
+
+        </div>
+</div><div style="border-">
+
+
+
+
+
+    <div id="boxtab-stake" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Stake</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ke active staking plans aur daily rewards yahan show honge.</p>
+    </div>
+    <div id="boxtab-assets" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Assets</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ke wallet balance aur assets ki mukammal tafseel.</p>
+    </div>
+    <div id="boxtab-members" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Members</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ki referral team aur members ki list.</p>
+    </div>
+    
+    <div id="boxtab-wallet" style="margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 8px 0;color:#f5c542;">Withdrawal Wallet Address</h4>
+        <input type="text" id="memWalletInput" placeholder="Enter Withdrawal Wallet Address (TRC-20)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #444;background:#181818;color:#fff;box-sizing:border-box;">
+        <button onclick="saveMemberWallet()" style="width:100%;padding:10px;background:#f5c542;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Save Wallet Address</button>
+        <p id="walletVerifyStatus" style="margin:8px 0 0 0;font-size:13px;font-weight:bold;color:#ffc107;"></p>
+    </div>
+    
+    </div>
+<nav class="bottom-nav">
+            <button onclick="openBoxTab('home')" id="btn-home" class="active">Home</button>
+            <span>|</span>
+            <button onclick="openBoxTab('stake')" id="btn-stake">Stake</button>
+            <span>|</span>
+            <button onclick="openBoxTab('assets')" id="btn-assets">Assets</button>
+            <span>|</span>
+            <button onclick="openBoxTab('members')" id="btn-members">Members</button>
+            <span>|</span>
+            <button onclick="openBoxTab('my')" id="btn-my">My</button>
+        </nav>
+    </div>
+
+    <script>
+        
+    function openBoxTab(tab) {
+        document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+        var ab = document.getElementById('btn-' + tab);
+        if (ab) ab.classList.add('active');
+
+        document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+        if (tab === 'my') {
+        document.body.classList.add('my-tab-open');
+            if (typeof showPanel === 'function') showPanel('my');
+        } else {
+        document.body.classList.remove('my-tab-open');
+            if (typeof showPanel === 'function') showPanel('home');
+            var target = document.getElementById('boxtab-' + tab);
+            if (target) target.style.display = 'block';
+        }
+    });
+        var target = document.getElementById('boxtab-' + tab);
+        if (target) target.style.display = 'block';
+    }
+    
+    
+    let isMasked = false;
+    let realName = "Member User";
+    let realUid = "WI-474ZAO";
+
+    function toggleSideDrawer() {
+        const d = document.getElementById('sideDrawerMenu');
+        if (d) d.style.display = (d.style.display === 'none' || !d.style.display) ? 'block' : 'none';
+    }
+
+    function toggleMaskInfo() {
+        isMasked = !isMasked;
+        document.getElementById('topUserName').innerText = isMasked ? "*************" : realName;
+        document.getElementById('topUserUid').innerText = isMasked ? "*********" : realUid;
+        document.getElementById('eyeToggleBtn').innerText = isMasked ? "🙈" : "👁️";
+    }
+    
+    function showPanel(name) {
+  var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else {
+        document.body.classList.remove('my-tab-open'); mp.classList.remove("active-my"); } }
+  var hdr = document.querySelector("header"); if (hdr) hdr.style.display = (name === "my") ? "none" : "";
+  var hp = document.getElementById("panel-home"); if (hp) hp.style.display = (name === "home") ? "block" : "none";
+            var panels = ['deposit', 'donors', 'work', 'contact','my'];
+            var btns = ['home', 'deposit', 'donors', 'work', 'contact','my'];
+            btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
+
+            if (name === 'home') {
+                panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
+                document.getElementById('btn-home').classList.add('active');
+                return;
+            }
+
+            var target = document.getElementById('panel-' + name);
+            var isOpen = target.style.display === 'block';
+            panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
+
+            if (!isOpen) {
+                target.style.display = 'block';
+                document.getElementById('btn-' + name).classList.add('active');
+            } else {
+        document.body.classList.remove('my-tab-open');
+                document.getElementById('btn-home').classList.add('active');
+            }
+        }
+
+        function copyAcc(id) {
+            var num = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(num);
+            alert("Account number copy ho gaya: " + num);
+        }
+    </script>
+<style>
+  .bottom-nav { padding: 8px 6px !important; gap: 4px !important; justify-content: space-around !important; }
+  .bottom-nav button, .bottom-nav a { font-size: 11px !important; padding: 2px 3px !important; }
+  .bottom-nav span { font-size: 10px !important; opacity: 0.5; }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
+</style>
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQUNwhplovovDuCVFWjlT4li_UoD7Pdfw",
+    authDomain: "wasta-e-insaniyat.firebaseapp.com",
+    projectId: "wasta-e-insaniyat",
+    storageBucket: "wasta-e-insaniyat.firebasestorage.app",
+    messagingSenderId: "437369532268",
+    appId: "1:437369532268:web:ee816d1724e219e2098d49",
+    measurementId: "G-PKTP2944P6"
+  };
+
+  const ADMIN_EMAIL = "wastaeinsaniyat@gmail.com";
+  const IS_ADMIN_PAGE = window.location.pathname.includes("admin.html");
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let isSignUp = false;
+  window.toggleAuthMode = () => {
+    const ph = document.getElementById("auth-phone");
+    if (ph) ph.style.display = !isSignUp ? "block" : "none";
+    isSignUp = !isSignUp;
+    document.getElementById("auth-heading").innerText = isSignUp ? (IS_ADMIN_PAGE ? "🔑 Set Admin Password" : "📝 Create New Account") : (IS_ADMIN_PAGE ? "🔐 Admin Login" : "🔐 Member Login");
+    document.getElementById("auth-submit-btn").innerText = isSignUp ? "✨ Create Account" : "🚀 Login";
+    document.getElementById("auth-toggle-link").innerText = isSignUp ? "🔑 Already have an account? Login" : "🆕 Don't have an account? Sign Up";
+    document.getElementById("auth-error").innerText = "";
+  };
+
+  window.handleAuth = async () => {
+    const email = document.getElementById("auth-email").value.trim();
+    const pass = document.getElementById("auth-pass").value;
+    const errBox = document.getElementById("auth-error");
+    if (!email || pass.length < 6) {
+      errBox.innerText = "⚠️ Please enter a valid email and a 6–10 character password!";
+      return;
+    }
+    if (IS_ADMIN_PAGE && email.toLowerCase() !== ADMIN_EMAIL) {
+      errBox.innerText = "⛔ Access Denied! Only Admin (" + ADMIN_EMAIL + ") is allowed.";
+      return;
+    }
+    errBox.innerText = "⏳ Please wait...";
+    try {
+      if (isSignUp) {
+        const phone = document.getElementById("auth-phone").value.trim();
+        if (phone.length < 10) {
+          errBox.style.color = "#dc2626";
+          errBox.innerText = "⚠️ Please enter a valid mobile number!";
+          return;
+        }
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "users", cred.user.uid), { email, phone, createdAt: new Date().toISOString() }, { merge: true });
+        if (email.toLowerCase() !== ADMIN_EMAIL) {
+          await sendEmailVerification(cred.user);
+          await signOut(auth);
+          errBox.style.color = "#0d6e4c";
+          errBox.innerText = "📩 Verification link sent to your Gmail! Please open your Gmail, click the link, and then Login.";
+          return;
+        }
+      } else {
+        document.body.classList.remove('my-tab-open');
+        const loginCred = await signInWithEmailAndPassword(auth, email, pass);
+        if (email.toLowerCase() !== ADMIN_EMAIL && !loginCred.user.emailVerified) {
+          await sendEmailVerification(loginCred.user);
+          await signOut(auth);
+          errBox.style.color = "#dc2626";
+          errBox.innerText = "⚠️ Gmail not verified yet! We sent a new verification link to your Gmail. Please click it first.";
+          return;
+        }
+      }
+    } catch (err) {
+      errBox.innerText = err.message;
+    }
+  };
+
+  window.handleLogout = () => signOut(auth);
+
+  window.saveAdminData = async () => {
+    const method = document.getElementById("adm-method").value.trim();
+    const accNum = document.getElementById("adm-number").value.trim();
+    const notice = document.getElementById("adm-notice").value.trim();
+    const st = document.getElementById("adm-status");
+    st.innerText = "Save ho raha hai...";
+    try {
+      await setDoc(doc(db, "settings", "siteData"), { method, accNum, notice }, { merge: true });
+      st.innerText = "Kamyabi se Update ho gaya!";
+    } catch (e) {
+      st.innerText = "Error: " + e.message;
+    }
+  };
+
+  window.deleteAdminData = async () => {
+    const st = document.getElementById("adm-status");
+    st.innerText = "Delete ho raha hai...";
+    try {
+      await deleteDoc(doc(db, "settings", "siteData"));
+      document.getElementById("adm-method").value = "";
+      document.getElementById("adm-number").value = "";
+      document.getElementById("adm-notice").value = "";
+      st.innerText = "Data Delete kar diya gaya!";
+    } catch (e) {
+      st.innerText = "Error: " + e.message;
+    }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    const gate = document.getElementById("auth-gate");
+    
+    const adminBox = document.getElementById("green-admin-box");
+    if (user) {
+      if (IS_ADMIN_PAGE && user.email.toLowerCase() !== ADMIN_EMAIL) {
+        signOut(auth);
+        return;
+      }
+      gate.style.display = "none";
+      const pm = document.getElementById("panel-my"); if (pm) pm.style.removeProperty("display");
+      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.removeProperty("display");
+      
+      
+      const emEl = document.getElementById("logged-user-email"); if (emEl) emEl.innerText = user.email;
+      // Generate or load permanent Member UID (e.g. WI-482910)
+      const shortUid = "WI-" + user.uid.substring(0, 6).toUpperCase();
+      const uidEl = document.getElementById("user-uid-display");
+      if (uidEl) uidEl.innerText = shortUid;
+      setDoc(doc(db, "users", user.uid), { memberUid: shortUid, email: user.email }, { merge: true });
+
+      if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
+    } else {
+        document.body.classList.remove('my-tab-open');
+      gate.style.display = "flex";
+      
+      
+      if (adminBox) adminBox.style.setProperty("display", "none", "important");
+      const pm = document.getElementById("panel-my"); if (pm) pm.style.setProperty("display", "none", "important");
+      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.setProperty("display", "none", "important");
+      if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "🔐 Admin Login (Admin Only)";
+    }
+  });
+
+  onSnapshot(doc(db, "settings", "siteData"), (snap) => {
+    const liveCard = document.getElementById("live-admin-updates");
+    if (snap.exists()) {
+      const d = snap.data();
+      if (d.notice || d.accNum) {
+        liveCard.style.display = "block";
+        document.getElementById("live-notice-text").innerText = d.notice || "Koi naya elaan nahi.";
+        document.getElementById("live-method-text").innerText = d.method || "Account";
+        document.getElementById("live-acc-text").innerText = d.accNum || "";
+      } else {
+        document.body.classList.remove('my-tab-open');
+        liveCard.style.display = "none";
+      }
+      if (document.getElementById("adm-method")) {
+        document.getElementById("adm-method").value = d.method || "";
+        document.getElementById("adm-number").value = d.accNum || "";
+        document.getElementById("adm-notice").value = d.notice || "";
+      }
+    } else {
+        document.body.classList.remove('my-tab-open');
+      liveCard.style.display = "none";
+    }
+  });
+</script>
+
+
+
+</div>
+<style>
+  .bottom-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .popup-panel {
+    width: 92% !important;
+    margin: 0 auto 8px auto !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding: 10px 4px !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav button, .bottom-nav a {
+    font-size: 10.5px !important;
+    padding: 0 2px !important;
+    margin: 0 !important;
+    letter-spacing: -0.3px !important;
+  }
+  .bottom-nav span {
+    font-size: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
+</style>
+<style>
+  #panel-deposit {
+    max-height: 72vh !important;
+    overflow-y: auto !important;
+    padding: 12px !important;
+  }
+  #panel-deposit h3 {
+    font-size: 1.05rem !important;
+    margin-bottom: 4px !important;
+  }
+  #panel-deposit p {
+    font-size: 0.78rem !important;
+    margin-bottom: 6px !important;
+  }
+  #panel-deposit > div {
+    padding: 8px 10px !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  #panel-deposit h4 {
+    font-size: 0.92rem !important;
+    margin: 2px 0 !important;
+  }
+  #panel-deposit button {
+    padding: 5px 12px !important;
+    font-size: 0.78rem !important;
+    margin-top: 4px !important;
+  }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
+</style>
+<style>
+  #panel-deposit {
+    max-height: 74vh !important;
+    overflow-y: auto !important;
+    padding: 10px 10px 14px 10px !important;
+  }
+  #panel-deposit h3 {
+    font-size: 1rem !important;
+    margin: 0 0 2px 0 !important;
+  }
+  #panel-deposit p {
+    font-size: 0.74rem !important;
+    line-height: 1.25 !important;
+    margin: 2px 0 !important;
+  }
+  #panel-deposit > div {
+    padding: 6px 8px !important;
+    margin: 6px 0 !important;
+  }
+  #panel-deposit h4 {
+    font-size: 0.88rem !important;
+    margin: 0 0 2px 0 !important;
+  }
+  #panel-deposit button {
+    padding: 4px 10px !important;
+    font-size: 0.75rem !important;
+    margin-top: 3px !important;
+  }
+
+@media (min-width: 850px) {
+  body { padding-bottom: 30px; background: #eef3f1; }
+  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
+  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
+  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
+  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
+  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
+  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
+  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
+  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
+  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
+}
+</style>
+
+
+<style>
+  .bottom-nav, nav.bottom-nav, div.bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    z-index: 999999 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border-top: 2px solid #eab308 !important;
+  }
+  .bal-bar, .ticker-wrap, .ticker-bar {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 65px !important;
+  }
+</style>
+
+
+<style>
+  
+  .bottom-wrap > div:first-child:not(.bottom-nav) {
+    display: none !important;
+  }
+</style>
+
+
+<style>
+  #panel-my {
+    display: none !important;
+  }
+  #panel-my.active-my {
+    display: block !important;
+  }
+  #my-account-box {
+    position: static !important;
+    margin: 14px 0 !important;
+  }
+</style>
+
+
+<style>
+  #panel-my.active-my #my-account-box {
+    position: fixed !important;
+    bottom: 54px !important;
+    left: 12px !important;
+    right: 12px !important;
+    max-width: 576px !important;
+    margin: 0 auto !important;
+    z-index: 999998 !important;
+  }
+  div[style*="border:2px solid #eab308"]:empty,
+  div[style*="border: 2px solid #eab308"]:empty,
+  .bottom-wrap > div:not(.bottom-nav) {
+    display: none !important;
+  }
+</style>
+
+
+
+<script>
+  
+
+    window.saveMemberWallet = async function() {
+        const addr = document.getElementById('memWalletInput').value.trim();
+        const user = auth.currentUser;
+        if (!user) { alert("Pehle login karein!"); return; }
+        if (!addr) { alert("Wallet address likhein!"); return; }
+        await setDoc(doc(db, "users", user.uid), {
+            walletAddress: addr,
+            walletSubmittedAt: Date.now(),
+            walletVerified: false
+        }, { merge: true });
+        alert("Withdrawal address save ho gaya! Admin verification ya 48 ghantay mein auto-verify ho jayega.");
+    };
+
+    window.adminVerifyWallet = async function() {
+        const mUid = document.getElementById('admVerifyUid').value.trim();
+        const mEmail = document.getElementById('admVerifyEmail').value.trim().toLowerCase();
+        const msgEl = document.getElementById('admVerifyMsg');
+        if (!mUid || !mEmail) { alert("Member ki UID aur Gmail dono darj karein!"); return; }
+
+        const q = query(collection(db, "users"), where("memberUid", "==", mUid));
+        const snap = await getDocs(q);
+        let found = false;
+        for (const d of snap.docs) {
+            const data = d.data();
+            if (data.email && data.email.toLowerCase() === mEmail) {
+                await updateDoc(doc(db, "users", d.id), { walletVerified: true });
+                found = true;
+                msgEl.style.color = "#00ff88";
+                msgEl.innerText = "Success! Member (" + mUid + ") ka wallet address verify ho gaya.";
+            }
+        }
+        if (!found) {
+            msgEl.style.color = "#ff4d4d";
+            msgEl.innerText = "Error: UID aur Gmail match nahi hue!";
+        }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            onSnapshot(doc(db, "users", user.uid), async (docSnap) => {
+                if (!docSnap.exists()) return;
+                const data = docSnap.data();
+                const stEl = document.getElementById('walletVerifyStatus');
+                if (!stEl || !data.walletAddress) return;
+
+                const passed48h = data.walletSubmittedAt && (Date.now() - data.walletSubmittedAt >= 48 * 60 * 60 * 1000);
+                if (!data.walletVerified && passed48h) {
+                    await updateDoc(doc(db, "users", user.uid), { walletVerified: true });
+                    return;
+                }
+
+                if (data.walletVerified) {
+                    stEl.style.color = "#00ff88";
+                    stEl.innerText = "Wallet Address Successful: " + data.walletAddress;
+                } else {
+        document.body.classList.remove('my-tab-open');
+                    stEl.style.color = "#ffc107";
+                    stEl.innerText = "Pending Verification (" + data.walletAddress + ") - 48h mein auto-verify";
+                }
+            });
+        }
+    });
+    
+
+    onAuthStateChanged(auth, (u) => {
+        if (u) {
+            realName = u.displayName || (u.email ? u.email.split('@')[0] : "Member");
+            if (!isMasked && document.getElementById('topUserName')) {
+                document.getElementById('topUserName').innerText = realName;
+            }
+            onSnapshot(doc(db, "users", u.uid), (snap) => {
+                if (snap.exists() && snap.data().memberUid) {
+                    realUid = snap.data().memberUid;
+                    if (!isMasked && document.getElementById('topUserUid')) {
+                        document.getElementById('topUserUid').innerText = realUid;
+                    }
+                }
+            });
+        }
+    });
+    
+</script>
+
+
+
+
+
+    <script>
+    window.openBoxTab = function(tab) {
+        document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+        var ab = document.getElementById('btn-' + tab);
+        if (ab) ab.classList.add('active');
+
+        document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+        if (tab === 'my') {
+        document.body.classList.add('my-tab-open');
+            if (typeof showPanel === 'function') showPanel('my');
+        } else {
+        document.body.classList.remove('my-tab-open');
+            if (typeof showPanel === 'function') showPanel('home');
+            var target = document.getElementById('boxtab-' + tab);
+            if (target) target.style.display = 'block';
+        }
+    };
+    </script>
+    
+
+<script>
+window.openBoxTab = function(tab) {
+    document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+    var ab = document.getElementById('btn-' + tab);
+    if (ab) ab.classList.add('active');
+
+    document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+    var pm = document.getElementById('panel-my');
+    var topProf = document.getElementById('custom-top-profile');
+
+    if (tab === 'my') {
+        document.body.classList.add('my-tab-open');
+        if (pm) {
+            pm.classList.add('active');
+            pm.style.setProperty('display', 'block', 'important');
+        }
+        if (topProf) topProf.style.display = 'none';
+    } else {
+        document.body.classList.remove('my-tab-open');
+        if (pm) {
+            pm.classList.remove('active');
+            pm.style.display = 'none';
+        }
+        if (topProf) topProf.style.display = 'block';
+        var target = document.getElementById('boxtab-' + tab);
+        if (target) target.style.display = 'block';
+    }
+};
+</script>
