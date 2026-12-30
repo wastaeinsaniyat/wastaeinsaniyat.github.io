@@ -723,7 +723,9 @@
     let isMasked = false;
     let realName = "Member User";
     <script>
-    let realUid = "WI-474ZAO";
+    let realUid = (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase())
+      ? "WI-474ZAO"
+      : (userData && userData.customUid ? userData.customUid : ("WI-" + user.uid.substring(0, 6).toUpperCase()));
 
     function toggleSideDrawer() {
         const d = document.getElementById('sideDrawerMenu');
@@ -849,7 +851,9 @@
           return;
         }
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await setDoc(doc(db, "users", cred.user.uid), { email, phone, createdAt: new Date().toISOString() }, { merge: true });
+        const newMemberUid = "WI-" + cred.user.uid.substring(0, 6).toUpperCase();
+        const refBy = new URLSearchParams(window.location.search).get("ref") || localStorage.getItem("wi_ref_by") || "";
+        await setDoc(doc(db, "users", cred.user.uid), { email, phone, customUid: newMemberUid, referredBy: refBy, createdAt: new Date().toISOString() }, { merge: true });
         if (email.toLowerCase() !== ADMIN_EMAIL) {
           await sendEmailVerification(cred.user);
           await signOut(auth);
@@ -1537,6 +1541,38 @@ window.addEventListener("DOMContentLoaded", function() {
     restoreSavedTab();
     setTimeout(restoreSavedTab, 200);
     setTimeout(restoreSavedTab, 600);
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var refCode = params.get("ref");
+  if (refCode) {
+    try { localStorage.setItem("wi_ref_by", refCode); } catch(e) {}
+  }
+  function enforceAuthGate() {
+    var authModal = document.getElementById("auth-modal") || document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").closest("div[style*="fixed"], div[id*="auth"]"));
+    var isLoggedIn = false;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        if (localStorage.key(i).indexOf("firebase:authUser:") === 0) { isLoggedIn = true; break; }
+      }
+    } catch(e) {}
+    if (!isLoggedIn && authModal) {
+      authModal.style.display = "flex";
+      var toggleLink = document.getElementById("auth-toggle-link");
+      var heading = document.getElementById("auth-heading");
+      if (refCode && toggleLink && heading && heading.innerText.indexOf("Create") === -1) {
+        toggleLink.click();
+      }
+    }
+  }
+  window.addEventListener("DOMContentLoaded", enforceAuthGate);
+  window.addEventListener("load", function() {
+    enforceAuthGate();
+    setTimeout(enforceAuthGate, 300);
   });
 })();
 </script>
