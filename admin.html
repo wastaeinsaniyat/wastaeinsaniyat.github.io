@@ -266,7 +266,37 @@
         margin: 2px 0 0 0 !important;
         padding: 0 !important;
       }
-    </style></head>
+    </style><style id="strict-visibility">
+      body:not(.home-active) .strict-home-wallet,
+      body:not(.home-active) #home-wallet-card {
+        display: none !important;
+      }
+      body.home-active .strict-home-wallet,
+      body.home-active #home-wallet-card {
+        display: block !important;
+      }
+      #my-only-profile div {
+        margin-top: 0 !important;
+        margin-bottom: 2px !important;
+        line-height: 1.15 !important;
+      }
+    </style>
+    <script>
+      window.addEventListener("DOMContentLoaded", function() {
+        var isAdmin = window.location.pathname.includes("admin");
+        if (!isAdmin) document.body.classList.add("home-active");
+      });
+      document.addEventListener("click", function(e) {
+        var b = e.target.closest("button, a");
+        if (!b) return;
+        var t = (b.innerText || "").trim().toLowerCase();
+        if (t === "home") {
+          document.body.classList.add("home-active");
+        } else if (["stake", "assets", "verify", "members", "my"].includes(t)) {
+          document.body.classList.remove("home-active");
+        }
+      }, true);
+    </script></head>
 <body>
 
     <!-- TOP HEADER & PROFILE CARD (TREASURE STYLE) -->
