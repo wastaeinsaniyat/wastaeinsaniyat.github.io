@@ -478,6 +478,8 @@
         return;
       }
       gate.style.display = "none";
+      if (adminBox) adminBox.style.setProperty("display", "block", "important");
+      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.setProperty("display", "block", "important");
       
       
       const emEl = document.getElementById("logged-user-email"); if (emEl) emEl.innerText = user.email;
@@ -492,7 +494,8 @@
       gate.style.display = "flex";
       
       
-      if (adminBox) adminBox.style.display = "none";
+      if (adminBox) adminBox.style.setProperty("display", "none", "important");
+      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.setProperty("display", "none", "important");
       if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "🔐 Admin Login (Admin Only)";
     }
   });
