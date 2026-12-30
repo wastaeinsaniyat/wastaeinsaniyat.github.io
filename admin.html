@@ -292,7 +292,36 @@
 
 
 
-<div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:16px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center"></div></div>
+<div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:14px 6px;display:flex;justify-content:space-between;align-items:center;text-align:center;font-weight:bold;font-size:13px;">
+            <span onclick="openBoxTab('home')" style="flex:1;cursor:pointer;color:#f5c542;border-right:1px solid #444;">Home</span>
+            <span onclick="openBoxTab('stake')" style="flex:1;cursor:pointer;border-right:1px solid #444;">Stake</span>
+            <span onclick="openBoxTab('assets')" style="flex:1;cursor:pointer;border-right:1px solid #444;">Assets</span>
+            <span onclick="openBoxTab('verify')" style="flex:1;cursor:pointer;color:#00ffcc;border-right:1px solid #444;">Verify</span>
+            <span onclick="openBoxTab('members')" style="flex:1;cursor:pointer;border-right:1px solid #444;">Members</span>
+            <span onclick="showPanel('my')" style="flex:1;cursor:pointer;">My</span>
+        </div>
+    <div id="boxtab-stake" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Stake</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ke active staking plans aur daily rewards yahan show honge.</p>
+    </div>
+    <div id="boxtab-assets" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Assets</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ke wallet balance aur assets ki mukammal tafseel.</p>
+    </div>
+    <div id="boxtab-members" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Members</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ki referral team aur members ki list.</p>
+    </div>
+    
+    <div id="boxtab-verify" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 8px 0;color:#f5c542;">Address Verification (Admin Only)</h4>
+        <input type="text" id="admVerifyUid" placeholder="Enter Member UID (e.g. WI-474ZAO)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #444;background:#181818;color:#fff;box-sizing:border-box;">
+        <input type="email" id="admVerifyEmail" placeholder="Enter Member Gmail" style="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #444;background:#181818;color:#fff;box-sizing:border-box;">
+        <button onclick="adminVerifyWallet()" style="width:100%;padding:10px;background:#0d6e4c;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Verify Member Address</button>
+        <p id="admVerifyMsg" style="margin:8px 0 0 0;font-size:13px;font-weight:bold;"></p>
+    </div>
+    
+    </div>
 <nav class="bottom-nav">
             <button onclick="showPanel('home')" id="btn-home" class="active">Home</button>
             <span>|</span>
@@ -305,7 +334,15 @@
     </div>
 
     <script>
-        function showPanel(name) {
+        
+    function openBoxTab(tab) {
+        if (typeof showPanel === 'function') showPanel('home');
+        document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+        var target = document.getElementById('boxtab-' + tab);
+        if (target) target.style.display = 'block';
+    }
+    
+    function showPanel(name) {
   var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else { mp.classList.remove("active-my"); } }
   var hdr = document.querySelector("header"); if (hdr) hdr.style.display = (name === "my") ? "none" : "";
   var hp = document.getElementById("panel-home"); if (hp) hp.style.display = (name === "home") ? "block" : "none";
@@ -478,6 +515,8 @@
         return;
       }
       gate.style.display = "none";
+      const pm = document.getElementById("panel-my"); if (pm) pm.style.removeProperty("display");
+      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.removeProperty("display");
       
       
       const emEl = document.getElementById("logged-user-email"); if (emEl) emEl.innerText = user.email;
@@ -492,7 +531,9 @@
       gate.style.display = "flex";
       
       
-      if (adminBox) adminBox.style.display = "none";
+      if (adminBox) adminBox.style.setProperty("display", "none", "important");
+      const pm = document.getElementById("panel-my"); if (pm) pm.style.setProperty("display", "none", "important");
+      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.setProperty("display", "none", "important");
       if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "🔐 Admin Login (Admin Only)";
     }
   });
@@ -736,6 +777,69 @@
 
 <script>
   
+
+    window.saveMemberWallet = async function() {
+        const addr = document.getElementById('memWalletInput').value.trim();
+        const user = auth.currentUser;
+        if (!user) { alert("Pehle login karein!"); return; }
+        if (!addr) { alert("Wallet address likhein!"); return; }
+        await setDoc(doc(db, "users", user.uid), {
+            walletAddress: addr,
+            walletSubmittedAt: Date.now(),
+            walletVerified: false
+        }, { merge: true });
+        alert("Withdrawal address save ho gaya! Admin verification ya 48 ghantay mein auto-verify ho jayega.");
+    };
+
+    window.adminVerifyWallet = async function() {
+        const mUid = document.getElementById('admVerifyUid').value.trim();
+        const mEmail = document.getElementById('admVerifyEmail').value.trim().toLowerCase();
+        const msgEl = document.getElementById('admVerifyMsg');
+        if (!mUid || !mEmail) { alert("Member ki UID aur Gmail dono darj karein!"); return; }
+
+        const q = query(collection(db, "users"), where("memberUid", "==", mUid));
+        const snap = await getDocs(q);
+        let found = false;
+        for (const d of snap.docs) {
+            const data = d.data();
+            if (data.email && data.email.toLowerCase() === mEmail) {
+                await updateDoc(doc(db, "users", d.id), { walletVerified: true });
+                found = true;
+                msgEl.style.color = "#00ff88";
+                msgEl.innerText = "Success! Member (" + mUid + ") ka wallet address verify ho gaya.";
+            }
+        }
+        if (!found) {
+            msgEl.style.color = "#ff4d4d";
+            msgEl.innerText = "Error: UID aur Gmail match nahi hue!";
+        }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            onSnapshot(doc(db, "users", user.uid), async (docSnap) => {
+                if (!docSnap.exists()) return;
+                const data = docSnap.data();
+                const stEl = document.getElementById('walletVerifyStatus');
+                if (!stEl || !data.walletAddress) return;
+
+                const passed48h = data.walletSubmittedAt && (Date.now() - data.walletSubmittedAt >= 48 * 60 * 60 * 1000);
+                if (!data.walletVerified && passed48h) {
+                    await updateDoc(doc(db, "users", user.uid), { walletVerified: true });
+                    return;
+                }
+
+                if (data.walletVerified) {
+                    stEl.style.color = "#00ff88";
+                    stEl.innerText = "Wallet Address Successful: " + data.walletAddress;
+                } else {
+                    stEl.style.color = "#ffc107";
+                    stEl.innerText = "Pending Verification (" + data.walletAddress + ") - 48h mein auto-verify";
+                }
+            });
+        }
+    });
+    
 </script>
 
 
