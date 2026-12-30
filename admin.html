@@ -1302,7 +1302,14 @@ window.addEventListener("DOMContentLoaded", function() {
       if (bwrap) bwrap.style.removeProperty("display");
     }
   };
-  window.addEventListener("DOMContentLoaded", function() { window.setAdminUnlocked(false); });
+  window.addEventListener("DOMContentLoaded", function() {
+    var g = document.getElementById("auth-gate");
+    if (!g || g.style.display === "none") window.setAdminUnlocked(true);
+    else window.setAdminUnlocked(false);
+    if (g) new MutationObserver(function() {
+      window.setAdminUnlocked(g.style.display === "none");
+    }).observe(g, { attributes: true, attributeFilter: ["style"] });
+  });
 })();
 </script>
 
