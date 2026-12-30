@@ -1552,27 +1552,39 @@ window.addEventListener("DOMContentLoaded", function() {
   if (refCode) {
     try { localStorage.setItem("wi_ref_by", refCode); } catch(e) {}
   }
-  function enforceAuthGate() {
-    var authModal = document.getElementById("auth-modal") || document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").closest("div[style*="fixed"], div[id*="auth"]"));
-    var isLoggedIn = false;
+  function isUserLoggedIn() {
     try {
       for (var i = 0; i < localStorage.length; i++) {
-        if (localStorage.key(i).indexOf("firebase:authUser:") === 0) { isLoggedIn = true; break; }
+        if (localStorage.key(i).indexOf("firebase:authUser:") === 0) return true;
       }
     } catch(e) {}
-    if (!isLoggedIn && authModal) {
-      authModal.style.display = "flex";
-      var toggleLink = document.getElementById("auth-toggle-link");
+    return false;
+  }
+  function setNavVisibility(show) {
+    var navBtns = document.querySelectorAll("nav, .bottom-nav, #btn-home");
+    navBtns.forEach(function(el) {
+      var bar = el.closest("div[style*="fixed"], nav") || el.parentElement;
+      if (bar && bar.id !== "panel-home") bar.style.display = show ? "" : "none";
+    });
+  }
+  function enforceAuthGate() {
+    var loggedIn = isUserLoggedIn();
+    setNavVisibility(loggedIn);
+    if (!loggedIn) {
       var heading = document.getElementById("auth-heading");
-      if (refCode && toggleLink && heading && heading.innerText.indexOf("Create") === -1) {
-        toggleLink.click();
+      var submitBtn = document.getElementById("auth-submit-btn");
+      if (refCode && heading && heading.innerText.indexOf("Create") === -1) {
+        if (typeof window.toggleAuthMode === "function") {
+          window.toggleAuthMode();
+        }
+        if (submitBtn) submitBtn.innerText = "Create Account";
       }
     }
   }
   window.addEventListener("DOMContentLoaded", enforceAuthGate);
   window.addEventListener("load", function() {
     enforceAuthGate();
-    setTimeout(enforceAuthGate, 300);
+    setTimeout(enforceAuthGate, 350);
   });
 })();
 </script>
