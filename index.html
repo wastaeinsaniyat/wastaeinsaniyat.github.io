@@ -294,16 +294,16 @@
 
 <div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:16px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center"></div></div>
 
-    <div id="cpanel-stake" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff; position:relative; z-index:99;">
+    <div id="cpanel-stake" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff;">
         <h3 style="margin-top:0; color:#f5c542;">Stake</h3>
         <p>Active Staking & Daily Profit details.</p>
     </div>
-    <div id="cpanel-assets" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff; position:relative; z-index:99;">
+    <div id="cpanel-assets" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff;">
         <h3 style="margin-top:0; color:#f5c542;">Assets</h3>
         <p>Your Wallet Assets & Balance overview.</p>
     </div>
     
-    <div id="cpanel-members" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff; position:relative; z-index:99;">
+    <div id="cpanel-members" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff;">
         <h3 style="margin-top:0; color:#f5c542;">Members</h3>
         <p>Referral Team & Members list.</p>
     </div>
@@ -322,7 +322,8 @@
     </div>
 
     <script>
-        function openCustomTab(name) {
+        
+    function openCustomTab(name) {
         document.querySelectorAll('.c-panel').forEach(function(el) { el.style.display = 'none'; });
         document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
         var activeBtn = document.getElementById('btn-' + name);
@@ -768,8 +769,6 @@
 
 <script>
   
-
-    import { collection, query, where, getDocs, updateDoc } from "https://gstatic.com";
 
     window.saveMemberWallet = async function() {
         const addr = document.getElementById('memWalletInput').value.trim();
