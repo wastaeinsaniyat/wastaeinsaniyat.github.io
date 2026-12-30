@@ -1642,101 +1642,98 @@ window.addEventListener("DOMContentLoaded", function() {
 
 <script>
 (function() {
-  function unlockAuthInputs() {
-    var authBox = document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").parentElement);
-    if (authBox) {
-      authBox.style.setProperty("position", "relative", "important");
-      authBox.style.setProperty("z-index", "99999", "important");
-      authBox.style.setProperty("pointer-events", "auto", "important");
+  var params = new URLSearchParams(window.location.search);
+  var refCode = params.get("ref") || "";
+  if (refCode) {
+    try { localStorage.setItem("wi_ref_by", refCode); } catch(e) {}
+  } else {
+    try { refCode = localStorage.getItem("wi_ref_by") || ""; } catch(e) {}
+  }
+
+  function syncAuthUI() {
+    var uidEl = document.getElementById("topUserUid");
+    var isOut = !uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "";
+    var authHeading = document.getElementById("auth-heading");
+    var authBox = document.getElementById("auth-box") || (authHeading && authHeading.parentElement);
+    var home = document.getElementById("panel-home");
+    var my = document.getElementById("panel-my");
+    var bnav = document.querySelector(".bottom-nav");
+    var bwrap = document.querySelector(".bottom-wrap");
+    var walletBox = document.getElementById("boxtab-wallet");
+    var profileBar = uidEl && uidEl.parentElement && uidEl.parentElement.parentElement && uidEl.parentElement.parentElement.parentElement;
+
+    if (isOut) {
+      if (authBox) authBox.style.setProperty("display", "block", "important");
+      if (home) home.style.setProperty("display", "none", "important");
+      if (my) my.style.setProperty("display", "none", "important");
+      if (bnav) bnav.style.setProperty("display", "none", "important");
+      if (bwrap) bwrap.style.setProperty("display", "none", "important");
+      if (walletBox) walletBox.style.setProperty("display", "none", "important");
+      if (profileBar && !profileBar.contains(authBox)) profileBar.style.setProperty("display", "none", "important");
+    } else {
+      if (authBox) authBox.style.setProperty("display", "none", "important");
+      if (bnav) bnav.style.removeProperty("display");
+      if (bwrap) bwrap.style.removeProperty("display");
+      if (profileBar) profileBar.style.removeProperty("display");
     }
-    var heading = document.getElementById("auth-heading");
-    var isCreate = heading && heading.innerText.indexOf("Create") !== -1;
-    var wrappers = ["wrap-auth-name", "wrap-auth-email", "wrap-auth-phone", "wrap-auth-refcode"];
-    wrappers.forEach(function(wid) {
+
+    var isCreate = authHeading && authHeading.innerText.indexOf("Create") !== -1;
+    var submitBtn = document.getElementById("auth-submit-btn");
+    if (submitBtn) submitBtn.innerText = isCreate ? "Create Account" : "Login";
+
+    var map = {
+      "wrap-auth-name": isCreate,
+      "wrap-auth-email": true,
+      "wrap-auth-phone": isCreate,
+      "wrap-auth-refcode": isCreate
+    };
+    Object.keys(map).forEach(function(wid) {
       var w = document.getElementById(wid);
-      if (w) {
-        w.style.setProperty("display", (wid === "wrap-auth-email" || isCreate) ? "block" : "none", "important");
-        w.style.setProperty("pointer-events", "auto", "important");
-      }
+      if (w) w.style.setProperty("display", map[wid] ? "block" : "none", "important");
     });
-    var inputs = ["auth-name", "auth-email", "auth-phone", "auth-pass", "auth-refcode"];
-    inputs.forEach(function(iid) {
+
+    var imap = {
+      "auth-name": isCreate,
+      "auth-email": true,
+      "auth-phone": isCreate,
+      "auth-pass": true,
+      "auth-refcode": isCreate
+    };
+    Object.keys(imap).forEach(function(iid) {
       var inp = document.getElementById(iid);
       if (inp) {
-        inp.style.setProperty("display", (iid === "auth-email" || iid === "auth-pass" || isCreate) ? "block" : "none", "important");
+        inp.style.setProperty("display", imap[iid] ? "block" : "none", "important");
         inp.removeAttribute("disabled");
         inp.removeAttribute("readonly");
         inp.style.setProperty("pointer-events", "auto", "important");
-        inp.style.setProperty("position", "relative", "important");
-        inp.style.setProperty("z-index", "100000", "important");
       }
     });
-    var refCode = new URLSearchParams(window.location.search).get("ref") || localStorage.getItem("wi_ref_by") || "";
+
     var refInp = document.getElementById("auth-refcode");
-    if (refCode && refInp && !refInp.value) {
-      refInp.value = refCode;
-    }
-  }
-  setInterval(unlockAuthInputs, 400);
-  window.addEventListener("DOMContentLoaded", unlockAuthInputs);
-})();
-</script>
+    if (isCreate && refCode && refInp && !refInp.value) refInp.value = refCode;
 
-<script>
-(function() {
-  function attachPasswordEye() {
     var passInp = document.getElementById("auth-pass");
-    if (!passInp) return;
-    passInp.style.setProperty("padding-right", "44px", "important");
-    var parent = passInp.parentElement;
-    if (parent) parent.style.setProperty("position", "relative", "important");
-    var oldEyes = parent ? parent.querySelectorAll("span, button, i, svg") : [];
-    oldEyes.forEach(function(el) {
-      if (el !== passInp && el.id !== "wi-pass-eye" && el.tagName !== "LABEL") el.style.display = "none";
-    });
-    var eye = document.getElementById("wi-pass-eye");
-    if (!eye && parent) {
-      eye = document.createElement("span");
-      eye.id = "wi-pass-eye";
-      eye.innerHTML = "&#128065;";
-      eye.style.cssText = "position:absolute;right:14px;bottom:10px;cursor:pointer;font-size:20px;color:#f5c542;z-index:100005;user-select:none;padding:4px;line-height:1;";
-      eye.onclick = function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (passInp.type === "password") {
-          passInp.type = "text";
-          eye.style.color = "#38bdf8";
-          eye.style.opacity = "1";
-        } else {
-          passInp.type = "password";
-          eye.style.color = "#f5c542";
-          eye.style.opacity = "0.75";
-        }
-      };
-      parent.appendChild(eye);
+    if (passInp && passInp.parentElement) {
+      var p = passInp.parentElement;
+      p.style.setProperty("position", "relative", "important");
+      passInp.style.setProperty("padding-right", "44px", "important");
+      var eye = document.getElementById("wi-pass-eye");
+      if (!eye) {
+        eye = document.createElement("span");
+        eye.id = "wi-pass-eye";
+        eye.innerHTML = "&#128065;";
+        eye.style.cssText = "position:absolute;right:14px;bottom:10px;cursor:pointer;font-size:20px;color:#f5c542;z-index:100005;user-select:none;padding:4px;line-height:1;";
+        eye.onclick = function(e) {
+          e.preventDefault();
+          passInp.type = (passInp.type === "password") ? "text" : "password";
+          eye.style.color = (passInp.type === "text") ? "#38bdf8" : "#f5c542";
+        };
+        p.appendChild(eye);
+      }
     }
   }
-  setInterval(attachPasswordEye, 400);
-  window.addEventListener("DOMContentLoaded", attachPasswordEye);
-})();
-</script>
 
-<script>
-(function() {
-  setInterval(function() {
-    var uidEl = document.getElementById("topUserUid");
-    var authBox = document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").parentElement);
-    var walletBox = document.getElementById("boxtab-wallet");
-    var profileCard = uidEl && uidEl.closest("div[style*=\"border-bottom\"], .profile-header, header + div");
-    var isOut = !uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "";
-    if (isOut) {
-      if (authBox) authBox.style.setProperty("display", "block", "important");
-      if (walletBox) walletBox.style.setProperty("display", "none", "important");
-      if (profileCard && profileCard.id !== "auth-box") profileCard.style.setProperty("display", "none", "important");
-    } else {
-      if (authBox) authBox.style.setProperty("display", "none", "important");
-      if (profileCard) profileCard.style.removeProperty("display");
-    }
-  }, 300);
+  setInterval(syncAuthUI, 250);
+  window.addEventListener("DOMContentLoaded", syncAuthUI);
 })();
 </script>
