@@ -1679,3 +1679,42 @@ window.addEventListener("DOMContentLoaded", function() {
   window.addEventListener("DOMContentLoaded", unlockAuthInputs);
 })();
 </script>
+
+<script>
+(function() {
+  function attachPasswordEye() {
+    var passInp = document.getElementById("auth-pass");
+    if (!passInp) return;
+    passInp.style.setProperty("padding-right", "44px", "important");
+    var parent = passInp.parentElement;
+    if (parent) parent.style.setProperty("position", "relative", "important");
+    var oldEyes = parent ? parent.querySelectorAll("span, button, i, svg") : [];
+    oldEyes.forEach(function(el) {
+      if (el !== passInp && el.id !== "wi-pass-eye") el.style.display = "none";
+    });
+    var eye = document.getElementById("wi-pass-eye");
+    if (!eye && parent) {
+      eye = document.createElement("span");
+      eye.id = "wi-pass-eye";
+      eye.innerHTML = "&#128065;";
+      eye.style.cssText = "position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:19px;color:#f5c542;z-index:100005;user-select:none;padding:4px;";
+      eye.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (passInp.type === "password") {
+          passInp.type = "text";
+          eye.style.color = "#38bdf8";
+          eye.style.opacity = "1";
+        } else {
+          passInp.type = "password";
+          eye.style.color = "#f5c542";
+          eye.style.opacity = "0.75";
+        }
+      };
+      parent.appendChild(eye);
+    }
+  }
+  setInterval(attachPasswordEye, 400);
+  window.addEventListener("DOMContentLoaded", attachPasswordEye);
+})();
+</script>
