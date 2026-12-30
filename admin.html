@@ -189,6 +189,32 @@
       #custom-top-profile > div:first-child div {
         white-space: nowrap !important;
       }
+    </style><style id="tall-profile-banner">
+      body.my-tab-open #my-only-profile, body:has(#panel-my.active) #my-only-profile {
+        min-height: 175px !important;
+        padding: 38px 22px !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+      body:not(.my-tab-open):not(:has(#panel-my.active)) #my-only-profile {
+        display: none !important;
+      }
+      #my-only-profile > div {
+        width: 100% !important;
+        gap: 20px !important;
+      }
+      #userAvatarImg, #userAvatarPlaceholder {
+        width: 95px !important;
+        height: 95px !important;
+        font-size: 48px !important;
+      }
+      #topUserName {
+        font-size: 28px !important;
+        margin-bottom: 8px !important;
+      }
+      #topUserUid {
+        font-size: 21px !important;
+      }
     </style></head>
 <body>
 
