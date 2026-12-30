@@ -1333,7 +1333,7 @@ window.addEventListener("DOMContentLoaded", function() {
     if (fbUser && uidEl && (uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "")) {
       uidEl.innerText = "WI-" + fbUser.uid.substring(0, 6).toUpperCase();
     }
-    var isOut = !fbUser && (!uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "");
+    var isOut = !window._wiLoggedIn && !fbUser && (!uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "");
 
     var authHeading = document.getElementById("auth-heading");
     var authBox = document.getElementById("auth-box") || (authHeading && authHeading.closest("div[style*=\"#0a0a0a\"], div[style*=\"background\"]"));
