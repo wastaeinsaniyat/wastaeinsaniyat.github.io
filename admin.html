@@ -1495,7 +1495,11 @@ window.wiDirectAuth = async function(e) {
     } else {
       await signInWithEmailAndPassword(wiAuth, loginEmail, pass);
     }
-    if (errBox) errBox.innerText = "";
+    if (errBox) { errBox.style.color = "#4ade80"; errBox.innerText = "✅ Login Successful!"; }
+        const authOv = document.getElementById("auth-overlay") || document.getElementById("login-overlay");
+        if (authOv) authOv.style.display = "none";
+        const dash = document.getElementById("dashboard-view") || document.getElementById("admin-dashboard");
+        if (dash) dash.style.display = "block";
   } catch (err) {
     if (errBox) { errBox.style.color = "#f87171"; errBox.innerText = "⚠️ " + (err.message || "Login failed!"); }
   }
