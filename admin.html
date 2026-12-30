@@ -977,3 +977,22 @@
 
 
 
+
+
+    <script>
+    window.openBoxTab = function(tab) {
+        document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+        var ab = document.getElementById('btn-' + tab);
+        if (ab) ab.classList.add('active');
+
+        document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+        if (tab === 'my') {
+            if (typeof showPanel === 'function') showPanel('my');
+        } else {
+            if (typeof showPanel === 'function') showPanel('home');
+            var target = document.getElementById('boxtab-' + tab);
+            if (target) target.style.display = 'block';
+        }
+    };
+    </script>
+    
