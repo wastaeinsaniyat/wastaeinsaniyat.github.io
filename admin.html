@@ -1338,6 +1338,14 @@ window.addEventListener("DOMContentLoaded", function() {
   }, true);
 
   function updateCleanAuth() {
+  try {
+    if (localStorage.getItem("wi_admin_logged") === "1") {
+      const ov = document.getElementById("auth-gate") || document.getElementById("auth-overlay") || document.getElementById("login-overlay");
+      if (ov) ov.style.display = "none";
+      document.body.classList.add("home-active");
+      return;
+    }
+  } catch (e) {}
     var uidEl = document.getElementById("topUserUid");
     var fbUser = (window.firebaseAuth && window.firebaseAuth.currentUser) ? window.firebaseAuth.currentUser : null;
     if (fbUser && uidEl && (uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "")) {
@@ -1433,7 +1441,7 @@ window.addEventListener("DOMContentLoaded", function() {
 <script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, setDoc, getDoc, getDocs, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc, getDocs, collection, onSnapshot, deleteDoc, query, where, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDQUNwhplovovDuCVFWjlT4li_UoD7Pdfw",
@@ -1448,6 +1456,13 @@ const cfg = firebaseConfig;
 const wiApp = getApps().length ? getApps()[0] : initializeApp(cfg);
 const wiAuth = getAuth(wiApp);
 window.wiDb = getFirestore(wiApp);
+window.db = window.wiDb;
+window.query = query;
+window.where = where;
+window.collection = collection;
+window.getDocs = getDocs;
+window.doc = doc;
+window.updateDoc = updateDoc;
 window.firebaseAuth = wiAuth;
 window.firebaseSignOut = signOut;
 
