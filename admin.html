@@ -143,8 +143,8 @@
         </div>
         <div style="flex:1;">
           <div style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:bold;margin-bottom:6px;">
-            <span id="topUserName">Member User</span>
-            <span id="eyeToggleBtn" onclick="toggleMaskInfo()" style="cursor:pointer;font-size:18px;opacity:0.85;">👁️</span>
+            <span id="topUserName">Admin</span>
+            <span id="eyeToggleBtn" onclick="var n=document.getElementById('topUserName'),u=document.getElementById('topUserUid'),e=document.getElementById('eyeToggleBtn');if(!n.dataset.orig)n.dataset.orig=n.innerText;if(!u.dataset.orig)u.dataset.orig=u.innerText;if(n.dataset.hidden==='1'){n.innerText=n.dataset.orig;u.innerText=u.dataset.orig;e.innerText='👁️';n.dataset.hidden='0';}else{n.innerText='*********';u.innerText='*********';e.innerText='🙈';n.dataset.hidden='1';}" style="cursor:pointer;font-size:18px;opacity:0.85;">👁️</span>
           </div>
           <div style="font-size:15px;font-weight:bold;color:#e2e8f0;">
             UID: <span id="topUserUid">WI-474ZAO</span>
