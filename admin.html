@@ -1502,3 +1502,22 @@ window.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 <script src="fix_dom.js"></script>
+
+<script>
+(function() {
+  function restoreSavedTab() {
+    try {
+      var savedTab = localStorage.getItem("wi_active_tab_" + location.pathname);
+      if (savedTab && savedTab !== "home" && typeof openBoxTab === "function") {
+        openBoxTab(savedTab);
+      }
+    } catch(e) {}
+  }
+  window.addEventListener("DOMContentLoaded", restoreSavedTab);
+  window.addEventListener("load", function() {
+    restoreSavedTab();
+    setTimeout(restoreSavedTab, 150);
+    setTimeout(restoreSavedTab, 500);
+  });
+})();
+</script>
