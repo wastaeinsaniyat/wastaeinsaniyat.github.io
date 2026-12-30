@@ -92,6 +92,26 @@
       div:has(#my-uid-display), div:has([data-hide-box="1"]) { display: none !important; }
     </style>
     
+
+    <style id="my-bottom-pos">
+      body.my-tab-open main,
+      body.my-tab-open .wallet-summary,
+      body.my-tab-open div:has(> div > div:contains("Account Bal")) {
+        display: none !important;
+      }
+      #panel-my.active {
+        position: fixed !important;
+        bottom: 58px !important;
+        left: 10px !important;
+        right: 10px !important;
+        max-width: 500px !important;
+        margin: 0 auto !important;
+        z-index: 999 !important;
+        max-height: 75vh !important;
+        overflow-y: auto !important;
+      }
+    </style>
+    
 </head>
 <body>
 
@@ -429,8 +449,10 @@
 
         document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
         if (tab === 'my') {
+        document.body.classList.add('my-tab-open');
             if (typeof showPanel === 'function') showPanel('my');
         } else {
+        document.body.classList.remove('my-tab-open');
             if (typeof showPanel === 'function') showPanel('home');
             var target = document.getElementById('boxtab-' + tab);
             if (target) target.style.display = 'block';
@@ -458,7 +480,8 @@
     }
     
     function showPanel(name) {
-  var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else { mp.classList.remove("active-my"); } }
+  var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else {
+        document.body.classList.remove('my-tab-open'); mp.classList.remove("active-my"); } }
   var hdr = document.querySelector("header"); if (hdr) hdr.style.display = (name === "my") ? "none" : "";
   var hp = document.getElementById("panel-home"); if (hp) hp.style.display = (name === "home") ? "block" : "none";
             var panels = ['deposit', 'donors', 'work', 'contact','my'];
@@ -479,6 +502,7 @@
                 target.style.display = 'block';
                 document.getElementById('btn-' + name).classList.add('active');
             } else {
+        document.body.classList.remove('my-tab-open');
                 document.getElementById('btn-home').classList.add('active');
             }
         }
@@ -576,6 +600,7 @@
           return;
         }
       } else {
+        document.body.classList.remove('my-tab-open');
         const loginCred = await signInWithEmailAndPassword(auth, email, pass);
         if (email.toLowerCase() !== ADMIN_EMAIL && !loginCred.user.emailVerified) {
           await sendEmailVerification(loginCred.user);
@@ -643,6 +668,7 @@
 
       if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
     } else {
+        document.body.classList.remove('my-tab-open');
       gate.style.display = "flex";
       
       
@@ -663,6 +689,7 @@
         document.getElementById("live-method-text").innerText = d.method || "Account";
         document.getElementById("live-acc-text").innerText = d.accNum || "";
       } else {
+        document.body.classList.remove('my-tab-open');
         liveCard.style.display = "none";
       }
       if (document.getElementById("adm-method")) {
@@ -671,6 +698,7 @@
         document.getElementById("adm-notice").value = d.notice || "";
       }
     } else {
+        document.body.classList.remove('my-tab-open');
       liveCard.style.display = "none";
     }
   });
@@ -948,6 +976,7 @@
                     stEl.style.color = "#00ff88";
                     stEl.innerText = "Wallet Address Successful: " + data.walletAddress;
                 } else {
+        document.body.classList.remove('my-tab-open');
                     stEl.style.color = "#ffc107";
                     stEl.innerText = "Pending Verification (" + data.walletAddress + ") - 48h mein auto-verify";
                 }
@@ -987,8 +1016,10 @@
 
         document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
         if (tab === 'my') {
+        document.body.classList.add('my-tab-open');
             if (typeof showPanel === 'function') showPanel('my');
         } else {
+        document.body.classList.remove('my-tab-open');
             if (typeof showPanel === 'function') showPanel('home');
             var target = document.getElementById('boxtab-' + tab);
             if (target) target.style.display = 'block';
@@ -1008,12 +1039,14 @@ window.openBoxTab = function(tab) {
     var topProf = document.getElementById('custom-top-profile');
 
     if (tab === 'my') {
+        document.body.classList.add('my-tab-open');
         if (pm) {
             pm.classList.add('active');
             pm.style.setProperty('display', 'block', 'important');
         }
         if (topProf) topProf.style.display = 'none';
     } else {
+        document.body.classList.remove('my-tab-open');
         if (pm) {
             pm.classList.remove('active');
             pm.style.display = 'none';
