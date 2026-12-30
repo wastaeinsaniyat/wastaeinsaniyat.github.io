@@ -1030,3 +1030,44 @@ window.openBoxTab = function(tab) {
     }
 };
 </script>
+
+<script>
+var isUrdu = false;
+var dict = {
+  "GLOBAL PLATFORM": "عالمی پلیٹ فارم",
+  "Admin": "ایڈمن",
+  "Member User": "ممبر یوزر",
+  "Account Bal": "اکاؤنٹ بیلنس",
+  "Withdraw": "نکالیں",
+  "USDT Wallet": "یو ایس ڈی ٹی والیٹ",
+  "Menu": "مینیو",
+  "Home": "ہوم",
+  "Stake": "اسٹیک",
+  "Assets": "اثاثے",
+  "Verify": "تصدیق",
+  "Members": "ممبران",
+  "My": "میرا اکاؤنٹ",
+  "My / Settings": "میرا اکاؤنٹ / سیٹنگز",
+  "Connect With Us": "ہم سے رابطہ کریں",
+  "WhatsApp": "واٹس ایپ",
+  "Telegram": "ٹیلی گرام",
+  "Gmail": "جی میل"
+};
+function toggleSiteLang() {
+  isUrdu = !isUrdu;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var node;
+  while (node = walker.nextNode()) {
+    var t = node.nodeValue.trim();
+    if (!t) continue;
+    if (!node.parentElement.dataset.enText && dict[t]) {
+      node.parentElement.dataset.enText = node.nodeValue;
+    }
+    if (isUrdu && dict[t]) {
+      node.nodeValue = node.nodeValue.replace(t, dict[t]);
+    } else if (!isUrdu && node.parentElement.dataset.enText) {
+      node.nodeValue = node.parentElement.dataset.enText;
+    }
+  }
+}
+</script>
