@@ -1447,7 +1447,7 @@ const firebaseConfig = {
 const cfg = firebaseConfig;
 const wiApp = getApps().length ? getApps()[0] : initializeApp(cfg);
 const wiAuth = getAuth(wiApp);
-const wiDb = getFirestore(wiApp);
+window.wiDb = getFirestore(wiApp);
 window.firebaseAuth = wiAuth;
 window.firebaseSignOut = signOut;
 
@@ -1458,7 +1458,7 @@ onAuthStateChanged(wiAuth, async (user) => {
     let uidText = location.pathname.includes("admin") ? "WI-474ZAO" : ("WI-" + user.uid.substring(0, 6).toUpperCase());
     if (!location.pathname.includes("admin")) {
       try {
-        const snap = await getDoc(doc(wiDb, "users", user.uid));
+        const snap = await getDoc(doc(window.wiDb, "users", user.uid));
         if (snap.exists() && snap.data().customUid && snap.data().customUid !== "WI-474ZAO") uidText = snap.data().customUid;
       } catch(e) {}
     }
@@ -1490,7 +1490,7 @@ window.wiDirectAuth = async function(e) {
   try {
     let loginEmail = rawUser;
     if (!loginEmail.includes("@")) {
-      const qSnap = await getDocs(collection(wiDb, "users"));
+      const qSnap = await getDocs(collection(window.wiDb, "users"));
       let matched = "";
       qSnap.forEach((d) => {
         const u = d.data();
@@ -1502,7 +1502,7 @@ window.wiDirectAuth = async function(e) {
     if (isCreate) {
       const cred = await createUserWithEmailAndPassword(wiAuth, loginEmail, pass);
       const newUid = "WI-" + cred.user.uid.substring(0, 6).toUpperCase();
-      await setDoc(doc(wiDb, "users", cred.user.uid), {
+      await setDoc(doc(window.wiDb, "users", cred.user.uid), {
         name: nameInp ? nameInp.value.trim() : "",
         username: rawUser,
         email: loginEmail,
