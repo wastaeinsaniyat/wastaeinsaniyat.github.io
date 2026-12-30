@@ -724,7 +724,7 @@
     let realName = "Member User";
     <script>
     let realUid = (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase())
-      ? "WI-474ZAO"
+      ? "WI-MEMBER"
       : (userData && userData.customUid ? userData.customUid : ("WI-" + user.uid.substring(0, 6).toUpperCase()));
 
     function toggleSideDrawer() {
@@ -907,11 +907,11 @@
     }
   };
 
-  onAuthStateChanged(auth, (user) => {
+  window.firebaseAuth = auth; window.firebaseSignOut = signOut; onAuthStateChanged(auth, (user) => {
     const gate = document.getElementById("auth-gate");
     
     const adminBox = document.getElementById("green-admin-box");
-    if (user) { if (window.setAppUnlocked) window.setAppUnlocked(true);
+    if (user && !(new URLSearchParams(window.location.search).get("ref") && !window._wiJustSignedUp)) { if (window.setAppUnlocked) window.setAppUnlocked(true);
       if (IS_ADMIN_PAGE && user.email.toLowerCase() !== ADMIN_EMAIL) {
         signOut(auth);
         return;
@@ -1602,6 +1602,10 @@ window.addEventListener("DOMContentLoaded", function() {
   };
 
   function initSignUpView() {
+    if (refCode && window.firebaseAuth && window.firebaseSignOut && !window._wiRefSignedOut) {
+      window._wiRefSignedOut = true;
+      try { window.firebaseSignOut(window.firebaseAuth); } catch(e) {}
+    }
     window.setAppUnlocked(false);
     var refInput = document.getElementById("auth-refcode");
     var phoneInput = document.getElementById("auth-phone");
