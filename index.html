@@ -1573,10 +1573,44 @@ window.addEventListener("DOMContentLoaded", function() {
     }
   };
 
+  window.toggleAuthMode = function() {
+    var heading = document.getElementById("auth-heading");
+    var emailIn = document.getElementById("auth-email");
+    var phoneIn = document.getElementById("auth-phone");
+    var refIn = document.getElementById("auth-refcode");
+    var submitBtn = document.getElementById("auth-submit-btn");
+    var toggleBtn = document.getElementById("auth-toggle-link");
+    var isSignUp = heading && heading.innerText.indexOf("Create") === -1;
+
+    if (emailIn) {
+      emailIn.style.setProperty("display", "block", "important");
+      if (emailIn.parentElement && emailIn.parentElement.id !== "auth-box") emailIn.parentElement.style.setProperty("display", "block", "important");
+    }
+    if (isSignUp) {
+      if (heading) heading.innerHTML = "&#128221; Create New Account";
+      if (phoneIn) phoneIn.style.setProperty("display", "block", "important");
+      if (refIn) refIn.style.setProperty("display", "block", "important");
+      if (submitBtn) submitBtn.innerText = "Create Account";
+      if (toggleBtn) toggleBtn.innerHTML = "Already have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Login</span>";
+    } else {
+      if (heading) heading.innerHTML = "&#128272; Member Login";
+      if (phoneIn) phoneIn.style.setProperty("display", "none", "important");
+      if (refIn) refIn.style.setProperty("display", "none", "important");
+      if (submitBtn) submitBtn.innerText = "Login";
+      if (toggleBtn) toggleBtn.innerHTML = "Don't have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Sign up</span>";
+    }
+  };
+
   function initSignUpView() {
     window.setAppUnlocked(false);
     var refInput = document.getElementById("auth-refcode");
     var phoneInput = document.getElementById("auth-phone");
+    var emailInput = document.getElementById("auth-email");
+    var submitBtn = document.getElementById("auth-submit-btn");
+    if (emailInput) {
+      emailInput.style.setProperty("display", "block", "important");
+      if (emailInput.parentElement && emailInput.parentElement.id !== "auth-box") emailInput.parentElement.style.setProperty("display", "block", "important");
+    }
     if (refCode && phoneInput && phoneInput.style.display === "none") {
       if (typeof window.toggleAuthMode === "function") {
         window.toggleAuthMode();
@@ -1584,7 +1618,7 @@ window.addEventListener("DOMContentLoaded", function() {
     }
     if (refCode && refInput) {
       refInput.value = refCode;
-      refInput.style.display = "block";
+      refInput.style.setProperty("display", "block", "important"); if (submitBtn) submitBtn.innerText = "Create Account";
     }
   }
 
