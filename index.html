@@ -1720,3 +1720,23 @@ window.addEventListener("DOMContentLoaded", function() {
   window.addEventListener("DOMContentLoaded", attachPasswordEye);
 })();
 </script>
+
+<script>
+(function() {
+  setInterval(function() {
+    var uidEl = document.getElementById("topUserUid");
+    var authBox = document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").parentElement);
+    var walletBox = document.getElementById("boxtab-wallet");
+    var profileCard = uidEl && uidEl.closest("div[style*=\"border-bottom\"], .profile-header, header + div");
+    var isOut = !uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "";
+    if (isOut) {
+      if (authBox) authBox.style.setProperty("display", "block", "important");
+      if (walletBox) walletBox.style.setProperty("display", "none", "important");
+      if (profileCard && profileCard.id !== "auth-box") profileCard.style.setProperty("display", "none", "important");
+    } else {
+      if (authBox) authBox.style.setProperty("display", "none", "important");
+      if (profileCard) profileCard.style.removeProperty("display");
+    }
+  }, 300);
+})();
+</script>
