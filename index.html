@@ -237,6 +237,35 @@
         font-weight: 600 !important;
         margin-top: 2px !important;
       }
+    </style><style id="master-card-wallet-fix">
+      body.my-tab-open #my-only-profile, body:has(#panel-my.active) #my-only-profile {
+        min-height: 260px !important;
+        padding: 45px 22px !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+      #my-only-profile > div {
+        align-items: center !important;
+        gap: 14px !important;
+      }
+      #my-only-profile > div > div:last-child {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 2px !important;
+      }
+      #topUserName, #my-only-profile strong, #my-only-profile b, #my-only-profile div[style*="font-weight:bold"] {
+        font-size: 16px !important;
+        line-height: 1.1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #topUserUid, #my-only-profile div:has(#topUserUid) {
+        font-size: 13px !important;
+        line-height: 1.1 !important;
+        margin: 2px 0 0 0 !important;
+        padding: 0 !important;
+      }
     </style></head>
 <body>
 
