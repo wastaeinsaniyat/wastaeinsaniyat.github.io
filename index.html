@@ -1553,95 +1553,11 @@ window.addEventListener("DOMContentLoaded", function() {
 
 
 
-<script>
-(function() {
-  var params = new URLSearchParams(window.location.search);
-  var refCode = params.get("ref");
-  if (refCode) {
-    try { localStorage.setItem("wi_ref_by", refCode); } catch(e) {}
-  } else {
-    try { refCode = localStorage.getItem("wi_ref_by") || ""; } catch(e) {}
-  }
 
-  window.setAppUnlocked = function(unlocked) {
-    var home = document.getElementById("panel-home");
-    var my = document.getElementById("panel-my");
-    var bnav = document.querySelector(".bottom-nav");
-    var bwrap = document.querySelector(".bottom-wrap");
-    if (!unlocked) {
-      if (home) home.style.setProperty("display", "none", "important");
-      if (my) my.style.setProperty("display", "none", "important");
-      if (bnav) bnav.style.setProperty("display", "none", "important");
-      if (bwrap) bwrap.style.setProperty("display", "none", "important");
-    } else {
-      if (bnav) bnav.style.removeProperty("display");
-      if (bwrap) bwrap.style.removeProperty("display");
-    }
-  };
-
-  window.toggleAuthMode = function() {
-    var heading = document.getElementById("auth-heading");
-    var emailIn = document.getElementById("auth-email");
-    var phoneIn = document.getElementById("auth-phone");
-    var refIn = document.getElementById("auth-refcode");
-    var submitBtn = document.getElementById("auth-submit-btn");
-    var toggleBtn = document.getElementById("auth-toggle-link");
-    var isSignUp = heading && heading.innerText.indexOf("Create") === -1;
-
-    if (emailIn) {
-      emailIn.style.setProperty("display", "block", "important");
-      if (emailIn.parentElement && emailIn.parentElement.id !== "auth-box") emailIn.parentElement.style.setProperty("display", "block", "important");
-    }
-    if (isSignUp) {
-      if (heading) heading.innerHTML = "&#128221; Create New Account";
-      if (phoneIn) phoneIn.style.setProperty("display", "block", "important");
-      if (refIn) refIn.style.setProperty("display", "block", "important");
-      if (submitBtn) submitBtn.innerText = "Create Account";
-      if (toggleBtn) toggleBtn.innerHTML = "Already have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Login</span>";
-    } else {
-      if (heading) heading.innerHTML = "&#128272; Member Login";
-      if (phoneIn) phoneIn.style.setProperty("display", "none", "important");
-      if (refIn) refIn.style.setProperty("display", "none", "important");
-      if (submitBtn) submitBtn.innerText = "Login";
-      if (toggleBtn) toggleBtn.innerHTML = "Don't have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Sign up</span>";
-    }
-  };
-
-  function initSignUpView() {
-    if (refCode && window.firebaseAuth && window.firebaseSignOut && !window._wiRefSignedOut) {
-      window._wiRefSignedOut = true;
-      try { window.firebaseSignOut(window.firebaseAuth); } catch(e) {}
-    }
-    window.setAppUnlocked(false);
-    var refInput = document.getElementById("auth-refcode");
-    var phoneInput = document.getElementById("auth-phone");
-    var emailInput = document.getElementById("auth-email");
-    var submitBtn = document.getElementById("auth-submit-btn");
-    if (emailInput) {
-      emailInput.style.setProperty("display", "block", "important");
-      if (emailInput.parentElement && emailInput.parentElement.id !== "auth-box") emailInput.parentElement.style.setProperty("display", "block", "important");
-    }
-    if (refCode && phoneInput && phoneInput.style.display === "none") {
-      if (typeof window.toggleAuthMode === "function") {
-        window.toggleAuthMode();
-      }
-    }
-    if (refCode && refInput) {
-      refInput.value = refCode;
-      refInput.style.setProperty("display", "block", "important"); if (submitBtn) submitBtn.innerText = "Create Account";
-    }
-  }
-
-  window.addEventListener("DOMContentLoaded", initSignUpView);
-  window.addEventListener("load", function() {
-    initSignUpView();
-    setTimeout(initSignUpView, 250);
-  });
-})();
-</script>
 
 <script>
 (function() {
+  window.wiAuthMode = "login";
   var params = new URLSearchParams(window.location.search);
   var refCode = params.get("ref") || "";
   if (refCode) {
@@ -1649,6 +1565,11 @@ window.addEventListener("DOMContentLoaded", function() {
   } else {
     try { refCode = localStorage.getItem("wi_ref_by") || ""; } catch(e) {}
   }
+
+  window.toggleAuthMode = function() {
+    window.wiAuthMode = (window.wiAuthMode === "login") ? "signup" : "login";
+    syncAuthUI();
+  };
 
   function syncAuthUI() {
     var uidEl = document.getElementById("topUserUid");
@@ -1677,42 +1598,55 @@ window.addEventListener("DOMContentLoaded", function() {
       if (profileBar) profileBar.style.removeProperty("display");
     }
 
-    var isCreate = authHeading && authHeading.innerText.indexOf("Create") !== -1;
+    var isCreate = (window.wiAuthMode === "signup");
+    if (authHeading) {
+      authHeading.innerHTML = isCreate ? "&#128221; Create New Account" : "&#128272; Member Login";
+    }
     var submitBtn = document.getElementById("auth-submit-btn");
     if (submitBtn) submitBtn.innerText = isCreate ? "Create Account" : "Login";
 
-    var map = {
-      "wrap-auth-name": isCreate,
-      "wrap-auth-email": true,
-      "wrap-auth-phone": isCreate,
-      "wrap-auth-refcode": isCreate
-    };
-    Object.keys(map).forEach(function(wid) {
-      var w = document.getElementById(wid);
-      if (w) w.style.setProperty("display", map[wid] ? "block" : "none", "important");
-    });
+    var toggleBtn = document.getElementById("auth-toggle-link");
+    if (toggleBtn) {
+      toggleBtn.innerHTML = isCreate
+        ? "Already have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Login</span>"
+        : "Don't have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Sign up</span>";
+    }
 
-    var imap = {
-      "auth-name": isCreate,
-      "auth-email": true,
-      "auth-phone": isCreate,
-      "auth-pass": true,
-      "auth-refcode": isCreate
-    };
-    Object.keys(imap).forEach(function(iid) {
+    var emailInp = document.getElementById("auth-email");
+    if (emailInp) {
+      emailInp.style.setProperty("display", "block", "important");
+      emailInp.removeAttribute("disabled");
+      emailInp.removeAttribute("readonly");
+      if (emailInp.parentElement && emailInp.parentElement !== authBox) {
+        emailInp.parentElement.style.setProperty("display", "block", "important");
+      }
+    }
+
+    var passInp = document.getElementById("auth-pass");
+    if (passInp) {
+      passInp.style.setProperty("display", "block", "important");
+      passInp.removeAttribute("disabled");
+      passInp.removeAttribute("readonly");
+      if (passInp.parentElement && passInp.parentElement !== authBox) {
+        passInp.parentElement.style.setProperty("display", "block", "important");
+      }
+    }
+
+    ["auth-name", "auth-phone", "auth-refcode"].forEach(function(iid) {
       var inp = document.getElementById(iid);
       if (inp) {
-        inp.style.setProperty("display", imap[iid] ? "block" : "none", "important");
+        inp.style.setProperty("display", isCreate ? "block" : "none", "important");
         inp.removeAttribute("disabled");
         inp.removeAttribute("readonly");
-        inp.style.setProperty("pointer-events", "auto", "important");
+        if (inp.parentElement && inp.parentElement !== authBox) {
+          inp.parentElement.style.setProperty("display", isCreate ? "block" : "none", "important");
+        }
       }
     });
 
     var refInp = document.getElementById("auth-refcode");
     if (isCreate && refCode && refInp && !refInp.value) refInp.value = refCode;
 
-    var passInp = document.getElementById("auth-pass");
     if (passInp && passInp.parentElement) {
       var p = passInp.parentElement;
       p.style.setProperty("position", "relative", "important");
@@ -1733,7 +1667,7 @@ window.addEventListener("DOMContentLoaded", function() {
     }
   }
 
-  setInterval(syncAuthUI, 250);
+  setInterval(syncAuthUI, 200);
   window.addEventListener("DOMContentLoaded", syncAuthUI);
 })();
 </script>
