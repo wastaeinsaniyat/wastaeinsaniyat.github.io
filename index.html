@@ -294,77 +294,47 @@
 
 <div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:16px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center"></div></div>
 
-    <div id="panel-stake" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff;">
+    <div id="cpanel-stake" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff; position:relative; z-index:99;">
         <h3 style="margin-top:0; color:#f5c542;">Stake</h3>
         <p>Active Staking & Daily Profit details.</p>
     </div>
-    <div id="panel-assets" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff;">
+    <div id="cpanel-assets" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff; position:relative; z-index:99;">
         <h3 style="margin-top:0; color:#f5c542;">Assets</h3>
         <p>Your Wallet Assets & Balance overview.</p>
     </div>
     
-    <div id="panel-members" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff;">
+    <div id="cpanel-members" class="c-panel" style="display:none; max-width:500px; margin:15px auto; background:#0a0a0a; border:1.5px solid #f5c542; border-radius:14px; padding:18px; color:#fff; position:relative; z-index:99;">
         <h3 style="margin-top:0; color:#f5c542;">Members</h3>
         <p>Referral Team & Members list.</p>
     </div>
     
 <nav class="bottom-nav">
-            <button onclick="showPanel('home')" id="btn-home" class="active">Home</button>
+            <button onclick="openCustomTab('home')" id="btn-home" class="active">Home</button>
             <span>|</span>
-            <button onclick="showPanel('stake')" id="btn-stake">Stake</button>
+            <button onclick="openCustomTab('stake')" id="btn-stake">Stake</button>
             <span>|</span>
-            <button onclick="showPanel('assets')" id="btn-assets">Assets</button>
+            <button onclick="openCustomTab('assets')" id="btn-assets">Assets</button>
             <span>|</span>
-            <button onclick="showPanel('members')" id="btn-members">Members</button>
+            <button onclick="openCustomTab('members')" id="btn-members">Members</button>
             <span>|</span>
-            <button onclick="showPanel('my')" id="btn-my">My</button>
+            <button onclick="openCustomTab('my')" id="btn-my">My</button>
         </nav>
     </div>
 
     <script>
         function showPanel(name) {
-        var mp = document.getElementById("panel-my");
-        if (mp) { if (name === "my") { mp.classList.add("active"); } else { mp.classList.remove("active"); } }
-        var hdr = document.querySelector("header");
-        if (hdr) hdr.style.display = (name === "my") ? "none" : "";
-        var hp = document.getElementById("panel-home");
-        if (hp) hp.style.display = (name === "home") ? "block" : "none";
+  var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else { mp.classList.remove("active-my"); } }
+  var hdr = document.querySelector("header"); if (hdr) hdr.style.display = (name === "my") ? "none" : "";
+  var hp = document.getElementById("panel-home"); if (hp) hp.style.display = (name === "home") ? "block" : "none";
+            var panels = ['deposit', 'donors', 'work', 'contact','my'];
+            var btns = ['home', 'deposit', 'donors', 'work', 'contact','my'];
+            btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
 
-        var panels = ['stake', 'assets', 'members', 'my'];
-        var btns = ['home', 'stake', 'assets', 'members', 'my'];
-
-        btns.forEach(function(b) {
-            var el = document.getElementById('btn-' + b);
-            if (el) el.classList.remove('active');
-        });
-
-        if (name === 'home') {
-            panels.forEach(function(p) {
-                var pel = document.getElementById('panel-' + p);
-                if (pel) pel.style.display = 'none';
-            });
-            var hbtn = document.getElementById('btn-home');
-            if (hbtn) hbtn.classList.add('active');
-            return;
-        }
-
-        var target = document.getElementById('panel-' + name);
-        var isOpen = target && target.style.display === 'block';
-
-        panels.forEach(function(p) {
-            var pel = document.getElementById('panel-' + p);
-            if (pel) pel.style.display = 'none';
-        });
-
-        if (!isOpen && target) {
-            target.style.display = 'block';
-            var abtn = document.getElementById('btn-' + name);
-            if (abtn) abtn.classList.add('active');
-        } else {
-            var hbtn = document.getElementById('btn-home');
-            if (hbtn) hbtn.classList.add('active');
-        }
-    }
+            if (name === 'home') {
+                panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
+                document.getElementById('btn-home').classList.add('active');
+                return;
+            }
 
             var target = document.getElementById('panel-' + name);
             var isOpen = target.style.display === 'block';
@@ -383,73 +353,7 @@
             navigator.clipboard.writeText(num);
             alert("Account number copy ho gaya: " + num);
         }
-    
-    import { collection, query, where, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    window.saveMemberWallet = async function() {
-        const addr = document.getElementById('memWalletInput').value.trim();
-        const user = auth.currentUser;
-        if (!user) { alert("Pehle login karein!"); return; }
-        if (!addr) { alert("Wallet address likhein!"); return; }
-        await setDoc(doc(db, "users", user.uid), {
-            walletAddress: addr,
-            walletSubmittedAt: Date.now(),
-            walletVerified: false
-        }, { merge: true });
-        alert("Withdrawal address save ho gaya! Admin verification ya 48 ghantay mein auto-verify ho jayega.");
-    };
-
-    window.adminVerifyWallet = async function() {
-        const mUid = document.getElementById('admVerifyUid').value.trim();
-        const mEmail = document.getElementById('admVerifyEmail').value.trim().toLowerCase();
-        const msgEl = document.getElementById('admVerifyMsg');
-        if (!mUid || !mEmail) { alert("UID aur Gmail dono darj karein!"); return; }
-
-        const q = query(collection(db, "users"), where("memberUid", "==", mUid));
-        const snap = await getDocs(q);
-        let found = false;
-        for (const d of snap.docs) {
-            const data = d.data();
-            if (data.email && data.email.toLowerCase() === mEmail) {
-                await updateDoc(doc(db, "users", d.id), { walletVerified: true });
-                found = true;
-                msgEl.style.color = "#00ff88";
-                msgEl.innerText = "Success! Member (" + mUid + ") ka wallet address verify ho gaya.";
-            }
-        }
-        if (!found) {
-            msgEl.style.color = "#ff4d4d";
-            msgEl.innerText = "Error: UID aur Gmail match nahi hue!";
-        }
-    };
-
-    // Auto-check 48 hours & show status on member panel
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            onSnapshot(doc(db, "users", user.uid), async (docSnap) => {
-                if (!docSnap.exists()) return;
-                const data = docSnap.data();
-                const stEl = document.getElementById('walletVerifyStatus');
-                if (!stEl || !data.walletAddress) return;
-
-                const passed48h = data.walletSubmittedAt && (Date.now() - data.walletSubmittedAt >= 48 * 60 * 60 * 1000);
-                if (!data.walletVerified && passed48h) {
-                    await updateDoc(doc(db, "users", user.uid), { walletVerified: true });
-                    return;
-                }
-
-                if (data.walletVerified) {
-                    stEl.style.color = "#00ff88";
-                    stEl.innerText = "Wallet Address Successful: " + data.walletAddress;
-                } else {
-                    stEl.style.color = "#ffc107";
-                    stEl.innerText = "Status: Pending Verification (" + data.walletAddress + ") - 48h mein auto-verify";
-                }
-            });
-        }
-    });
-    
-</script>
+    </script>
 <style>
   .bottom-nav { padding: 8px 6px !important; gap: 4px !important; justify-content: space-around !important; }
   .bottom-nav button, .bottom-nav a { font-size: 11px !important; padding: 2px 3px !important; }
@@ -849,6 +753,71 @@
 
 <script>
   
+
+    import { collection, query, where, getDocs, updateDoc } from "https://gstatic.com";
+
+    window.saveMemberWallet = async function() {
+        const addr = document.getElementById('memWalletInput').value.trim();
+        const user = auth.currentUser;
+        if (!user) { alert("Pehle login karein!"); return; }
+        if (!addr) { alert("Wallet address likhein!"); return; }
+        await setDoc(doc(db, "users", user.uid), {
+            walletAddress: addr,
+            walletSubmittedAt: Date.now(),
+            walletVerified: false
+        }, { merge: true });
+        alert("Withdrawal address save ho gaya! Admin verification ya 48 ghantay mein auto-verify ho jayega.");
+    };
+
+    window.adminVerifyWallet = async function() {
+        const mUid = document.getElementById('admVerifyUid').value.trim();
+        const mEmail = document.getElementById('admVerifyEmail').value.trim().toLowerCase();
+        const msgEl = document.getElementById('admVerifyMsg');
+        if (!mUid || !mEmail) { alert("UID aur Gmail dono darj karein!"); return; }
+
+        const q = query(collection(db, "users"), where("memberUid", "==", mUid));
+        const snap = await getDocs(q);
+        let found = false;
+        for (const d of snap.docs) {
+            const data = d.data();
+            if (data.email && data.email.toLowerCase() === mEmail) {
+                await updateDoc(doc(db, "users", d.id), { walletVerified: true });
+                found = true;
+                msgEl.style.color = "#00ff88";
+                msgEl.innerText = "Success! Member (" + mUid + ") ka wallet address verify ho gaya.";
+            }
+        }
+        if (!found) {
+            msgEl.style.color = "#ff4d4d";
+            msgEl.innerText = "Error: UID aur Gmail match nahi hue!";
+        }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            onSnapshot(doc(db, "users", user.uid), async (docSnap) => {
+                if (!docSnap.exists()) return;
+                const data = docSnap.data();
+                const stEl = document.getElementById('walletVerifyStatus');
+                if (!stEl || !data.walletAddress) return;
+
+                const passed48h = data.walletSubmittedAt && (Date.now() - data.walletSubmittedAt >= 48 * 60 * 60 * 1000);
+                if (!data.walletVerified && passed48h) {
+                    await updateDoc(doc(db, "users", user.uid), { walletVerified: true });
+                    return;
+                }
+
+                if (data.walletVerified) {
+                    stEl.style.color = "#00ff88";
+                    stEl.innerText = "Wallet Address Successful: " + data.walletAddress;
+                } else {
+                    stEl.style.color = "#ffc107";
+                    stEl.innerText = "Status: Pending Verification (" + data.walletAddress + ") - 48h mein auto-verify";
+                }
+            });
+        }
+    });
+    
 </script>
 
 
