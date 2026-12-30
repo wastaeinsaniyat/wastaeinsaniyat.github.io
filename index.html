@@ -323,18 +323,48 @@
 
     <script>
         function showPanel(name) {
-  var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else { mp.classList.remove("active-my"); } }
-  var hdr = document.querySelector("header"); if (hdr) hdr.style.display = (name === "my") ? "none" : "";
-  var hp = document.getElementById("panel-home"); if (hp) hp.style.display = (name === "home") ? "block" : "none";
-            var panels = ['home', 'stake', 'assets', 'members', 'my'];
-            var btns = ['home', 'stake', 'assets', 'members', 'my'];
-            btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
+        var mp = document.getElementById("panel-my");
+        if (mp) { if (name === "my") { mp.classList.add("active"); } else { mp.classList.remove("active"); } }
+        var hdr = document.querySelector("header");
+        if (hdr) hdr.style.display = (name === "my") ? "none" : "";
+        var hp = document.getElementById("panel-home");
+        if (hp) hp.style.display = (name === "home") ? "block" : "none";
 
-            if (name === 'home') {
-                panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
-                document.getElementById('btn-home').classList.add('active');
-                return;
-            }
+        var panels = ['stake', 'assets', 'members', 'my'];
+        var btns = ['home', 'stake', 'assets', 'members', 'my'];
+
+        btns.forEach(function(b) {
+            var el = document.getElementById('btn-' + b);
+            if (el) el.classList.remove('active');
+        });
+
+        if (name === 'home') {
+            panels.forEach(function(p) {
+                var pel = document.getElementById('panel-' + p);
+                if (pel) pel.style.display = 'none';
+            });
+            var hbtn = document.getElementById('btn-home');
+            if (hbtn) hbtn.classList.add('active');
+            return;
+        }
+
+        var target = document.getElementById('panel-' + name);
+        var isOpen = target && target.style.display === 'block';
+
+        panels.forEach(function(p) {
+            var pel = document.getElementById('panel-' + p);
+            if (pel) pel.style.display = 'none';
+        });
+
+        if (!isOpen && target) {
+            target.style.display = 'block';
+            var abtn = document.getElementById('btn-' + name);
+            if (abtn) abtn.classList.add('active');
+        } else {
+            var hbtn = document.getElementById('btn-home');
+            if (hbtn) hbtn.classList.add('active');
+        }
+    }
 
             var target = document.getElementById('panel-' + name);
             var isOpen = target.style.display === 'block';
