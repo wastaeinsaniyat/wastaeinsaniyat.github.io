@@ -330,7 +330,7 @@
             <span id="eyeToggleBtn" onclick="var n=document.getElementById('topUserName'),u=document.getElementById('topUserUid'),e=document.getElementById('eyeToggleBtn');if(!n.dataset.orig)n.dataset.orig=n.innerText;if(!u.dataset.orig)u.dataset.orig=u.innerText;if(n.dataset.hidden==='1'){n.innerText=n.dataset.orig;u.innerText=u.dataset.orig;e.innerText='👁️';n.dataset.hidden='0';}else{n.innerText='*********';u.innerText='*********';e.innerText='🙈';n.dataset.hidden='1';}" style="cursor:pointer;font-size:18px;opacity:0.85;">👁️</span>
           </div>
           <div style="font-size:15px;font-weight:800;color:#facc15 !important;">
-            UID: <span id="topUserUid">WI-474ZAO</span>
+            UID: <span id="topUserUid">---</span>
           </div>
         </div>
         
@@ -877,7 +877,13 @@
     }
   };
 
-  window.handleLogout = () => signOut(auth);
+  window.handleLogout = async () => {
+    try { localStorage.removeItem("wi_active_tab_" + location.pathname); } catch(e) {}
+    await signOut(auth);
+    if (window.setAppUnlocked) window.setAppUnlocked(false);
+    var authBox = document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").parentElement);
+    if (authBox) authBox.style.setProperty("display", "block", "important");
+  };
 
   window.saveAdminData = async () => {
     const method = document.getElementById("adm-method").value.trim();
