@@ -722,302 +722,7 @@
     
     let isMasked = false;
     let realName = "Member User";
-    <script>
-    let realUid = (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase())
-      ? "WI-MEMBER"
-      : (userData && userData.customUid ? userData.customUid : ("WI-" + user.uid.substring(0, 6).toUpperCase()));
-
-    function toggleSideDrawer() {
-        const d = document.getElementById('sideDrawerMenu');
-        if (d) d.style.display = (d.style.display === 'none' || !d.style.display) ? 'block' : 'none';
-    }
-
-    function toggleMaskInfo() {
-        isMasked = !isMasked;
-        document.getElementById('topUserName').innerText = isMasked ? "*************" : realName;
-        document.getElementById('topUserUid').innerText = isMasked ? "*********" : realUid;
-        document.getElementById('eyeToggleBtn').innerText = isMasked ? "🙈" : "👁️";
-    }
     
-    function showPanel(name) {
-  var mp = document.getElementById("panel-my"); if (mp) { if (name === "my") { mp.classList.add("active-my"); } else {
-        document.body.classList.remove('my-tab-open'); mp.classList.remove("active-my"); } }
-  var hdr = document.querySelector("header"); if (hdr) hdr.style.display = (name === "my") ? "none" : "";
-  var hp = document.getElementById("panel-home"); if (hp) hp.style.display = (name === "home") ? "block" : "none";
-            var panels = ['deposit', 'donors', 'work', 'contact','my'];
-            var btns = ['home', 'deposit', 'donors', 'work', 'contact','my'];
-            btns.forEach(function(b) { document.getElementById('btn-' + b).classList.remove('active'); });
-
-            if (name === 'home') {
-                panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
-                document.getElementById('btn-home').classList.add('active');
-                return;
-            }
-
-            var target = document.getElementById('panel-' + name);
-            var isOpen = target.style.display === 'block';
-            panels.forEach(function(p) { document.getElementById('panel-' + p).style.display = 'none'; });
-
-            if (!isOpen) {
-                target.style.display = 'block';
-                document.getElementById('btn-' + name).classList.add('active');
-            } else {
-        document.body.classList.remove('my-tab-open');
-                document.getElementById('btn-home').classList.add('active');
-            }
-        }
-
-        function copyAcc(id) {
-            var num = document.getElementById(id).innerText;
-            navigator.clipboard.writeText(num);
-            alert("Account number copy ho gaya: " + num);
-        }
-    </script>
-<style>
-  .bottom-nav { padding: 8px 6px !important; gap: 4px !important; justify-content: space-around !important; }
-  .bottom-nav button, .bottom-nav a { font-size: 11px !important; padding: 2px 3px !important; }
-  .bottom-nav span { font-size: 10px !important; opacity: 0.5; }
-
-@media (min-width: 850px) {
-  body { padding-bottom: 30px; background: #eef3f1; }
-  header { padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
-  header h1 { font-size: 2.5rem; letter-spacing: 0.5px; }
-  .container { max-width: 1140px; margin: 25px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
-  .bottom-wrap { position: static; max-width: 1140px; margin: 0 auto; padding: 0 15px; pointer-events: auto; }
-  .bottom-nav { position: sticky; top: 10px; max-width: 1140px; margin-bottom: 20px; padding: 14px 20px; border-radius: 14px; order: -1; }
-  .bottom-nav button, .bottom-nav a { font-size: 0.95rem; }
-  #panel-my { display: block !important; max-width: 1140px !important; margin-bottom: 20px !important; }
-  #panel-my > div { padding: 22px 12px !important; border-radius: 16px !important; }
-  #panel-my > div > div > div:first-child { font-size: 0.85rem !important; }
-  #panel-my > div > div > div:last-child { font-size: 1.25rem !important; }
-  .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .popup-panel { display: block !important; max-width: 100%; max-height: none; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1.5px solid #d1e7dd; border-top: 4px solid #0d6e4c; margin-bottom: 0; }
-}
-</style>
-
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyDQUNwhplovovDuCVFWjlT4li_UoD7Pdfw",
-    authDomain: "wasta-e-insaniyat.firebaseapp.com",
-    projectId: "wasta-e-insaniyat",
-    storageBucket: "wasta-e-insaniyat.firebasestorage.app",
-    messagingSenderId: "437369532268",
-    appId: "1:437369532268:web:ee816d1724e219e2098d49",
-    measurementId: "G-PKTP2944P6"
-  };
-
-  const ADMIN_EMAIL = "wastaeinsaniyat@gmail.com";
-  const IS_ADMIN_PAGE = window.location.pathname.includes("admin.html");
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  let isSignUp = false;
-  window.toggleAuthMode = () => {
-    const ph = document.getElementById("auth-phone");
-    if (ph) ph.style.display = !isSignUp ? "block" : "none";
-    isSignUp = !isSignUp;
-    document.getElementById("auth-heading").innerText = isSignUp ? (IS_ADMIN_PAGE ? "🔑 Set Admin Password" : "📝 Create New Account") : (IS_ADMIN_PAGE ? "🔐 Admin Login" : "🔐 Member Login");
-    document.getElementById("auth-submit-btn").innerText = "Confirm";
-    document.getElementById("auth-toggle-link").innerHTML = isSignUp ? 'Already have an account? <span style="color:#38bdf8;font-weight:bold;">Login</span>' : 'Don\'t have an account? <span style="color:#38bdf8;font-weight:bold;">Sign up</span>';
-    document.getElementById("auth-error").innerText = "";
-  };
-
-  window.handleAuth = async () => {
-    const email = document.getElementById("auth-email").value.trim();
-    const pass = document.getElementById("auth-pass").value;
-    const errBox = document.getElementById("auth-error");
-    if (!email || pass.length < 6) {
-      errBox.innerText = "⚠️ Please enter a valid email and a 6–10 character password!";
-      return;
-    }
-    if (IS_ADMIN_PAGE && email.toLowerCase() !== ADMIN_EMAIL) {
-      errBox.innerText = "⛔ Access Denied! Only Admin (" + ADMIN_EMAIL + ") is allowed.";
-      return;
-    }
-    errBox.innerText = "⏳ Please wait...";
-      const isCreating = (window.wiAuthMode === "signup");
-      let loginEmail = email;
-      if (!loginEmail.includes("@")) {
-        try {
-          const qSnap = await getDocs(collection(db, "users"));
-          let matchedEmail = "";
-          qSnap.forEach((d) => {
-            const u = d.data();
-            if ((u.name && u.name.toLowerCase() === loginEmail.toLowerCase()) ||
-                (u.username && u.username.toLowerCase() === loginEmail.toLowerCase())) {
-              matchedEmail = u.email || "";
-            }
-          });
-          loginEmail = matchedEmail || (loginEmail.toLowerCase().replace(/[^a-z0-9._-]/g, "") + "@wastaeinsaniyat.com");
-        } catch(e) {
-          loginEmail = loginEmail.toLowerCase().replace(/[^a-z0-9._-]/g, "") + "@wastaeinsaniyat.com";
-        }
-      }
-      if (!isCreating) {
-        try {
-          await signInWithEmailAndPassword(auth, loginEmail, pass);
-          errBox.innerText = "";
-        } catch(err) {
-          errBox.innerText = "⚠️ " + (err.message || "Invalid username/email or password!");
-        }
-        return;
-      }
-    try {
-      if (isSignUp) {
-        const phone = document.getElementById("auth-phone").value.trim();
-        if (phone.length < 10) {
-          errBox.style.color = "#dc2626";
-          errBox.innerText = "⚠️ Please enter a valid mobile number!";
-          return;
-        }
-        const cred = await createUserWithEmailAndPassword(auth, loginEmail, pass);
-        const newMemberUid = "WI-" + cred.user.uid.substring(0, 6).toUpperCase();
-        const refBy = new URLSearchParams(window.location.search).get("ref") || localStorage.getItem("wi_ref_by") || "";
-        await setDoc(doc(db, "users", cred.user.uid), { name: (document.getElementById("auth-name") ? document.getElementById("auth-name").value.trim() : ""), username: email, email: loginEmail, phone, customUid: newMemberUid, referredBy: refBy, createdAt: new Date().toISOString() }, { merge: true });
-        if (email.toLowerCase() !== ADMIN_EMAIL) {
-          await sendEmailVerification(cred.user);
-          await signOut(auth);
-          errBox.style.color = "#0d6e4c";
-          errBox.innerText = "📩 Verification link sent to your Gmail! Please open your Gmail, click the link, and then Login.";
-          return;
-        }
-      } else {
-        document.body.classList.remove('my-tab-open');
-        const loginCred = await signInWithEmailAndPassword(auth, email, pass);
-        if (email.toLowerCase() !== ADMIN_EMAIL && !loginCred.user.emailVerified) {
-          await sendEmailVerification(loginCred.user);
-          await signOut(auth);
-          errBox.style.color = "#dc2626";
-          errBox.innerText = "⚠️ Gmail not verified yet! We sent a new verification link to your Gmail. Please click it first.";
-          return;
-        }
-      }
-    } catch (err) {
-      errBox.innerText = err.message;
-    }
-  };
-
-  window.handleLogout = async () => {
-    try { localStorage.removeItem("wi_active_tab_" + location.pathname); } catch(e) {}
-    await signOut(auth);
-    if (window.setAppUnlocked) window.setAppUnlocked(false);
-    var authBox = document.getElementById("auth-box") || (document.getElementById("auth-heading") && document.getElementById("auth-heading").parentElement);
-    if (authBox) authBox.style.setProperty("display", "block", "important");
-  };
-
-  window.saveAdminData = async () => {
-    const method = document.getElementById("adm-method").value.trim();
-    const accNum = document.getElementById("adm-number").value.trim();
-    const notice = document.getElementById("adm-notice").value.trim();
-    const st = document.getElementById("adm-status");
-    st.innerText = "Save ho raha hai...";
-    try {
-      await setDoc(doc(db, "settings", "siteData"), { method, accNum, notice }, { merge: true });
-      st.innerText = "Kamyabi se Update ho gaya!";
-    } catch (e) {
-      st.innerText = "Error: " + e.message;
-    }
-  };
-
-  window.deleteAdminData = async () => {
-    const st = document.getElementById("adm-status");
-    st.innerText = "Delete ho raha hai...";
-    try {
-      await deleteDoc(doc(db, "settings", "siteData"));
-      document.getElementById("adm-method").value = "";
-      document.getElementById("adm-number").value = "";
-      document.getElementById("adm-notice").value = "";
-      st.innerText = "Data Delete kar diya gaya!";
-    } catch (e) {
-      st.innerText = "Error: " + e.message;
-    }
-  };
-
-  window.firebaseAuth = auth; window.firebaseSignOut = signOut; onAuthStateChanged(auth, (user) => {
-    const gate = document.getElementById("auth-gate");
-    
-    const adminBox = document.getElementById("green-admin-box");
-    if (user && !(new URLSearchParams(window.location.search).get("ref") && !window._wiJustSignedUp)) { if (window.setAppUnlocked) window.setAppUnlocked(true);
-      if (IS_ADMIN_PAGE && user.email.toLowerCase() !== ADMIN_EMAIL) {
-        signOut(auth);
-        return;
-      }
-      gate.style.setProperty("display", "none", "important");
-      const pm = document.getElementById("panel-my"); if (pm) pm.style.removeProperty("display");
-      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.removeProperty("display");
-      
-      
-      const emEl = document.getElementById("logged-user-email"); if (emEl) emEl.innerText = user.email;
-      // Generate or load permanent 8-char Unique Member UID (e.g. WI-K8M4P9X2)
-      (async () => {
-        try {
-          const uRef = doc(db, "users", user.uid);
-          const existingSnap = await getDoc(uRef);
-          let shortUid = existingSnap.exists() ? existingSnap.data().memberUid : null;
-          if (!shortUid || shortUid.length < 11) {
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let isUnique = false;
-            while (!isUnique) {
-              const rnd = new Uint32Array(8);
-              crypto.getRandomValues(rnd);
-              let code = "";
-              for (let i = 0; i < 8; i++) code += chars[rnd[i] % chars.length];
-              shortUid = "WI-" + code;
-              const dupCheck = await getDocs(query(collection(db, "users"), where("memberUid", "==", shortUid)));
-              if (dupCheck.empty) isUnique = true;
-            }
-            await setDoc(uRef, { memberUid: shortUid, email: user.email }, { merge: true });
-          }
-          const uidEl = document.getElementById("user-uid-display");
-          if (uidEl) uidEl.innerText = shortUid;
-          if (typeof updateReferralUI === "function") updateReferralUI(shortUid);
-        } catch (err) {}
-      })();
-
-      if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
-    } else {
-        document.body.classList.remove('my-tab-open');
-      gate.style.setProperty("display", "flex", "important");
-      
-      
-      if (adminBox) adminBox.style.setProperty("display", "none", "important");
-      const pm = document.getElementById("panel-my"); if (pm) pm.style.setProperty("display", "none", "important");
-      const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.setProperty("display", "none", "important");
-      if (IS_ADMIN_PAGE) document.getElementById("auth-heading").innerText = "🔐 Admin Login (Admin Only)";
-    }
-  });
-
-  onSnapshot(doc(db, "settings", "siteData"), (snap) => {
-    const liveCard = document.getElementById("live-admin-updates");
-    if (snap.exists()) {
-      const d = snap.data();
-      if (d.notice || d.accNum) {
-        liveCard.style.display = "block";
-        document.getElementById("live-notice-text").innerText = d.notice || "Koi naya elaan nahi.";
-        document.getElementById("live-method-text").innerText = d.method || "Account";
-        document.getElementById("live-acc-text").innerText = d.accNum || "";
-      } else {
-        document.body.classList.remove('my-tab-open');
-        liveCard.style.display = "none";
-      }
-      if (document.getElementById("adm-method")) {
-        document.getElementById("adm-method").value = d.method || "";
-        document.getElementById("adm-number").value = d.accNum || "";
-        document.getElementById("adm-notice").value = d.notice || "";
-      }
-    } else {
-        document.body.classList.remove('my-tab-open');
-      liveCard.style.display = "none";
-    }
-  });
-</script>
 
 
 
@@ -1713,5 +1418,105 @@ window.addEventListener("DOMContentLoaded", function() {
   }, true);
   setInterval(syncAuthUI, 200);
   window.addEventListener("DOMContentLoaded", syncAuthUI);
+})();
+</script>
+<script>
+(function() {
+  window.wiAuthMode = "login";
+  var params = new URLSearchParams(window.location.search);
+  var refCode = params.get("ref") || "";
+  if (refCode) { try { localStorage.setItem("wi_ref_by", refCode); } catch(e) {} }
+  else { try { refCode = localStorage.getItem("wi_ref_by") || ""; } catch(e) {} }
+
+  document.addEventListener("click", function(e) {
+    var t = e.target && e.target.closest("#auth-toggle-link");
+    if (t) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.wiAuthMode = (window.wiAuthMode === "login") ? "signup" : "login";
+      updateCleanAuth();
+    }
+  }, true);
+
+  function updateCleanAuth() {
+    var uidEl = document.getElementById("topUserUid");
+    var fbUser = (window.firebaseAuth && window.firebaseAuth.currentUser) ? window.firebaseAuth.currentUser : null;
+    if (fbUser && uidEl && (uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "")) {
+      uidEl.innerText = "WI-" + fbUser.uid.substring(0, 6).toUpperCase();
+    }
+    var isOut = !fbUser && (!uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "");
+
+    var authHeading = document.getElementById("auth-heading");
+    var authBox = document.getElementById("auth-box") || (authHeading && authHeading.parentElement);
+    if (!authBox) return;
+
+    if (isOut) {
+      authBox.style.cssText = "display:block !important;position:fixed !important;inset:0 !important;width:100% !important;height:100vh !important;overflow-y:auto !important;background:#0a0a0a !important;z-index:999999 !important;padding:24px 18px 60px 18px !important;box-sizing:border-box !important;";
+    } else {
+      authBox.style.setProperty("display", "none", "important");
+      return;
+    }
+
+    var isCreate = (window.wiAuthMode === "signup");
+    if (authHeading) {
+      authHeading.innerHTML = isCreate ? "&#128221; Create New Account" : ("&#128272; Member Login");
+    }
+    var submitBtn = document.getElementById("auth-submit-btn");
+    if (submitBtn) submitBtn.innerText = isCreate ? "Create Account" : "Login";
+
+    var toggleBtn = document.getElementById("auth-toggle-link");
+    if (toggleBtn) {
+      toggleBtn.style.display = "block";
+      toggleBtn.innerHTML = isCreate
+        ? "Already have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Login</span>"
+        : "Don't have an account? <span style=\"color:#38bdf8;font-weight:bold;\">Sign up</span>";
+    }
+
+    ["auth-email", "auth-pass"].forEach(function(iid) {
+      var inp = document.getElementById(iid);
+      if (inp) {
+        inp.style.setProperty("display", "block", "important");
+        inp.removeAttribute("disabled");
+        inp.removeAttribute("readonly");
+        if (inp.parentElement && inp.parentElement !== authBox) inp.parentElement.style.setProperty("display", "block", "important");
+      }
+    });
+
+    ["auth-name", "auth-phone", "auth-refcode"].forEach(function(iid) {
+      var inp = document.getElementById(iid);
+      if (inp) {
+        inp.style.setProperty("display", isCreate ? "block" : "none", "important");
+        inp.removeAttribute("disabled");
+        inp.removeAttribute("readonly");
+        if (inp.parentElement && inp.parentElement !== authBox) inp.parentElement.style.setProperty("display", isCreate ? "block" : "none", "important");
+      }
+    });
+
+    var refInp = document.getElementById("auth-refcode");
+    if (isCreate && refCode && refInp && !refInp.value) refInp.value = refCode;
+
+    var passInp = document.getElementById("auth-pass");
+    if (passInp && passInp.parentElement) {
+      var p = passInp.parentElement;
+      p.style.setProperty("position", "relative", "important");
+      passInp.style.setProperty("padding-right", "44px", "important");
+      var eye = document.getElementById("wi-clean-eye");
+      if (!eye) {
+        eye = document.createElement("span");
+        eye.id = "wi-clean-eye";
+        eye.innerHTML = "&#128065;";
+        eye.style.cssText = "position:absolute;right:14px;bottom:10px;cursor:pointer;font-size:20px;color:#f5c542;z-index:1000005;user-select:none;padding:4px;line-height:1;";
+        eye.onclick = function(e) {
+          e.preventDefault();
+          passInp.type = (passInp.type === "password") ? "text" : "password";
+          eye.style.color = (passInp.type === "text") ? "#38bdf8" : "#f5c542";
+        };
+        p.appendChild(eye);
+      }
+    }
+  }
+
+  setInterval(updateCleanAuth, 200);
+  window.addEventListener("DOMContentLoaded", updateCleanAuth);
 })();
 </script>
