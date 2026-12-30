@@ -1530,8 +1530,8 @@ window.wiDirectAuth = async function(e) {
 </script>
 
 <script type="module" id="wi-a-wd">
-import { getApps } from "https://https://gstatic.comfirebase-app.js";
-import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, updateDoc } from "https://https://gstatic.comfirebase-firestore.js";
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = getApps().length ? getApps()[0] : null;
 const db = window.wiDb || (app ? getFirestore(app) : null);
