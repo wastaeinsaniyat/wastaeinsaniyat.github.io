@@ -1297,6 +1297,7 @@ window.addEventListener("DOMContentLoaded", function() {
       if (bnav) bnav.style.setProperty("display", "none", "important");
       if (bwrap) bwrap.style.setProperty("display", "none", "important");
     } else {
+      if (home) home.style.removeProperty("display");
       if (bnav) bnav.style.removeProperty("display");
       if (bwrap) bwrap.style.removeProperty("display");
     }
@@ -1503,6 +1504,7 @@ window.wiDirectAuth = async function(e) {
     if (errBox) { errBox.style.color = "#4ade80"; errBox.innerText = "✅ Login Successful!"; }
         const authOv = document.getElementById("auth-gate") || document.getElementById("auth-overlay") || document.getElementById("login-overlay");
         if (authOv) authOv.style.display = "none";
+        if (typeof window.setAdminUnlocked === "function") window.setAdminUnlocked(true);
         const dash = document.getElementById("panel-home") || document.getElementById("dashboard-view") || document.getElementById("admin-dashboard");
         if (dash) dash.style.display = "block";
   } catch (err) {
