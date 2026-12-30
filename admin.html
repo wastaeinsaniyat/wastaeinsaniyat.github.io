@@ -1421,9 +1421,9 @@ window.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 <script type="module">
-import { initializeApp, getApps } from "https://gstatic.comfirebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.comfirebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, collection } from "https://gstatic.comfirebase-firestore.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDQUNwhplovovDuCVFWjlT4li_UoD7Pdfw",
