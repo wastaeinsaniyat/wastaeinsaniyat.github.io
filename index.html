@@ -131,7 +131,7 @@
         <div style="display:flex;align-items:center;gap:16px;font-size:20px;">
           <span style="position:relative;cursor:pointer;" onclick="alert('No new notifications')">🔔<span style="position:absolute;top:0;right:-2px;width:8px;height:8px;background:#ff4d4d;border-radius:50%;"></span></span>
           <span style="cursor:pointer;" onclick="alert('Language: English / Urdu')">🌐</span>
-          <span style="cursor:pointer;font-size:24px;font-weight:bold;" onclick="toggleSideDrawer()">☰</span>
+          <span style="cursor:pointer;font-size:24px;font-weight:bold;" style="cursor:pointer;font-size:26px;font-weight:bold;padding:4px 8px;z-index:10000;" onclick="var m=document.getElementById('sideDrawerMenu');if(m)m.style.display=(m.style.display==='block'?'none':'block');">☰</span>
         </div>
       </div>
 
@@ -170,6 +170,12 @@
         <span style="cursor:pointer;" onclick="openBoxTab('assets');toggleSideDrawer();">💼 Assets</span>
         <span style="cursor:pointer;" onclick="openBoxTab('members');toggleSideDrawer();">👥 Members</span>
         <span style="cursor:pointer;" onclick="showPanel('my');toggleSideDrawer();">⚙️ My / Settings</span>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #333;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:13px;color:#aaa;font-weight:bold;">Connect With Us</div>
+        <a href="https://wa.me" target="_blank" style="background:#25D366;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:bold;display:flex;align-items:center;gap:8px;"><span>💬</span><span>WhatsApp</span></a>
+        <a href="#telegram" onclick="alert('Telegram link will be added soon!');return false;" style="background:#0088cc;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:bold;display:flex;align-items:center;gap:8px;"><span>✈️</span><span>Telegram</span></a>
+        <a href="mailto:wastaeinsaniyat@gmail.com" style="background:#0d6e4c;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:bold;display:flex;align-items:center;gap:8px;"><span>✉️</span><span>Gmail</span></a>
+    </div>
       </div>
     </div>
     
@@ -297,23 +303,7 @@
         </div>
       </div>
       <div id="contact-menu-item" style="margin:8px 0;text-align:left;">
-        <button onclick="var c=document.getElementById('contact-details-box');c.style.display=(c.style.display==='none'?'block':'none');" style="width:100%;background:#ffffff;color:#0d6e4c;border:1.5px solid #0d6e4c;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
-          <span>📞 Contact</span>
-          <span style="font-size:12px;">▼</span>
-        </button>
-        <div id="contact-details-box" style="display:none;background:#ffffff;border:1px solid #a7f3d0;border-radius:10px;padding:10px;margin-top:6px;">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-            <a href="https://wa.me" target="_blank" style="background:#25D366;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;">
-              <span>💬</span><span>WhatsApp</span>
-            </a>
-            <a href="#telegram" onclick="alert('✈️ Telegram link will be added soon!');return false;" style="background:#0088cc;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;">
-              <span>✈️</span><span>Telegram</span>
-            </a>
-            <a href="mailto:wastaeinsaniyat@gmail.com" style="background:#0d6e4c;color:#ffffff;text-decoration:none;border-radius:8px;padding:10px 8px;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;">
-              <span>✉️</span><span>Email</span>
-            </a>
-          </div>
-        </div>
+        
       </div>
       <button onclick="handleLogout()" style="margin-top:12px;background:#dc2626;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">🚪 Logout</button>
     </div>
@@ -447,6 +437,7 @@
     
     let isMasked = false;
     let realName = "Member User";
+    <script>
     let realUid = "WI-474ZAO";
 
     function toggleSideDrawer() {
