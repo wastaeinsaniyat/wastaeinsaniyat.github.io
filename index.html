@@ -842,6 +842,33 @@
       return;
     }
     errBox.innerText = "⏳ Please wait...";
+      const isCreating = (window.wiAuthMode === "signup");
+      let loginEmail = email;
+      if (!loginEmail.includes("@")) {
+        try {
+          const qSnap = await getDocs(collection(db, "users"));
+          let matchedEmail = "";
+          qSnap.forEach((d) => {
+            const u = d.data();
+            if ((u.name && u.name.toLowerCase() === loginEmail.toLowerCase()) ||
+                (u.username && u.username.toLowerCase() === loginEmail.toLowerCase())) {
+              matchedEmail = u.email || "";
+            }
+          });
+          loginEmail = matchedEmail || (loginEmail.toLowerCase().replace(/[^a-z0-9._-]/g, "") + "@wastaeinsaniyat.com");
+        } catch(e) {
+          loginEmail = loginEmail.toLowerCase().replace(/[^a-z0-9._-]/g, "") + "@wastaeinsaniyat.com";
+        }
+      }
+      if (!isCreating) {
+        try {
+          await signInWithEmailAndPassword(auth, loginEmail, pass);
+          errBox.innerText = "";
+        } catch(err) {
+          errBox.innerText = "⚠️ " + (err.message || "Invalid username/email or password!");
+        }
+        return;
+      }
     try {
       if (isSignUp) {
         const phone = document.getElementById("auth-phone").value.trim();
@@ -850,10 +877,10 @@
           errBox.innerText = "⚠️ Please enter a valid mobile number!";
           return;
         }
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const cred = await createUserWithEmailAndPassword(auth, loginEmail, pass);
         const newMemberUid = "WI-" + cred.user.uid.substring(0, 6).toUpperCase();
         const refBy = new URLSearchParams(window.location.search).get("ref") || localStorage.getItem("wi_ref_by") || "";
-        await setDoc(doc(db, "users", cred.user.uid), { email, phone, customUid: newMemberUid, referredBy: refBy, createdAt: new Date().toISOString() }, { merge: true });
+        await setDoc(doc(db, "users", cred.user.uid), { name: (document.getElementById("auth-name") ? document.getElementById("auth-name").value.trim() : ""), username: email, email: loginEmail, phone, customUid: newMemberUid, referredBy: refBy, createdAt: new Date().toISOString() }, { merge: true });
         if (email.toLowerCase() !== ADMIN_EMAIL) {
           await sendEmailVerification(cred.user);
           await signOut(auth);
