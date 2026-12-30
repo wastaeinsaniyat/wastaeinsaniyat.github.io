@@ -429,50 +429,10 @@
         <h4 style="margin:0 0 6px 0;color:#f5c542;">Stake</h4>
         <p style="margin:0;font-size:13px;color:#ccc;">Aap ke active staking plans aur daily rewards yahan show honge.</p>
     </div>
-    <div id="boxtab-assets" class="box-tab-card" style="display:none;max-width:440px;margin:14px auto 80px auto;background:linear-gradient(180deg,#183b36 0%,#0a0d12 35%);border:1.5px solid #2a3441;border-radius:18px;padding:18px;color:#fff;font-family:sans-serif;box-shadow:0 8px 25px rgba(0,0,0,0.6);">
-  <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;margin-bottom:16px;">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <span style="background:linear-gradient(45deg,#00ffcc,#007bff);color:#000;font-weight:900;padding:3px 7px;border-radius:6px;font-size:12px;">WI</span>
-      <span style="font-size:13px;font-weight:900;letter-spacing:0.6px;color:#fff;">WASTA-E-INSANIYAT</span>
+    <div id="boxtab-assets" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+        <h4 style="margin:0 0 6px 0;color:#f5c542;">Assets</h4>
+        <p style="margin:0;font-size:13px;color:#ccc;">Aap ke wallet balance aur assets ki mukammal tafseel.</p>
     </div>
-    <span style="font-size:11px;color:#00ffcc;font-weight:bold;">Assets Overview</span>
-  </div>
-
-  <div style="background:#000000;border:1px solid #1e293b;border-radius:16px;padding:20px 12px;text-align:center;margin-bottom:16px;">
-    <div style="font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">Assets (USDT)</div>
-    <div id="assetMainBal" style="font-size:32px;font-weight:900;color:#fff;margin-bottom:18px;">$ 250.00</div>
-
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid #1e293b;padding-top:14px;">
-      <div>
-        <div id="assetDeposit" style="font-size:14px;font-weight:800;color:#38bdf8;">$ 200.00</div>
-        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Total Deposit</div>
-      </div>
-      <div style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;">
-        <div id="assetProfit" style="font-size:14px;font-weight:800;color:#4ade80;">$ 100.00</div>
-        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Total Profit</div>
-      </div>
-      <div>
-        <div id="assetWithdrawn" style="font-size:14px;font-weight:800;color:#facc15;">$ 50.00</div>
-        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Total Withdrawn</div>
-      </div>
-    </div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr;gap:12px;">
-    <div style="background:#111827;border:1px solid #374151;border-radius:12px;padding:12px;">
-      <div style="font-size:12px;font-weight:800;color:#f5c542;margin-bottom:6px;">🟡 USDT (BEP20) Withdrawal Address</div>
-      <input type="text" id="memberBep20Addr" placeholder="0x... apna BEP20 address darj karein" style="width:100%;padding:9px;border-radius:8px;border:1px solid #4b5563;background:#000;color:#fff;box-sizing:border-box;font-size:12px;">
-    </div>
-
-    <div style="background:#111827;border:1px solid #374151;border-radius:12px;padding:12px;">
-      <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">🟢 EasyPaisa Withdrawal Account</div>
-      <input type="text" id="memberEasyAddr" placeholder="03XX-XXXXXXX (Account Number & Name)" style="width:100%;padding:9px;border-radius:8px;border:1px solid #4b5563;background:#000;color:#fff;box-sizing:border-box;font-size:12px;">
-    </div>
-
-    <button onclick="saveAssetAddresses()" style="width:100%;padding:11px;background:linear-gradient(90deg,#f5c542,#eab308);color:#000;border:none;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer;">💾 Save Withdrawal Addresses</button>
-    <p id="assetAddrMsg" style="margin:0;font-size:12px;font-weight:bold;text-align:center;color:#4ade80;"></p>
-  </div>
-</div>
     <div id="boxtab-members" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
         <h4 style="margin:0 0 6px 0;color:#f5c542;">Members</h4>
         <p style="margin:0;font-size:13px;color:#ccc;">Aap ki referral team aur members ki list.</p>
@@ -527,6 +487,50 @@
       <button onclick="processVerifyDecision('rejected')" style="flex:1;padding:10px;background:#dc2626;color:#fff;border:none;border-radius:8px;font-weight:800;cursor:pointer;">❌ Reject</button>
     </div>
     <p id="vDecisionStatus" style="margin:8px 0 0 0;font-size:12px;font-weight:bold;text-align:center;"></p>
+  </div>
+</div>
+<div id="boxtab-assets" class="box-tab-card" style="display:none;max-width:440px;margin:14px auto 80px auto;background:linear-gradient(180deg,#183b36 0%,#0a0d12 35%);border:1.5px solid #2a3441;border-radius:18px;padding:18px;color:#fff;font-family:sans-serif;box-shadow:0 8px 25px rgba(0,0,0,0.6);">
+  <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="background:linear-gradient(45deg,#00ffcc,#007bff);color:#000;font-weight:900;padding:3px 7px;border-radius:6px;font-size:12px;">WI</span>
+      <span style="font-size:13px;font-weight:900;letter-spacing:0.6px;color:#fff;">WASTA-E-INSANIYAT</span>
+    </div>
+    <span style="font-size:11px;color:#00ffcc;font-weight:bold;">Assets Overview</span>
+  </div>
+
+  <div style="background:#000000;border:1px solid #1e293b;border-radius:16px;padding:20px 12px;text-align:center;margin-bottom:16px;">
+    <div style="font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">Assets (USDT)</div>
+    <div id="assetMainBal" style="font-size:32px;font-weight:900;color:#fff;margin-bottom:18px;">$ 250.00</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid #1e293b;padding-top:14px;">
+      <div>
+        <div id="assetDeposit" style="font-size:14px;font-weight:800;color:#38bdf8;">$ 200.00</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Total Deposit</div>
+      </div>
+      <div style="border-left:1px solid #1e293b;border-right:1px solid #1e293b;">
+        <div id="assetProfit" style="font-size:14px;font-weight:800;color:#4ade80;">$ 100.00</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Total Profit</div>
+      </div>
+      <div>
+        <div id="assetWithdrawn" style="font-size:14px;font-weight:800;color:#facc15;">$ 50.00</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">Total Withdrawn</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:12px;">
+    <div style="background:#111827;border:1px solid #374151;border-radius:12px;padding:12px;">
+      <div style="font-size:12px;font-weight:800;color:#f5c542;margin-bottom:6px;">🟡 USDT (BEP20) Withdrawal Address</div>
+      <input type="text" id="memberBep20Addr" placeholder="0x... apna BEP20 address darj karein" style="width:100%;padding:9px;border-radius:8px;border:1px solid #4b5563;background:#000;color:#fff;box-sizing:border-box;font-size:12px;">
+    </div>
+
+    <div style="background:#111827;border:1px solid #374151;border-radius:12px;padding:12px;">
+      <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">🟢 EasyPaisa Withdrawal Account</div>
+      <input type="text" id="memberEasyAddr" placeholder="03XX-XXXXXXX (Account Number & Name)" style="width:100%;padding:9px;border-radius:8px;border:1px solid #4b5563;background:#000;color:#fff;box-sizing:border-box;font-size:12px;">
+    </div>
+
+    <button onclick="saveAssetAddresses()" style="width:100%;padding:11px;background:linear-gradient(90deg,#f5c542,#eab308);color:#000;border:none;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer;">💾 Save Withdrawal Addresses</button>
+    <p id="assetAddrMsg" style="margin:0;font-size:12px;font-weight:bold;text-align:center;color:#4ade80;"></p>
   </div>
 </div>
 <nav class="bottom-nav">
