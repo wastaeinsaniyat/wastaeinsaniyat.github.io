@@ -1690,14 +1690,14 @@ window.addEventListener("DOMContentLoaded", function() {
     if (parent) parent.style.setProperty("position", "relative", "important");
     var oldEyes = parent ? parent.querySelectorAll("span, button, i, svg") : [];
     oldEyes.forEach(function(el) {
-      if (el !== passInp && el.id !== "wi-pass-eye") el.style.display = "none";
+      if (el !== passInp && el.id !== "wi-pass-eye" && el.tagName !== "LABEL") el.style.display = "none";
     });
     var eye = document.getElementById("wi-pass-eye");
     if (!eye && parent) {
       eye = document.createElement("span");
       eye.id = "wi-pass-eye";
       eye.innerHTML = "&#128065;";
-      eye.style.cssText = "position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:19px;color:#f5c542;z-index:100005;user-select:none;padding:4px;";
+      eye.style.cssText = "position:absolute;right:14px;bottom:10px;cursor:pointer;font-size:20px;color:#f5c542;z-index:100005;user-select:none;padding:4px;line-height:1;";
       eye.onclick = function(e) {
         e.preventDefault();
         e.stopPropagation();
