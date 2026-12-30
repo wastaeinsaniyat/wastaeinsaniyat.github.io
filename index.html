@@ -993,3 +993,31 @@
     };
     </script>
     
+
+<script>
+window.openBoxTab = function(tab) {
+    document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+    var ab = document.getElementById('btn-' + tab);
+    if (ab) ab.classList.add('active');
+
+    document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+    var pm = document.getElementById('panel-my');
+    var topProf = document.getElementById('custom-top-profile');
+
+    if (tab === 'my') {
+        if (pm) {
+            pm.classList.add('active');
+            pm.style.setProperty('display', 'block', 'important');
+        }
+        if (topProf) topProf.style.display = 'none';
+    } else {
+        if (pm) {
+            pm.classList.remove('active');
+            pm.style.display = 'none';
+        }
+        if (topProf) topProf.style.display = 'block';
+        var target = document.getElementById('boxtab-' + tab);
+        if (target) target.style.display = 'block';
+    }
+};
+</script>
