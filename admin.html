@@ -613,11 +613,66 @@
         <h4 style="margin:0 0 6px 0;color:#f5c542;">Stake</h4>
         <p style="margin:0;font-size:13px;color:#ccc;">Aap ke active staking plans aur daily rewards yahan show honge.</p>
     </div>
-    <div id="boxtab-assets" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
-        <h4 style="margin:0 0 6px 0;color:#f5c542;">Assets</h4>
-        <p style="margin:0;font-size:13px;color:#ccc;">Aap ke wallet balance aur assets ki mukammal tafseel.</p>
+    <div id="boxtab-assets" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:18px 14px;text-align:center;">
+  <!-- Assets(USDT) -->
+  <div style="background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:18px 10px;margin-bottom:16px;">
+    <div style="font-size:16px;font-weight:bold;color:#fff;margin-bottom:10px;">Assets(USDT)</div>
+    <div id="assetUsdtMain" style="font-size:32px;font-weight:bold;color:#fff;margin-bottom:18px;">0.00</div>
+    <div style="display:flex;justify-content:space-around;align-items:center;">
+      <div>
+        <div style="font-size:15px;font-weight:bold;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#26a17b;color:#fff;font-size:11px;font-weight:bold;">₮</span>
+          <span id="assetUsdtEarn">0</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">Total Earnings</div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:bold;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#26a17b;color:#fff;font-size:11px;font-weight:bold;">₮</span>
+          <span id="assetUsdtWithdrawn">0</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">Withdrawn</div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:bold;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#26a17b;color:#fff;font-size:11px;font-weight:bold;">₮</span>
+          <span id="assetUsdtUndrawn">0.00</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">Undrawn</div>
+      </div>
     </div>
-    <div id="boxtab-members" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
+  </div>
+
+  <!-- Assets(Easypaisa) -->
+  <div style="background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:18px 10px;">
+    <div style="font-size:16px;font-weight:bold;color:#fff;margin-bottom:10px;">Assets(Easypaisa)</div>
+    <div id="assetEpMain" style="font-size:32px;font-weight:bold;color:#fff;margin-bottom:18px;">0</div>
+    <div style="display:flex;justify-content:space-around;align-items:center;">
+      <div>
+        <div style="font-size:15px;font-weight:bold;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#00a651;color:#fff;font-size:11px;font-weight:bold;">e</span>
+          <span id="assetEpEarn">0</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">Total Earnings</div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:bold;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#00a651;color:#fff;font-size:11px;font-weight:bold;">e</span>
+          <span id="assetEpWithdrawn">0</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">Withdrawn</div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:bold;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#00a651;color:#fff;font-size:11px;font-weight:bold;">e</span>
+          <span id="assetEpUndrawn">0</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-top:4px;">Undrawn</div>
+      </div>
+    </div>
+  </div>
+</div>
+  <div id="boxtab-members" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
         <h4 style="margin:0 0 6px 0;color:#f5c542;">Members</h4>
         <p style="margin:0;font-size:13px;color:#ccc;">Aap ki referral team aur members ki list.</p>
     </div>
