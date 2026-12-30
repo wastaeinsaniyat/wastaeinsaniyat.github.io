@@ -1311,7 +1311,10 @@ window.addEventListener("DOMContentLoaded", function() {
     }
     var isOut = !fbUser && (!uidEl || uidEl.innerText.trim() === "---" || uidEl.innerText.trim() === "");
     var authHeading = document.getElementById("auth-heading");
-    var authBox = document.getElementById("auth-box") || (authHeading && authHeading.parentElement);
+    var authBox = document.getElementById("auth-box") || (authHeading && authHeading.closest("div[style*=\"#0a0a0a\"], div[style*=\"background\"]"));
+    if (authBox && authBox.parentElement !== document.body) {
+      document.body.appendChild(authBox);
+    }
     var home = document.getElementById("panel-home");
     var my = document.getElementById("panel-my");
     var bnav = document.querySelector(".bottom-nav");
