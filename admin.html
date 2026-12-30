@@ -1420,3 +1420,84 @@ window.addEventListener("DOMContentLoaded", function() {
   window.addEventListener("DOMContentLoaded", updateCleanAuth);
 })();
 </script>
+<script type="module">
+import { initializeApp, getApps } from "https://gstatic.com";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+import { getFirestore, doc, setDoc, getDoc, getDocs, collection } from "https://gstatic.com";
+
+const cfg = {};
+const wiApp = getApps().length ? getApps()[0] : initializeApp(cfg);
+const wiAuth = getAuth(wiApp);
+const wiDb = getFirestore(wiApp);
+window.firebaseAuth = wiAuth;
+window.firebaseSignOut = signOut;
+
+onAuthStateChanged(wiAuth, async (user) => {
+  window._wiLoggedIn = !!user;
+  const uidEl = document.getElementById("topUserUid");
+  if (user) {
+    let uidText = location.pathname.includes("admin") ? "WI-474ZAO" : ("WI-" + user.uid.substring(0, 6).toUpperCase());
+    if (!location.pathname.includes("admin")) {
+      try {
+        const snap = await getDoc(doc(wiDb, "users", user.uid));
+        if (snap.exists() && snap.data().customUid && snap.data().customUid !== "WI-474ZAO") uidText = snap.data().customUid;
+      } catch(e) {}
+    }
+    if (uidEl) uidEl.innerText = uidText;
+  } else {
+    if (uidEl) uidEl.innerText = "---";
+  }
+});
+
+window.wiDirectAuth = async function(e) {
+  if (e) e.preventDefault();
+  const emailInp = document.getElementById("auth-email");
+  const passInp = document.getElementById("auth-pass");
+  const nameInp = document.getElementById("auth-name");
+  const phoneInp = document.getElementById("auth-phone");
+  const refInp = document.getElementById("auth-refcode");
+  let errBox = document.getElementById("auth-err");
+  if (!errBox && passInp) {
+    errBox = document.createElement("div");
+    errBox.id = "auth-err";
+    errBox.style.cssText = "color:#f87171;font-size:13px;margin:8px 0;text-align:center;font-weight:bold;";
+    passInp.parentElement.after(errBox);
+  }
+  const rawUser = emailInp ? emailInp.value.trim() : "";
+  const pass = passInp ? passInp.value.trim() : "";
+  const isCreate = (window.wiAuthMode === "signup");
+  if (!rawUser || !pass) { if (errBox) errBox.innerText = "⚠️ Enter Email/Username and Password!"; return; }
+  if (errBox) { errBox.style.color = "#38bdf8"; errBox.innerText = "⏳ Please wait..."; }
+  try {
+    let loginEmail = rawUser;
+    if (!loginEmail.includes("@")) {
+      const qSnap = await getDocs(collection(wiDb, "users"));
+      let matched = "";
+      qSnap.forEach((d) => {
+        const u = d.data();
+        if ((u.username && u.username.toLowerCase() === loginEmail.toLowerCase()) ||
+            (u.name && u.name.toLowerCase() === loginEmail.toLowerCase())) matched = u.email || "";
+      });
+      loginEmail = matched || (loginEmail.toLowerCase().replace(/[^a-z0-9._-]/g, "") + "@wastaeinsaniyat.com");
+    }
+    if (isCreate) {
+      const cred = await createUserWithEmailAndPassword(wiAuth, loginEmail, pass);
+      const newUid = "WI-" + cred.user.uid.substring(0, 6).toUpperCase();
+      await setDoc(doc(wiDb, "users", cred.user.uid), {
+        name: nameInp ? nameInp.value.trim() : "",
+        username: rawUser,
+        email: loginEmail,
+        phone: phoneInp ? phoneInp.value.trim() : "",
+        referredBy: refInp ? refInp.value.trim() : "",
+        customUid: newUid,
+        createdAt: new Date().toISOString()
+      }, { merge: true });
+    } else {
+      await signInWithEmailAndPassword(wiAuth, loginEmail, pass);
+    }
+    if (errBox) errBox.innerText = "";
+  } catch (err) {
+    if (errBox) { errBox.style.color = "#f87171"; errBox.innerText = "⚠️ " + (err.message || "Login failed!"); }
+  }
+};
+</script>
