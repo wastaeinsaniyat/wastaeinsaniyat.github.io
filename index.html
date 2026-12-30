@@ -699,6 +699,7 @@
     <script>
         
     function openBoxTab(tab) {
+    try { localStorage.setItem("wi_active_tab_" + location.pathname, tab); } catch(e) {}
         document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
         var ab = document.getElementById('btn-' + tab);
         if (ab) ab.classList.add('active');
