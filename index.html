@@ -1655,9 +1655,7 @@ window.addEventListener("DOMContentLoaded", function() {
     wrappers.forEach(function(wid) {
       var w = document.getElementById(wid);
       if (w) {
-        if (wid === "wrap-auth-email" || isCreate) {
-          w.style.setProperty("display", "block", "important");
-        }
+        w.style.setProperty("display", (wid === "wrap-auth-email" || isCreate) ? "block" : "none", "important");
         w.style.setProperty("pointer-events", "auto", "important");
       }
     });
@@ -1665,9 +1663,7 @@ window.addEventListener("DOMContentLoaded", function() {
     inputs.forEach(function(iid) {
       var inp = document.getElementById(iid);
       if (inp) {
-        if (iid === "auth-email" || iid === "auth-pass" || isCreate) {
-          inp.style.setProperty("display", "block", "important");
-        }
+        inp.style.setProperty("display", (iid === "auth-email" || iid === "auth-pass" || isCreate) ? "block" : "none", "important");
         inp.removeAttribute("disabled");
         inp.removeAttribute("readonly");
         inp.style.setProperty("pointer-events", "auto", "important");
