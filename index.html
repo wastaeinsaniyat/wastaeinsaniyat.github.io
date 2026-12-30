@@ -675,7 +675,7 @@
         signOut(auth);
         return;
       }
-      gate.style.display = "none";
+      gate.style.setProperty("display", "none", "important");
       const pm = document.getElementById("panel-my"); if (pm) pm.style.removeProperty("display");
       const bw = document.querySelector(".bottom-wrap"); if (bw) bw.style.removeProperty("display");
       
@@ -710,7 +710,7 @@
       if (IS_ADMIN_PAGE && adminBox) adminBox.style.display = "block";
     } else {
         document.body.classList.remove('my-tab-open');
-      gate.style.display = "flex";
+      gate.style.setProperty("display", "flex", "important");
       
       
       if (adminBox) adminBox.style.setProperty("display", "none", "important");
