@@ -1667,6 +1667,16 @@ window.addEventListener("DOMContentLoaded", function() {
     }
   }
 
+  
+  document.addEventListener("click", function(e) {
+    var t = e.target && e.target.closest("#auth-toggle-link");
+    if (t) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.wiAuthMode = (window.wiAuthMode === "login") ? "signup" : "login";
+      syncAuthUI();
+    }
+  }, true);
   setInterval(syncAuthUI, 200);
   window.addEventListener("DOMContentLoaded", syncAuthUI);
 })();
