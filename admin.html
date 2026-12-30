@@ -382,14 +382,7 @@
 
 
 
-<div style="background:#0a0a0a;color:white;border:2.5px solid #f5c542;border-radius:16px;padding:14px 6px;display:flex;justify-content:space-between;align-items:center;text-align:center;font-weight:bold;font-size:13px;">
-            <span onclick="openBoxTab('home')" style="flex:1;cursor:pointer;color:#f5c542;border-right:1px solid #444;">Home</span>
-            <span onclick="openBoxTab('stake')" style="flex:1;cursor:pointer;border-right:1px solid #444;">Stake</span>
-            <span onclick="openBoxTab('assets')" style="flex:1;cursor:pointer;border-right:1px solid #444;">Assets</span>
-            <span onclick="openBoxTab('verify')" style="flex:1;cursor:pointer;color:#00ffcc;border-right:1px solid #444;">Verify</span>
-            <span onclick="openBoxTab('members')" style="flex:1;cursor:pointer;border-right:1px solid #444;">Members</span>
-            <span onclick="showPanel('my')" style="flex:1;cursor:pointer;">My</span>
-        </div>
+
     <div id="boxtab-stake" class="box-tab-card" style="display:none;margin-top:12px;background:#0a0a0a;color:#fff;border:1.5px solid #f5c542;border-radius:14px;padding:16px;">
         <h4 style="margin:0 0 6px 0;color:#f5c542;">Stake</h4>
         <p style="margin:0;font-size:13px;color:#ccc;">Aap ke active staking plans aur daily rewards yahan show honge.</p>
@@ -413,21 +406,36 @@
     
     </div>
 <nav class="bottom-nav">
-            <button onclick="showPanel('home')" id="btn-home" class="active">Home</button>
+            <button onclick="openBoxTab('home')" id="btn-home" class="active">Home</button>
             <span>|</span>
-            
-            
-        
-            
-            <button onclick="showPanel('my')" id="btn-my">My</button>
+            <button onclick="openBoxTab('stake')" id="btn-stake">Stake</button>
+            <span>|</span>
+            <button onclick="openBoxTab('assets')" id="btn-assets">Assets</button>
+            <span>|</span>
+            <button onclick="openBoxTab('verify')" id="btn-verify" style="color:#00ffcc;">Verify</button>
+            <span>|</span>
+            <button onclick="openBoxTab('members')" id="btn-members">Members</button>
+            <span>|</span>
+            <button onclick="openBoxTab('my')" id="btn-my">My</button>
         </nav>
     </div>
 
     <script>
         
     function openBoxTab(tab) {
-        if (typeof showPanel === 'function') showPanel('home');
+        document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
+        var ab = document.getElementById('btn-' + tab);
+        if (ab) ab.classList.add('active');
+
         document.querySelectorAll('.box-tab-card').forEach(function(el) { el.style.display = 'none'; });
+        if (tab === 'my') {
+            if (typeof showPanel === 'function') showPanel('my');
+        } else {
+            if (typeof showPanel === 'function') showPanel('home');
+            var target = document.getElementById('boxtab-' + tab);
+            if (target) target.style.display = 'block';
+        }
+    });
         var target = document.getElementById('boxtab-' + tab);
         if (target) target.style.display = 'block';
     }
