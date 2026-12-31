@@ -1835,6 +1835,7 @@ initGreenCardTool();
       if (pm) pm.style.setProperty("display", "block", "important");
     } else {
       document.body.classList.remove("my-tab-open");
+      if (pm) pm.style.setProperty("display", "none", "important");
       if (typeof showPanel === "function") showPanel("home");
       var target = document.getElementById("boxtab-" + tab);
       if (target) {
