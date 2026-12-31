@@ -958,32 +958,46 @@
 
     window.adminVerifyWallet = async function() {
   const db = window.wiDb;
-  const { query, where, collection, getDocs, doc, updateDoc } = window;
-  if (!db) { alert("Database abhi load ho raha hai, 2 second baad dobara click karein."); return; }
-        const mUid = document.getElementById('admVerifyUid').value.trim();
-        const mEmail = document.getElementById('admVerifyEmail').value.trim().toLowerCase();
-        const msgEl = document.getElementById('admVerifyMsg');
-        if (!mUid || !mEmail) { alert("Member ki UID aur Gmail dono darj karein!"); return; }
+  const { collection, getDocs, doc, updateDoc } = window;
+  const mUid = (document.getElementById('admVerifyUid')?.value || '').trim().toUpperCase();
+  const mEmail = (document.getElementById('admVerifyEmail')?.value || '').trim().toLowerCase();
+  const msgEl = document.getElementById('admVerifyMsg');
+  if (!mUid || !mEmail) {
+    if (msgEl) { msgEl.style.color = "#f87171"; msgEl.innerText = "⚠️ Member ki UID aur Gmail dono darj karein!"; }
+    return;
+  }
+  if (!db) {
+    if (msgEl) { msgEl.style.color = "#f87171"; msgEl.innerText = "⚠️ Database connect nahi hua, 2 sec baad try karein."; }
+    return;
+  }
+  if (msgEl) { msgEl.style.color = "#facc15"; msgEl.innerText = "⏳ Checking member..."; }
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    let matchedDoc = null;
+    snap.forEach((d) => {
+      const u = d.data();
+      const uEmail = (u.email || "").trim().toLowerCase();
+      const cUid = (u.customUid || u.memberUid || d.id || "").trim().toUpperCase();
+      if (uEmail === mEmail && (cUid === mUid || d.id.toUpperCase() === mUid)) {
+        matchedDoc = d;
+      }
+    });
+    if (!matchedDoc) {
+      if (msgEl) { msgEl.style.color = "#f87171"; msgEl.innerText = "❌ Error: UID aur Gmail match nahi hue!"; }
+      return;
+    }
+    await updateDoc(doc(db, "users", matchedDoc.id), {
+      walletVerified: true,
+      greenCardActive: true,
+      verifiedAt: new Date().toISOString()
+    });
+    if (msgEl) { msgEl.style.color = "#4ade80"; msgEl.innerText = "✅ Green Card & Wallet Verify ho gaya!"; }
+  } catch (err) {
+    if (msgEl) { msgEl.style.color = "#f87171"; msgEl.innerText = "❌ Error: " + err.message; }
+  }
+};
 
-        const q = query(collection(db, "users"), where("memberUid", "==", mUid));
-        const snap = await getDocs(q);
-        let found = false;
-        for (const d of snap.docs) {
-            const data = d.data();
-            if (data.email && data.email.toLowerCase() === mEmail) {
-                await updateDoc(doc(db, "users", d.id), { walletVerified: true });
-                found = true;
-                msgEl.style.color = "#00ff88";
-                msgEl.innerText = "Success! Member (" + mUid + ") ka wallet address verify ho gaya.";
-            }
-        }
-        if (!found) {
-            msgEl.style.color = "#ff4d4d";
-            msgEl.innerText = "Error: UID aur Gmail match nahi hue!";
-        }
-    };
-
-    onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, (user) => {
         if (user) {
             onSnapshot(doc(db, "users", user.uid), async (docSnap) => {
                 if (!docSnap.exists()) return;
