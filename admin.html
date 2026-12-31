@@ -1694,7 +1694,7 @@ document.addEventListener("click", async function(e) {
     }, 1500);
   }
 
-  if (txt.includes("Logout") && btn.tagName === "BUTTON") {
+  if (txt.includes("Logout")) {
     e.preventDefault();
     e.stopPropagation();
     localStorage.removeItem("wi_admin_logged");
