@@ -1,13 +1,20 @@
 
-<script id="wi-sync-logout">
-if (localStorage.getItem("wi_force_logged_out") === "1") {
-  setInterval(function() {
-    if (localStorage.getItem("wi_force_logged_out") === "1") {
-      var g = document.getElementById("auth-gate");
-      if (g) g.style.setProperty("display", "block", "important");
-    }
-  }, 150);
-}
+<script id="wi-clean-auth-control">
+// 1. Immediately clear forced-logout flag if Login Successful appears
+var obs = new MutationObserver(function() {
+  var bodyTxt = document.body ? document.body.innerText : "";
+  if (bodyTxt.includes("Login Successful")) {
+    localStorage.removeItem("wi_force_logged_out");
+    localStorage.setItem("wi_admin_logged", "1");
+    var g = document.getElementById("auth-gate");
+    if (g) g.style.setProperty("display", "none", "important");
+  }
+});
+window.addEventListener("DOMContentLoaded", function() {
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+});
+
+// 2. Clean Logout without any flickering loop
 window.wiForceLogout = function() {
   try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
   try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
@@ -15,9 +22,12 @@ window.wiForceLogout = function() {
   try { indexedDB.deleteDatabase("firebaseLocalStorageDb"); } catch(e) {}
   var g = document.getElementById("auth-gate");
   if (g) g.style.setProperty("display", "block", "important");
-  window.location.href = window.location.pathname + "?out=" + Date.now();
+  window.location.replace(window.location.pathname + "?loggedout=1");
 };
 </script>
+
+
+
 
 <!DOCTYPE html>
 <html lang="ur">
@@ -1787,38 +1797,4 @@ initGreenCardTool();
 
 
 
-<script type="module" id="wi-handle-logout">
-import { getApps } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signOut } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-auth.js";
 
-// Block auto-login if user explicitly clicked Logout
-if (localStorage.getItem("wi_force_logged_out") === "1") {
-  setInterval(function() {
-    if (localStorage.getItem("wi_force_logged_out") === "1") {
-      var g = document.getElementById("auth-gate");
-      if (g) g.style.setProperty("display", "block", "important");
-    }
-  }, 150);
-}
-
-// Clear forced-logout flag when user clicks Login button
-document.addEventListener("click", function(e) {
-  var btn = e.target.closest("button");
-  if (btn && (btn.innerText || "").trim() === "Login") {
-    localStorage.removeItem("wi_force_logged_out");
-  }
-}, true);
-
-window.handleLogout = async function() {
-  try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
-  try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
-  try { localStorage.setItem("wi_force_logged_out", "1"); } catch(e) {}
-  try {
-    const apps = getApps();
-    if (apps.length) await signOut(getAuth(apps[0]));
-  } catch (err) {}
-  var g = document.getElementById("auth-gate");
-  if (g) g.style.setProperty("display", "block", "important");
-  window.location.href = window.location.pathname + "?loggedout=" + Date.now();
-};
-</script>
