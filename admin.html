@@ -1309,7 +1309,7 @@ window.addEventListener("DOMContentLoaded", function() {
   };
   window.addEventListener("DOMContentLoaded", function() {
     var g = document.getElementById("auth-gate");
-    if (g && sessionStorage.getItem("wi_admin_logged") === "1") {
+    if (g && localStorage.getItem("wi_admin_logged") === "1") {
       g.style.display = "none";
       document.body.classList.add("home-active");
       if (typeof window.openBoxTab === "function") window.openBoxTab("home");
@@ -1343,7 +1343,7 @@ window.addEventListener("DOMContentLoaded", function() {
 
   function updateCleanAuth() {
   try {
-    if (sessionStorage.getItem("wi_admin_logged") === "1") {
+    if (localStorage.getItem("wi_admin_logged") === "1") {
       const ov = document.getElementById("auth-gate") || document.getElementById("auth-overlay") || document.getElementById("login-overlay");
       if (ov) ov.style.display = "none";
       document.body.classList.add("home-active");
@@ -1536,7 +1536,7 @@ window.wiDirectAuth = async function(e) {
     if (errBox) { errBox.style.color = "#4ade80"; errBox.innerText = "✅ Login Successful!"; }
         const authOv = document.getElementById("auth-gate") || document.getElementById("auth-overlay") || document.getElementById("login-overlay");
         if (authOv) authOv.style.display = "none";
-        try { sessionStorage.setItem("wi_admin_logged", "1"); } catch(e) {}
+        try { localStorage.setItem("wi_admin_logged", "1"); } catch(e) {}
         document.body.classList.add("home-active");
         if (typeof window.setAdminUnlocked === "function") window.setAdminUnlocked(true);
         if (typeof window.openBoxTab === "function") window.openBoxTab("home");
@@ -1625,4 +1625,25 @@ function startWdWatcher() {
   });
 }
 startWdWatcher();
+</script>
+
+<script id="wi-admin-force-show">
+setInterval(function() {
+  var g = document.getElementById("auth-gate");
+  var isLogged = localStorage.getItem("wi_admin_logged") === "1" || (g && g.style.display === "none");
+  if (isLogged) {
+    if (g) g.style.display = "none";
+    document.body.classList.add("home-active");
+    var ph = document.getElementById("panel-home");
+    if (ph) ph.style.setProperty("display", "block", "important");
+    var anyOpen = false;
+    document.querySelectorAll(".box-tab-card").forEach(function(el) {
+      if (el.style.display === "block") anyOpen = true;
+    });
+    if (!anyOpen) {
+      var bm = document.getElementById("boxtab-members");
+      if (bm) bm.style.display = "block";
+    }
+  }
+}, 400);
 </script>
