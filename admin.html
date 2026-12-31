@@ -1761,3 +1761,14 @@ function initGreenCardTool() {
 }
 initGreenCardTool();
 </script>
+
+
+<script id="wi-handle-logout">
+window.handleLogout = function() {
+  try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  var g = document.getElementById("auth-gate");
+  if (g) g.style.setProperty("display", "flex", "important");
+  setTimeout(function() { window.location.href = window.location.pathname + "?logout=" + Date.now(); }, 150);
+};
+</script>
