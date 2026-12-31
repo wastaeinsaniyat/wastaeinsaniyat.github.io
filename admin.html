@@ -1561,3 +1561,64 @@ window.wiDirectAuth = async function(e) {
 };
 </script>
 
+
+<script type="module" id="wi-a-wd">
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+function getDb() { return window.wiDb || (getApps().length ? (window.wiDb = getFirestore(getApps()[0])) : null); }
+
+window.adminVerifyWallet = async function() {
+  const db = getDb();
+  const mUid = (document.getElementById("admVerifyUid")?.value || "").trim().toUpperCase();
+  const mEmail = (document.getElementById("admVerifyEmail")?.value || "").trim().toLowerCase();
+  const msgEl = document.getElementById("admVerifyMsg");
+  if (!mUid || !mEmail) { if (msgEl) { msgEl.style.color="#f87171"; msgEl.innerText="⚠️ UID aur Gmail darj karein!"; } return; }
+  if (!db) { if (msgEl) { msgEl.style.color="#f87171"; msgEl.innerText="⚠️ 2 sec baad try karein."; } return; }
+  if (msgEl) { msgEl.style.color="#facc15"; msgEl.innerText="⏳ Checking..."; }
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    let found = null;
+    snap.forEach((d) => {
+      const u = d.data();
+      const em = (u.email || "").trim().toLowerCase();
+      const uid = (u.customUid || u.memberUid || d.id || "").trim().toUpperCase();
+      if (em === mEmail && (uid === mUid || d.id.toUpperCase() === mUid)) found = d;
+    });
+    if (!found) { if (msgEl) { msgEl.style.color="#f87171"; msgEl.innerText="❌ Error: UID aur Gmail match nahi hue!"; } return; }
+    await updateDoc(doc(db, "users", found.id), { walletVerified: true, greenCardActive: true, verifiedAt: new Date().toISOString() });
+    if (msgEl) { msgEl.style.color="#4ade80"; msgEl.innerText="✅ Green Patti & Wallet Verify ho gaya!"; }
+  } catch (e) { if (msgEl) { msgEl.style.color="#f87171"; msgEl.innerText="❌ " + e.message; } }
+};
+
+function initWd() {
+  const db = getDb();
+  const L = document.getElementById("wi-wd-list"), D = document.getElementById("wi-wd-detail");
+  if (!db || !L || !D) { setTimeout(initWd, 300); return; }
+  L.innerHTML = '<div style="color:#9ca3af;font-size:12px;">Loading...</div>';
+  onSnapshot(query(collection(db, "withdrawals"), where("status", "==", "pending")), (snap) => {
+    L.innerHTML = snap.empty ? '<div style="color:#9ca3af;font-size:12px;">Koi pending request nahi.</div>' : "";
+    snap.forEach((d) => {
+      const x = { id: d.id, ...d.data() };
+      const r = document.createElement("div");
+      r.style.cssText = "background:#1f2937;padding:10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;border:1px solid #374151;";
+      r.innerHTML = `<div><b style="color:#fff;font-size:13px;">${x.name||"Member"} (${x.customUid||""})</b><div style="color:#9ca3af;font-size:11px;">${x.accountNumber||""}</div></div><b style="color:#facc15;">Rs. ${Number(x.amount||0).toLocaleString()}</b>`;
+      r.onclick = async () => {
+        D.style.display = "block";
+        let cur = Number(x.currentBalance || 0);
+        if (x.uid) { const u = await getDoc(doc(db, "users", x.uid)); if (u.exists()) cur = Number(u.data().balance ?? u.data().accountBalance ?? cur); }
+        const amt = Number(x.amount || 0), rem = cur - amt;
+        D.innerHTML = `<div style="color:#e5e7eb;line-height:1.6;"><b>Name:</b> ${x.name||"N/A"}<br><b>Account:</b> ${x.accountNumber||"N/A"}<br><b>Balance:</b> Rs. ${cur.toLocaleString()}<br><b>Request:</b> Rs. ${amt.toLocaleString()}<br><b>Remaining:</b> <b style="color:${rem>=0?"#4ade80":"#ef4444"}">Rs. ${rem.toLocaleString()}</b></div>${rem>=0?'<button id="wi-app-btn" style="margin-top:8px;width:100%;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:8px;font-weight:bold;">✅ Approve & Update Balance</button>':''}`;
+        const ab = document.getElementById("wi-app-btn");
+        if (ab) ab.onclick = async () => {
+          ab.disabled = true; ab.innerText = "⏳ Updating...";
+          await updateDoc(doc(db, "withdrawals", x.id), { status: "approved", remainingFunds: rem });
+          if (x.uid) await updateDoc(doc(db, "users", x.uid), { balance: rem, accountBalance: rem });
+          D.style.display = "none";
+        };
+      };
+      L.appendChild(r);
+    });
+  }, (err) => { L.innerHTML = '<div style="color:#ef4444;font-size:12px;">' + err.message + '</div>'; });
+}
+initWd();
+</script>
