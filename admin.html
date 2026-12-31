@@ -1798,3 +1798,22 @@ initGreenCardTool();
 
 
 
+
+
+<script id="wi-wallet-home-only">
+(function() {
+  function moveWalletCardToHome() {
+    var bh = document.getElementById("boxtab-home");
+    if (!bh) return;
+    document.querySelectorAll("div").forEach(function(el) {
+      if (el.innerText && el.innerText.includes("Account Bal") && el.innerText.includes("USDT Wallet") && el.children.length >= 3 && el.children.length <= 6) {
+        if (!bh.contains(el) && !el.contains(bh)) {
+          bh.prepend(el);
+        }
+      }
+    });
+  }
+  window.addEventListener("DOMContentLoaded", moveWalletCardToHome);
+  setTimeout(moveWalletCardToHome, 500);
+})();
+</script>
