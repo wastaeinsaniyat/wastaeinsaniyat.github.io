@@ -1647,3 +1647,33 @@ setInterval(function() {
   }
 }, 400);
 </script>
+
+
+<script id="wi-nav-logout-fix">
+document.addEventListener("click", function(e) {
+  var btn = e.target.closest("button, a, div, span");
+  if (!btn) return;
+  var txt = (btn.innerText || "").trim();
+
+  // 1. Fix Logout Button
+  if (txt === "Logout" || btn.id === "logout-btn" || btn.classList.contains("logout-btn")) {
+    localStorage.removeItem("wi_admin_logged");
+    sessionStorage.removeItem("wi_admin_logged");
+    var g = document.getElementById("auth-gate");
+    if (g) g.style.setProperty("display", "flex", "important");
+    setTimeout(function() { location.reload(); }, 200);
+    return;
+  }
+
+  // 2. Fix Bottom Nav Tabs (Verify / Members / Home / Assets)
+  if (txt === "Verify") {
+    document.querySelectorAll(".box-tab-card").forEach(function(el) { el.style.display = "none"; });
+    var bv = document.getElementById("boxtab-verify");
+    if (bv) bv.style.display = "block";
+  } else if (txt === "Members") {
+    document.querySelectorAll(".box-tab-card").forEach(function(el) { el.style.display = "none"; });
+    var bm = document.getElementById("boxtab-members");
+    if (bm) bm.style.display = "block";
+  }
+}, true);
+</script>
