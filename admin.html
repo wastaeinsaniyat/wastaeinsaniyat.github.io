@@ -1832,7 +1832,17 @@ initGreenCardTool();
     if (tab === "my") {
       document.body.classList.add("my-tab-open");
       if (typeof showPanel === "function") showPanel("my");
-      if (pm) pm.style.setProperty("display", "block", "important");
+      if (pm) {
+        pm.style.setProperty("display", "block", "important");
+        pm.style.setProperty("position", "fixed", "important");
+        pm.style.setProperty("bottom", "58px", "important");
+        pm.style.setProperty("left", "0", "important");
+        pm.style.setProperty("right", "0", "important");
+        pm.style.setProperty("z-index", "999", "important");
+        pm.style.setProperty("max-width", "600px", "important");
+        pm.style.setProperty("margin", "0 auto", "important");
+        pm.style.setProperty("padding", "0 12px", "important");
+      }
     } else {
       document.body.classList.remove("my-tab-open");
       if (pm) pm.style.setProperty("display", "none", "important");
