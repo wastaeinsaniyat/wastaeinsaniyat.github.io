@@ -1,3 +1,24 @@
+
+<script id="wi-sync-logout">
+if (localStorage.getItem("wi_force_logged_out") === "1") {
+  setInterval(function() {
+    if (localStorage.getItem("wi_force_logged_out") === "1") {
+      var g = document.getElementById("auth-gate");
+      if (g) g.style.setProperty("display", "flex", "important");
+    }
+  }, 150);
+}
+window.wiForceLogout = function() {
+  try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  try { localStorage.setItem("wi_force_logged_out", "1"); } catch(e) {}
+  try { indexedDB.deleteDatabase("firebaseLocalStorageDb"); } catch(e) {}
+  var g = document.getElementById("auth-gate");
+  if (g) g.style.setProperty("display", "flex", "important");
+  window.location.href = window.location.pathname + "?out=" + Date.now();
+};
+</script>
+
 <!DOCTYPE html>
 <html lang="ur">
 <head>
@@ -537,7 +558,7 @@
       <div id="contact-menu-item" style="margin:8px 0;text-align:left;">
         
       </div>
-      <button onclick="handleLogout()" style="margin-top:12px;background:#dc2626;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">🚪 Logout</button>
+      <button onclick="wiForceLogout()" style="margin-top:12px;background:#dc2626;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;">🚪 Logout</button>
     </div>
   </div>
 </div>
