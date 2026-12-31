@@ -1625,9 +1625,9 @@ window.wiDirectAuth = async function(e) {
 
 
 <script type="module" id="wi-member-wd">
-import { getApps } from "https://gstatic.com";
-import { getAuth, onAuthStateChanged } from "https://gstatic.com";
-import { getFirestore, collection, addDoc, doc, onSnapshot, getDoc, serverTimestamp } from "https://gstatic.com";
+import { getApps } from "https://gstatic.comfirebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://gstatic.comfirebase-auth.js";
+import { getFirestore, collection, addDoc, doc, onSnapshot, getDoc, serverTimestamp } from "https://gstatic.comfirebase-firestore.js";
 
 function bootMemberFeatures() {
   const apps = getApps();
