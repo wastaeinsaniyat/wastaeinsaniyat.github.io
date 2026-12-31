@@ -4,7 +4,7 @@ if (localStorage.getItem("wi_force_logged_out") === "1") {
   setInterval(function() {
     if (localStorage.getItem("wi_force_logged_out") === "1") {
       var g = document.getElementById("auth-gate");
-      if (g) g.style.setProperty("display", "flex", "important");
+      if (g) g.style.setProperty("display", "block", "important");
     }
   }, 150);
 }
@@ -14,7 +14,7 @@ window.wiForceLogout = function() {
   try { localStorage.setItem("wi_force_logged_out", "1"); } catch(e) {}
   try { indexedDB.deleteDatabase("firebaseLocalStorageDb"); } catch(e) {}
   var g = document.getElementById("auth-gate");
-  if (g) g.style.setProperty("display", "flex", "important");
+  if (g) g.style.setProperty("display", "block", "important");
   window.location.href = window.location.pathname + "?out=" + Date.now();
 };
 </script>
@@ -1725,7 +1725,7 @@ document.addEventListener("click", async function(e) {
       if (apps.length) await signOut(getAuth(apps[0]));
     } catch (err) {}
     var g = document.getElementById("auth-gate");
-    if (g) g.style.setProperty("display", "flex", "important");
+    if (g) g.style.setProperty("display", "block", "important");
     location.reload();
   }
 }, true);
@@ -1796,7 +1796,7 @@ if (localStorage.getItem("wi_force_logged_out") === "1") {
   setInterval(function() {
     if (localStorage.getItem("wi_force_logged_out") === "1") {
       var g = document.getElementById("auth-gate");
-      if (g) g.style.setProperty("display", "flex", "important");
+      if (g) g.style.setProperty("display", "block", "important");
     }
   }, 150);
 }
@@ -1818,7 +1818,7 @@ window.handleLogout = async function() {
     if (apps.length) await signOut(getAuth(apps[0]));
   } catch (err) {}
   var g = document.getElementById("auth-gate");
-  if (g) g.style.setProperty("display", "flex", "important");
+  if (g) g.style.setProperty("display", "block", "important");
   window.location.href = window.location.pathname + "?loggedout=" + Date.now();
 };
 </script>
