@@ -1624,14 +1624,17 @@ window.wiDirectAuth = async function(e) {
 </script>
 
 
-<script type="module" id="wi-idx-wd">
-import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, doc, onSnapshot, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<script type="module" id="wi-member-wd">
+import { getApps } from "https://gstatic.com";
+import { getAuth, onAuthStateChanged } from "https://gstatic.com";
+import { getFirestore, collection, addDoc, doc, onSnapshot, getDoc, serverTimestamp } from "https://gstatic.com";
 
-function bootMember() {
+function bootMemberFeatures() {
   const apps = getApps();
-  if (!apps.length) { setTimeout(bootMember, 300); return; }
+  if (!apps.length) {
+    setTimeout(bootMemberFeatures, 300);
+    return;
+  }
   const auth = window.firebaseAuth || getAuth(apps[0]);
   const db = window.wiDb || getFirestore(apps[0]);
 
@@ -1641,34 +1644,60 @@ function bootMember() {
       if (snap.exists()) {
         const d = snap.data();
         const gp = document.getElementById("wi-green-patti");
-        if (gp) gp.style.display = (d.walletVerified || d.greenCardActive) ? "block" : "none";
+        if (gp) {
+          gp.style.display = (d.walletVerified || d.greenCardActive) ? "block" : "none";
+        }
       }
     });
   });
 
   const btn = document.getElementById("wi-wd-btn");
-  if (btn) btn.onclick = async () => {
-    const amt = Number(document.getElementById("wi-wd-amt").value || 0);
-    const acc = (document.getElementById("wi-wd-acc").value || "").trim();
-    const msg = document.getElementById("wi-wd-msg");
-    if (amt <= 0 || !acc) { msg.style.color="#f87171"; msg.innerText="⚠️ Amount aur Account darj karein!"; return; }
-    const user = auth.currentUser;
-    if (!user) { msg.style.color="#f87171"; msg.innerText="⚠️ Pehle login karein!"; return; }
-    btn.disabled = true; btn.innerText = "⏳ Submitting...";
-    try {
-      let u = {};
-      const s = await getDoc(doc(db, "users", user.uid));
-      if (s.exists()) u = s.data();
-      await addDoc(collection(db, "withdrawals"), {
-        uid: user.uid, customUid: u.customUid || "", name: u.name || u.username || user.email.split("@")[0],
-        email: user.email || "", amount: amt, method: "PKR Withdrawal", accountNumber: acc,
-        currentBalance: Number(u.balance ?? u.accountBalance ?? 0), status: "pending", createdAt: serverTimestamp()
-      });
-      msg.style.color="#4ade80"; msg.innerText="✅ Withdrawal request send ho gayi!";
-      document.getElementById("wi-wd-amt").value=""; document.getElementById("wi-wd-acc").value="";
-    } catch (e) { msg.style.color="#f87171"; msg.innerText="❌ " + e.message; }
-    btn.disabled = false; btn.innerText = "Submit Withdrawal Request";
-  };
+  if (btn) {
+    btn.onclick = async () => {
+      const amt = Number(document.getElementById("wi-wd-amt").value || 0);
+      const acc = (document.getElementById("wi-wd-acc").value || "").trim();
+      const msg = document.getElementById("wi-wd-msg");
+      if (amt <= 0 || !acc) {
+        msg.style.color = "#f87171";
+        msg.innerText = "⚠️ Amount aur Account details darj karein!";
+        return;
+      }
+      const user = auth.currentUser;
+      if (!user) {
+        msg.style.color = "#f87171";
+        msg.innerText = "⚠️ Pehle apna account login karein!";
+        return;
+      }
+      btn.disabled = true;
+      btn.innerText = "⏳ Sending...";
+      try {
+        let ud = {};
+        const sn = await getDoc(doc(db, "users", user.uid));
+        if (sn.exists()) ud = sn.data();
+        await addDoc(collection(db, "withdrawals"), {
+          uid: user.uid,
+          customUid: ud.customUid || "",
+          name: ud.name || ud.username || user.email.split("@")[0],
+          email: user.email || "",
+          amount: amt,
+          method: "PKR Withdrawal",
+          accountNumber: acc,
+          currentBalance: Number(ud.balance ?? ud.accountBalance ?? 0),
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        msg.style.color = "#4ade80";
+        msg.innerText = "✅ Withdrawal request send ho gayi!";
+        document.getElementById("wi-wd-amt").value = "";
+        document.getElementById("wi-wd-acc").value = "";
+      } catch (e) {
+        msg.style.color = "#f87171";
+        msg.innerText = "❌ " + e.message;
+      }
+      btn.disabled = false;
+      btn.innerText = "Submit Withdrawal Request";
+    };
+  }
 }
-bootMember();
+bootMemberFeatures();
 </script>
