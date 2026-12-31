@@ -1067,6 +1067,8 @@ onAuthStateChanged(auth, (user) => {
 
     <script>
     window.openBoxTab = function(tab) {
+  var hwc = document.getElementById("home-wallet-card");
+  if (hwc) hwc.style.setProperty("display", tab === "home" ? "block" : "none", "important");
         document.querySelectorAll('.bottom-nav button').forEach(function(b) { b.classList.remove('active'); });
         var ab = document.getElementById('btn-' + tab);
         if (ab) ab.classList.add('active');
