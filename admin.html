@@ -1763,12 +1763,41 @@ initGreenCardTool();
 </script>
 
 
-<script id="wi-handle-logout">
-window.handleLogout = function() {
+
+
+
+<script type="module" id="wi-handle-logout">
+import { getApps } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signOut } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-auth.js";
+
+// Block auto-login if user explicitly clicked Logout
+if (localStorage.getItem("wi_force_logged_out") === "1") {
+  setInterval(function() {
+    if (localStorage.getItem("wi_force_logged_out") === "1") {
+      var g = document.getElementById("auth-gate");
+      if (g) g.style.setProperty("display", "flex", "important");
+    }
+  }, 150);
+}
+
+// Clear forced-logout flag when user clicks Login button
+document.addEventListener("click", function(e) {
+  var btn = e.target.closest("button");
+  if (btn && (btn.innerText || "").trim() === "Login") {
+    localStorage.removeItem("wi_force_logged_out");
+  }
+}, true);
+
+window.handleLogout = async function() {
   try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
   try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  try { localStorage.setItem("wi_force_logged_out", "1"); } catch(e) {}
+  try {
+    const apps = getApps();
+    if (apps.length) await signOut(getAuth(apps[0]));
+  } catch (err) {}
   var g = document.getElementById("auth-gate");
   if (g) g.style.setProperty("display", "flex", "important");
-  setTimeout(function() { window.location.href = window.location.pathname + "?logout=" + Date.now(); }, 150);
+  window.location.href = window.location.pathname + "?loggedout=" + Date.now();
 };
 </script>
