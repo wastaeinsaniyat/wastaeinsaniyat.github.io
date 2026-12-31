@@ -1,30 +1,5 @@
 
-<script id="wi-clean-auth-control">
-// 1. Immediately clear forced-logout flag if Login Successful appears
-var obs = new MutationObserver(function() {
-  var bodyTxt = document.body ? document.body.innerText : "";
-  if (bodyTxt.includes("Login Successful")) {
-    localStorage.removeItem("wi_force_logged_out");
-    localStorage.setItem("wi_admin_logged", "1");
-    var g = document.getElementById("auth-gate");
-    if (g) g.style.setProperty("display", "none", "important");
-  }
-});
-window.addEventListener("DOMContentLoaded", function() {
-  if (document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-});
 
-// 2. Clean Logout without any flickering loop
-window.wiForceLogout = function() {
-  try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
-  try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
-  try { localStorage.setItem("wi_force_logged_out", "1"); } catch(e) {}
-  try { indexedDB.deleteDatabase("firebaseLocalStorageDb"); } catch(e) {}
-  var g = document.getElementById("auth-gate");
-  if (g) g.style.setProperty("display", "block", "important");
-  window.location.replace(window.location.pathname + "?loggedout=1");
-};
-</script>
 
 
 
@@ -1672,23 +1647,80 @@ startWdWatcher();
 
 
 
-<script type="module" id="wi-admin-master-fix">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="wi-unified-style">
+#my-only-profile {
+  height: 360px !important;
+  min-height: 360px !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  padding-top: 22px !important;
+  box-sizing: border-box !important;
+}
+</style>
+<script type="module" id="wi-unified-script">
 import { getApps } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signOut } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from "https://www." + "gstatic.com" + "/firebasejs/10.12.2/firebase-firestore.js";
 
-// 1. Keep Admin logged in across refreshes
-function checkAdminSession() {
-  if (localStorage.getItem("wi_admin_logged") === "1") {
-    var g = document.getElementById("auth-gate");
-    if (g) g.style.setProperty("display", "none", "important");
-  }
-}
-checkAdminSession();
-setInterval(checkAdminSession, 300);
+// 1. Auth & Smooth Logout
+window.wiForceLogout = async function() {
+  try { localStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  try { sessionStorage.removeItem("wi_admin_logged"); } catch(e) {}
+  try { localStorage.setItem("wi_force_logged_out", "1"); } catch(e) {}
+  try { indexedDB.deleteDatabase("firebaseLocalStorageDb"); } catch(e) {}
+  try {
+    const apps = getApps();
+    if (apps.length) await signOut(getAuth(apps[0]));
+  } catch(e) {}
+  window.location.replace(window.location.pathname + "?loggedout=1");
+};
 
-// 2. Clean Tab Switcher (restores Settings & Logout on 'My' tab)
-window.openBoxTab = function(tab) {
+document.addEventListener("click", function(e) {
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  var txt = (btn.innerText || "").trim();
+  if (txt === "Login") {
+    localStorage.removeItem("wi_force_logged_out");
+    setTimeout(function() {
+      var g = document.getElementById("auth-gate");
+      if (!g || g.style.display === "none") localStorage.setItem("wi_admin_logged", "1");
+    }, 1500);
+  }
+}, true);
+
+if (localStorage.getItem("wi_force_logged_out") !== "1" && localStorage.getItem("wi_admin_logged") === "1") {
+  var g = document.getElementById("auth-gate");
+  if (g) g.style.setProperty("display", "none", "important");
+}
+
+// 2. Tab State & Card Visibility
+function applyTabState(tab) {
+  if (!tab) tab = localStorage.getItem("wi_active_tab") || "home";
+  localStorage.setItem("wi_active_tab", tab);
+
+  var hwc = document.getElementById("home-wallet-card");
+  if (hwc) hwc.style.setProperty("display", tab === "home" ? "block" : "none", "important");
+
   document.querySelectorAll(".bottom-nav button").forEach(function(b) { b.classList.remove("active"); });
   var ab = document.getElementById("btn-" + tab);
   if (ab) ab.classList.add("active");
@@ -1701,9 +1733,20 @@ window.openBoxTab = function(tab) {
   if (tab === "my") {
     document.body.classList.add("my-tab-open");
     if (typeof showPanel === "function") showPanel("my");
-    if (pm) pm.style.setProperty("display", "block", "important");
+    if (pm) {
+      pm.style.setProperty("display", "block", "important");
+      pm.style.setProperty("position", "fixed", "important");
+      pm.style.setProperty("bottom", "58px", "important");
+      pm.style.setProperty("left", "0", "important");
+      pm.style.setProperty("right", "0", "important");
+      pm.style.setProperty("z-index", "999", "important");
+      pm.style.setProperty("max-width", "600px", "important");
+      pm.style.setProperty("margin", "0 auto", "important");
+      pm.style.setProperty("padding", "0 12px", "important");
+    }
   } else {
     document.body.classList.remove("my-tab-open");
+    if (pm) pm.style.setProperty("display", "none", "important");
     if (typeof showPanel === "function") showPanel("home");
     var target = document.getElementById("boxtab-" + tab);
     if (target) {
@@ -1713,39 +1756,17 @@ window.openBoxTab = function(tab) {
       if (bm) bm.style.setProperty("display", "block", "important");
     }
   }
-};
+}
 
-// 3. Save login on Login button click & Handle Logout button click
-document.addEventListener("click", async function(e) {
-  var btn = e.target.closest("button, a, div");
-  if (!btn) return;
-  var txt = (btn.innerText || "").trim();
+window.openBoxTab = function(tab) { applyTabState(tab); };
 
-  if (txt === "Login" && btn.tagName === "BUTTON") {
-    setTimeout(function() {
-      var g = document.getElementById("auth-gate");
-      if (!g || g.style.display === "none") {
-        localStorage.setItem("wi_admin_logged", "1");
-      }
-    }, 1500);
-  }
+window.addEventListener("DOMContentLoaded", function() {
+  var saved = localStorage.getItem("wi_active_tab") || "home";
+  applyTabState(saved);
+  setTimeout(function() { applyTabState(localStorage.getItem("wi_active_tab") || "home"); }, 400);
+});
 
-  if (txt.includes("Logout")) {
-    e.preventDefault();
-    e.stopPropagation();
-    localStorage.removeItem("wi_admin_logged");
-    sessionStorage.removeItem("wi_admin_logged");
-    try {
-      const apps = getApps();
-      if (apps.length) await signOut(getAuth(apps[0]));
-    } catch (err) {}
-    var g = document.getElementById("auth-gate");
-    if (g) g.style.setProperty("display", "block", "important");
-    location.reload();
-  }
-}, true);
-
-// 4. Inject Green Card Tool inside Verify Tab
+// 3. Green Card Verification Tool in Verify Tab
 function initGreenCardTool() {
   const apps = getApps();
   if (!apps.length) { setTimeout(initGreenCardTool, 300); return; }
@@ -1775,14 +1796,9 @@ function initGreenCardTool() {
         const usersRef = collection(db, "users");
         let snap = await getDocs(query(usersRef, where("customUid", "==", val)));
         if (snap.empty) snap = await getDocs(query(usersRef, where("email", "==", val)));
-        if (snap.empty) {
-          msg.style.color = "#f87171"; msg.innerText = "❌ Member nahi mila!"; return;
-        }
+        if (snap.empty) { msg.style.color = "#f87171"; msg.innerText = "❌ Member nahi mila!"; return; }
         for (const d of snap.docs) {
-          await updateDoc(doc(db, "users", d.id), {
-            walletVerified: status,
-            greenCardActive: status
-          });
+          await updateDoc(doc(db, "users", d.id), { walletVerified: status, greenCardActive: status });
         }
         msg.style.color = "#4ade80";
         msg.innerText = status ? "✅ Green Card Activate ho gaya!" : "✅ Green Card Remove ho gaya!";
@@ -1790,99 +1806,9 @@ function initGreenCardTool() {
         msg.style.color = "#f87171"; msg.innerText = "❌ " + err.message;
       }
     }
-
     document.getElementById("wi-gc-approve").onclick = () => setGreenCard(true);
     document.getElementById("wi-gc-revoke").onclick = () => setGreenCard(false);
   }
 }
 initGreenCardTool();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-<script id="wi-tab-state-persistence">
-(function() {
-  function applyTabState(tab) {
-    if (!tab) tab = localStorage.getItem("wi_active_tab") || "home";
-    localStorage.setItem("wi_active_tab", tab);
-
-    // 1. Show home-wallet-card ONLY on 'home' tab
-    var hwc = document.getElementById("home-wallet-card");
-    if (hwc) {
-      hwc.style.setProperty("display", tab === "home" ? "block" : "none", "important");
-    }
-
-    // 2. Highlight active bottom nav button
-    document.querySelectorAll(".bottom-nav button").forEach(function(b) { b.classList.remove("active"); });
-    var ab = document.getElementById("btn-" + tab);
-    if (ab) ab.classList.add("active");
-
-    // 3. Hide all box-tab-cards first
-    document.querySelectorAll(".box-tab-card").forEach(function(el) {
-      el.style.setProperty("display", "none", "important");
-    });
-
-    // 4. Open the saved/selected tab
-    var pm = document.getElementById("panel-my");
-    if (tab === "my") {
-      document.body.classList.add("my-tab-open");
-      if (typeof showPanel === "function") showPanel("my");
-      if (pm) {
-        pm.style.setProperty("display", "block", "important");
-        pm.style.setProperty("position", "fixed", "important");
-        pm.style.setProperty("bottom", "58px", "important");
-        pm.style.setProperty("left", "0", "important");
-        pm.style.setProperty("right", "0", "important");
-        pm.style.setProperty("z-index", "999", "important");
-        pm.style.setProperty("max-width", "600px", "important");
-        pm.style.setProperty("margin", "0 auto", "important");
-        pm.style.setProperty("padding", "0 12px", "important");
-      }
-    } else {
-      document.body.classList.remove("my-tab-open");
-      if (pm) pm.style.setProperty("display", "none", "important");
-      if (typeof showPanel === "function") showPanel("home");
-      var target = document.getElementById("boxtab-" + tab);
-      if (target) {
-        target.style.setProperty("display", "block", "important");
-      } else {
-        var bm = document.getElementById("boxtab-members");
-        if (bm) bm.style.setProperty("display", "block", "important");
-      }
-    }
-  }
-
-  // Override openBoxTab globally
-  window.openBoxTab = function(tab) {
-    applyTabState(tab);
-  };
-
-  // Restore saved tab immediately on load & after other scripts settle
-  window.addEventListener("DOMContentLoaded", function() {
-    var saved = localStorage.getItem("wi_active_tab") || "home";
-    applyTabState(saved);
-    setTimeout(function() { applyTabState(localStorage.getItem("wi_active_tab") || "home"); }, 350);
-    setTimeout(function() { applyTabState(localStorage.getItem("wi_active_tab") || "home"); }, 900);
-  });
-})();
-</script>
-
-
-<style id="wi-green-banner-height">
-#my-only-profile {
-  height: 360px !important;
-  min-height: 360px !important;
-  max-height: none !important;
-  align-items: flex-start !important;
-  padding-top: 22px !important;
-  box-sizing: border-box !important;
-}
-</style>
